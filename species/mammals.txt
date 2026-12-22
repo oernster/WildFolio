@@ -1,0 +1,59 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+# Size, by the length of head and body: mouse under 12 cm, rabbit to 45 cm, fox to 90 cm.
+
+Red fox
+  scientific: Vulpes vulpes
+  key: 5219243
+  peers: mammals
+  habitats: gardens
+  article: Red fox @ 1392714198
+  open: The red fox (Vulpes vulpes) is the largest of the true foxes, and the most widely distributed member of the order Carnivora.
+  open: The red fox usually occurs in pairs or in small family groups consisting of a mated pair and their young, or a male with several females related to each other.
+  lives: Too small to pose a significant threat to humans, it has greatly benefited from the presence of human habitation, and has successfully colonised many suburban and urban areas.
+  look [colours=red,brown,white]: The front of the face and the upper neck are bright brownish-red, while the upper lips are white.
+  look [colours=white]: The tip of the tail is white.
+  look [size=fox]: On average, adults measure 35–50 cm (14–20 in) high at the shoulder and 45–90 cm (18–35 in) in body length with tails measuring 30–55.5 cm (11.8–21.9 in).
+
+Hedgehog
+  scientific: Erinaceus europaeus
+  key: 5219616
+  peers: mammals
+  also: European hedgehog
+  habitats: gardens
+  article: European hedgehog @ 1387275390
+  open: It is a well-known species, and a favourite in European gardens, both for its endearing appearance and its preference for eating a range of garden pests.
+  lives: It is a well-known species, and a favourite in European gardens, both for its endearing appearance and its preference for eating a range of garden pests.
+  look [colours=brown,white]: It appears brownish with most of its body covered by up to 6000 brown and white spines.
+  look [size=rabbit]: The length of head and body is ~160 mm (6 in) at weaning, increasing to 260 mm (10 in) or more in large adults.
+  look: It has an extremely short tail as an almost vestigial feature, typically 20 to 30 mm (0.8 to 1.2 in).
+
+Otter
+  scientific: Lutra lutra
+  key: 2433753
+  peers: mammals
+  also: Eurasian otter
+  habitats: fresh water, coast
+  article: Eurasian otter @ 1388845016
+  open: It is the most widely distributed member of the otter subfamily (Lutrinae) of the weasel family (Mustelidae) and is found in the waterways and on the coasts of Europe, much of Asia, and parts of North Africa.
+  lives: It inhabits unpolluted bodies of fresh water such as lakes, streams, rivers, canals and ponds, as long as the food supply is adequate.
+  lives: It prefers the open areas of streams and also lives along the coast in salt water, but requires regular access to fresh water to clean its fur.
+  look [colours=brown]: With brown fur on their backs and cream-coloured fur on their bellies, these long, slender creatures are well-equipped for their aquatic lifestyle.
+  look [size=fox,bigger]: Normally, this species is 57 to 95 cm (22.5 to 37.5 in) long, not counting a tail of 35–45 cm (14–17.5 in).
+
+Red squirrel
+  scientific: Sciurus vulgaris
+  key: 8211070
+  peers: mammals
+  habitats: woodland
+  article: Red squirrel @ 1389833817
+  open: The red squirrel (Sciurus vulgaris), also called Eurasian red squirrel, is a species of tree squirrel in the genus Sciurus.
+  open: It is an arboreal and primarily herbivorous rodent and common throughout Eurasia.
+  lives: The red squirrel is found in both coniferous forest and temperate broadleaf woodlands.
+  look [colours=red]: A lighter, redder overall coat colour, along with the ear-tufts in adults and smaller size, distinguish the red squirrel from the eastern grey squirrel.
+  look [colours=white]: The underside of the squirrel is always white-cream in colour.
+  look [size=rabbit]: The red squirrel has a typical head-and-body length of 19 to 23 cm (7.5 to 9.1 in), a tail length of 15 to 20 cm (5.9 to 7.9 in), and a mass of 250 to 340 g (8.8 to 12.0 oz).

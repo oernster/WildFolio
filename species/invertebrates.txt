@@ -1,0 +1,79 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+Winter moth
+  scientific: Operophtera brumata
+  key: 1972449
+  peers: insects
+  article: Winter moth @ 1387315183
+  picture: Winter Moth (Operophtera brumata) (52602863496).jpg
+  open [kind=butterfly or moth]: The winter moth (Operophtera brumata) is a moth of the family Geometridae.
+  open: It is one of very few lepidopterans of temperate regions in which adults are active in late autumn and early winter.
+  look [colours=grey,yellow,brown]: The forewing ground colour of the winged males varies from grey-yellow to beige-brown or occasionally slightly reddish-tinted.
+  look: The females of this species are virtually wingless and cannot fly, but the males are fully winged and fly strongly.
+  look: Body length for both sexes is approximately 1 cm (0.4 in).
+
+Common blue
+  scientific: Polyommatus icarus
+  key: 5140214
+  peers: insects
+  habitats: woodland, grassland, heath, coast
+  article: Common blue @ 1391182667
+  open [kind=butterfly or moth]: The common blue butterfly or European common blue (Polyommatus icarus) is a butterfly in the family Lycaenidae and subfamily Polyommatinae.
+  lives: It mostly resides on chalk or limestone grassland, but also in smaller numbers in woodland clearings, meadows, heathlands, sand dunes, along railway embankments, and under cliffs.
+  look [colours=blue,black,white]: Common blue males usually have wings that are blue above with a black-brown border and a white fringe.
+  look [colours=brown,blue,orange]: The females are usually brown above with a blue dusting and orange spots.
+  look: Polyommatus icarus has a wingspan of 28–36 millimetres (1.1–1.4 in).
+
+Peacock
+  scientific: Aglais io
+  key: 4535827
+  peers: insects
+  also: Peacock butterfly, European peacock
+  habitats: woodland, grassland, gardens, farmland
+  article: Aglais io @ 1387348716
+  open [kind=butterfly or moth]: Aglais io, the European peacock, or the peacock butterfly, is a colourful butterfly, found in Europe and temperate Asia as far east as Japan.
+  open: The peacock butterfly is resident in much of its range, often wintering in buildings or trees.
+  lives: The peacock can be found in woods, fields, meadows, pastures, parks, and gardens, from lowlands up to 2,500 metres (8,200 ft) elevation.
+  look [colours=red,black,blue,yellow]: The base colour of the wings is a rusty red, and at each wingtip it bears a distinctive, black, blue and yellow eyespot.
+  look [colours=brown,black]: The underside is a cryptically coloured dark brown or black, mimicking a dead leaf.
+  look: Its wingspan is around 63-69mm in males, and 67-75mm in females.
+
+Seven-spot ladybird
+  scientific: Coccinella septempunctata
+  key: 4990191
+  peers: insects
+  also: 7-spot ladybird
+  habitats: woodland, grassland, fresh water, gardens, farmland
+  article: Coccinella septempunctata @ 1391452367
+  open [kind=beetle]: Coccinella septempunctata, commonly known as the seven-spot ladybird (in North America, seven-spotted ladybug, seven-spotted lady beetle), often abbreviated C-7, is a carnivorous beetle native to Europe, most of Asia, and North Africa.
+  lives: These include forests, grasslands, agricultural fields, marshes, and suburban parks and gardens.
+  look [colours=red,black]: C. septempunctata's elytra is red in colour, with three black spots on each wing.
+  look [colours=black]: A further spot appears where the two wings join, giving a total of seven black spots.
+  look: The adult Coccinella septempunctata has an oval, convex shape.
+
+Buff-tailed bumblebee
+  scientific: Bombus terrestris
+  key: 1340503
+  peers: insects
+  also: Large earth bumblebee
+  habitats: gardens, farmland
+  article: Bombus terrestris @ 1387506482
+  open [kind=bee or wasp]: Bombus terrestris, the buff-tailed bumblebee or large earth bumblebee, is one of the most numerous bumblebee species in Europe.
+  lives: B. terrestris consequently exhibits greater nest growth in suburban areas than in farmland, because local suburban gardens promote more plant diversity for bees to feed from.
+  look [colours=white,yellow]: Workers have white-ended abdomens, and look just like workers of the white-tailed bumblebee, B. lucorum, a close relative, apart from the yellowish bands of B. terrestris being darker in direct comparison.
+  look: The queen is between 20 and 22 mm long, males range from 14 to 16 mm, and workers from 11 to 17 mm.
+
+Garden spider
+  scientific: Araneus diadematus
+  key: 2160133
+  peers: arachnids
+  also: Cross orbweaver, diadem spider
+  article: Araneus diadematus @ 1365178067
+  open [kind=spider]: It is an orb-weaver spider found in Europe, where it is native, and North America, where it was introduced.
+  look [colours=yellow,grey,white]: Individual spiders' colourings can range from extremely light yellow to very dark grey, but all A. diadematus spiders have mottled white markings across the dorsal abdomen, with four or more segments forming a cross.
+  look: Adult females range in length from 6.5 to 20 mm (0.26 to 0.79 in), while males range from 5.5 to 13 mm (0.22 to 0.51 in).

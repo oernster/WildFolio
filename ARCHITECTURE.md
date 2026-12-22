@@ -1,0 +1,147 @@
+# Architecture
+
+The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
+are the front page ([landscape](LAYOUT-MOCKUP.svg), [portrait](PORTRAIT-MOCKUP.svg)),
+a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
+[portrait](PORTRAIT-SPECIES-MOCKUP.svg)) and Identify
+([landscape](LAYOUT-IDENTIFY-MOCKUP.svg), [portrait](PORTRAIT-IDENTIFY-MOCKUP.svg)).
+
+## 1. Invariants
+
+| # | Invariant | Enforced by |
+|---|---|---|
+| I-1 | Dependencies point inwards: `ui → application → domain ← infrastructure`, across this module and the shared one alike; the commands never reach the domain | `tests/structural/structural_test.go`, which runs the shared guards (`remarkablepro-common/archtest`) |
+| I-2 | The domain imports no I/O, concurrency or randomness package and never reads the wall clock | the same guard |
+| I-3 | One home for colours, `internal/ui/theme`; pure hues, black, white and greys only | the same guard; `internal/ui/theme/theme_test.go` |
+| I-4 | No user-specific data in source, tests or docs | the same guard |
+| I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
+| I-6 | Every sentence in the guide is word for word in the revision of the article it names | `internal/infrastructure/sources/make_test.go` (`TestWhatStopsASpecies`) |
+| I-7 | Every picture may be passed on, names its maker and is shown whole | the same test; `internal/ui/paint/paint_test.go` (`TestPicturesKeepTheirShape`) |
+| I-8 | The guide built in is the one the lists make; SOURCES.md credits exactly that | `internal/infrastructure/guide/guide_test.go` (`TestTheGuideIsThatOfTheLists`, `TestTheCreditsAreThoseOfTheGuide`) |
+| I-9 | The guide holds no place finer than a nation | `guide_test.go` (`TestTheGuideKnowsNoPlaces`) |
+| I-10 | Nothing is told of as food for the groups people pick | `guide_test.go` (`TestEverySpeciesIsWhole`) |
+| I-11 | Every page the guide can show says all of its words; no two places to tap overlap | `tests/fit/fit_test.go` |
+| I-12 | An article that comes once the reader has moved on never takes the screen | `internal/ui/app/journal_test.go` (`TestAnArticleComesLate`) |
+| I-13 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `journal_test.go` (`TestAFaultIsAScreen`) |
+| I-14 | Every screen draws exactly as its golden image | `cmd/screenshot/main_test.go` |
+
+## 2. Layers
+
+```
+internal/domain             the rules: Guide and its Species; the year of a species and
+                            its highlights; the front page; the questions of a group and
+                            what agrees with the answers; a Sighting and its Date
+internal/application        what the app does: Desk (the month, the region, the lists,
+                            comparing, the journal) and every word a page shows
+internal/infrastructure/
+  guide                     the guide built in: guide.json and one picture a species
+  sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
+                            that guide; SOURCES.md
+  table                     the journal's copy, a CSV file
+internal/ui/
+  theme                     one hue or black for each group, from the shared hues
+  layout                    where everything sits in each layout; the type sizes
+  paint                     each screen, with the places on it that answer a tap
+  app                       the run loop
+  shot                      one of each screen in both layouts
+cmd/wildfolio               the composition root
+cmd/packguide               makes the guide and SOURCES.md from the lists and sources
+cmd/genicon                 the launcher icon, from assets/app-icon.png
+cmd/screenshot              writes the screens as pictures; holds the golden images
+species/                    the list of species, a text file a group; peers.txt
+files.go                    the files built in from the repository's root
+appload/                    the AppLoad manifest
+testkit/                    the small made-up guide the tests share
+tests/structural            the shared guards over this tree
+tests/fit                   every page of the real guide laid out
+tests/speed                 the screens timed, run on the tablet
+```
+
+## 3. How it runs
+
+### 3.1 From the lists to the guide
+
+A species is written by hand in `species/`: its names, GBIF's key, its article at a
+revision and the sentences to show, each with the answers it gives to its group's
+questions. `cmd/packguide` then does the rest and stops at the first list, name,
+sentence or picture that is wrong:
+
+1. GBIF must match the scientific name exactly, as an accepted species, to the key
+   written.
+2. Every sentence must be in that revision of the article.
+3. The article's picture must be under CC0, in the public domain, CC BY or
+   CC BY-SA, with a named maker. It is scaled to fit 960 by 600 and encoded
+   afresh, which leaves out what the camera wrote.
+4. GBIF counts the records of each month in the United Kingdom and its four
+   nations. Only the counts are asked for, never a record.
+5. The Plant Atlas gives the months of flowering and leaf. Its file is checked
+   against the SHA-256 written in the code.
+
+The guide comes to 4.7 MB and is built into the binary.
+
+### 3.2 When a species is worth looking for
+
+People record far more in some months than in others. So a species' records in a
+month are divided by those of its peers, such as all birds, then by the average of
+its own twelve months. A figure of 1 is an ordinary month; 1.5 or more is a peak.
+
+A month with fewer than 1,000 records of the peers says nothing: it is borrowed
+from the whole United Kingdom, which the page says, else shown as a question mark.
+
+### 3.3 Naming what was seen
+
+An answer keeps every species that agrees with it and every species whose article
+does not say. Those that agree on most come first. A species that is not known to
+agree is said to be so; it is never ruled out by a gap in its article.
+
+### 3.4 The loop
+
+One goroutine, `app.Run`, owns the desk and the screen. It keeps a stack of views,
+one for each screen opened; Back takes the top one off. Each view draws itself in
+the layout the tablet is held in. The frame comes with the places on it that answer
+a tap, so what is drawn and what answers cannot differ.
+
+An article is fetched beside the loop, the tablet held awake until it ends.
+
+### 3.5 What is kept
+
+| File | Holds |
+|---|---|
+| `~/.config/wildfolio/state.json` | the region last chosen |
+| `~/.config/wildfolio/journal.json` | the journal |
+| `~/wildfolio-journal.csv` | the journal's copy, when asked for |
+| `~/.cache/wildfolio/articles/` | one file an article, with an index |
+| `~/.cache/wildfolio/pictures/` | each article's pictures as fetched |
+
+Every file is written whole or not at all. Nothing is ever removed to save space.
+A journal that cannot be read is moved aside and kept.
+
+## 4. What comes from the shared module
+
+| Shared piece | Used for |
+|---|---|
+| `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
+| `domain/letters`, `ui/keys` | finding by the first letters of a word; the keys on the glass |
+| `infrastructure/launch`, `statefile`, `atomic`, `awake`, `genicon` | the start, the files kept, staying awake while fetching, the launcher icon |
+| `infrastructure/wikipedia`, `picture`, `pace`, `webjson` | what `cmd/packguide` asks the sources with |
+| `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
+| `ui/canvas`, `ui/theme` | drawing, the pure hues |
+| `ui/screens` | the menu, About, Licence, messages, the controls along the foot, buttons and arrows |
+| `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
+| `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
+
+## 5. Design decisions
+
+| Decision | Chosen | Rejected | Why |
+|---|---|---|---|
+| Where the guide lives | built into the binary | a database, packs to download | a field guide is used where there is no network; nothing to install or go missing |
+| Seasons | shares of the peers' records | raw counts | raw counts call every insect a summer one, because more people look then |
+| Features of a species | sentences chosen by a person, checked by a machine | read out of articles by a program | some articles hold garbled sentences; a person sees it |
+| Articles | pinned to a revision | the newest | an edit elsewhere cannot change what the guide says |
+| A gap in an article | keeps the species in the list | rules it out | the guide must not hide a species for want of a sentence |
+| Pictures | shown whole | cropped to fill their space | a crop can cut off the feature to look for |
+| Taps | answered from the places the frame was drawn with | a second table of places | the two could drift apart |
+| Rare species | no place finer than a nation, anywhere | maps with the finest places blurred | what is not held cannot leak |
+
+See [TESTING.md](TESTING.md) for the gate and what each suite proves;
+[DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

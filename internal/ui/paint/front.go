@@ -1,0 +1,138 @@
+package paint
+
+import (
+	"image"
+
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
+
+	"wildfolio/internal/application"
+	"wildfolio/internal/domain"
+	"wildfolio/internal/ui/layout"
+	"wildfolio/internal/ui/theme"
+)
+
+// Front draws the front page of a month (FR-002 to FR-008).
+func (p *Painter) Front(f application.Front) Drawn {
+	s := p.sheet()
+	at := s.g.Front
+	s.masthead(f)
+	for _, r := range at.Rules {
+		s.rule(r)
+	}
+	for i, g := range domain.Groups {
+		s.tile(at.Tiles[i], g, at.TallTiles)
+		s.spot(at.Tiles[i], Group, i)
+	}
+	for i, it := range f.Items {
+		switch rest := i - 1; {
+		case i == 0:
+			s.lead(at.Lead, it)
+		case rest < len(at.Cards):
+			s.card(at.Cards[rest], it)
+		default:
+			s.short(at.Lines[rest-len(at.Cards)], it)
+		}
+	}
+	return s.done(layout.NavHome, application.FrontCredit)
+}
+
+// masthead draws the app's name over the month and the region.
+func (s *sheet) masthead(f application.Front) {
+	at, mid := s.g.Front, s.g.Width/2
+	if s.p.icon != nil {
+		size := s.p.icon.Bounds().Size()
+		s.Picture(s.p.icon, screens.Rect(at.Mark.Min.X+(at.Mark.Dx()-size.X)/2, at.Mark.Min.Y+(at.Mark.Dy()-size.Y)/2, size.X, size.Y))
+	}
+	s.StyledText(s.p.about.Title, mid, at.NameY, layout.AppPx, canvas.SerifBold, theme.Black, canvas.Middle)
+	s.StyledText(application.Subtitle, mid, at.TagY, layout.ReadPx, canvas.SerifItalic, theme.Black, canvas.Middle)
+
+	baseline := at.Month.Min.Y + at.Month.Dy()/2 + screens.LabelDrop(layout.ReadPx)
+	s.arrow(at.Earlier, -1, true, Month, -1)
+	s.Text(f.Month, at.Month.Min.X+at.Month.Dx()/2, baseline, layout.ReadPx, true, theme.Black, canvas.Middle)
+	s.spot(at.Month, TheYear, 0)
+	s.arrow(at.Later, 1, true, Month, 1)
+
+	const side, tall, apart = 40, 24, 56
+	x, y := at.Region.Max.X, at.Region.Min.Y+at.Region.Dy()/2
+	s.Text(f.Region, x-apart, baseline, layout.ReadPx, false, theme.Black, canvas.End)
+	s.Polygon([][2]float64{{float64(x - side), float64(y - tall/2)}, {float64(x), float64(y - tall/2)}, {float64(x - side/2), float64(y + tall/2)}}, theme.Black)
+	s.spot(at.Region, Region, 0)
+}
+
+// tile draws a group's tile: its sign over its name when tall, else beside it.
+func (s *sheet) tile(r image.Rectangle, g domain.Group, tall bool) {
+	const edge, signTall, up = 2, 84, 13
+	s.Panel(r, 0, edge, theme.White, theme.Black)
+	name := application.GroupName(g)
+	if tall {
+		top := image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-(r.Dy()-signTall))
+		s.sign(g, top)
+		s.Text(name, r.Min.X+r.Dx()/2, r.Max.Y-up, layout.ReadPx, false, theme.Black, canvas.Middle)
+		return
+	}
+	side := screens.Rect(r.Min.X, r.Min.Y, r.Dy(), r.Dy())
+	s.sign(g, side)
+	s.Text(name, side.Max.X+(r.Max.X-side.Max.X)/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx), layout.ReadPx, true, theme.Black, canvas.Middle)
+}
+
+// lead draws the species leading the page.
+func (s *sheet) lead(at layout.Lead, it application.Item) {
+	s.picture(it.Key, at.Picture, true)
+	x, y, room := at.Words.Min.X, at.Words.Min.Y, at.Words.Dx()
+	s.sign(it.Group, screens.Rect(x, y, at.SignSide, at.SignSide))
+	px := layout.LeadPx
+	if s.StyledWidth(it.Name, px, canvas.SerifBold) > room-at.NameX {
+		px = layout.HeadPx
+	}
+	const names = 2 // lines a long name may take
+	next := s.block(it.Name, image.Pt(x+at.NameX, y+at.NameY), room-at.NameX, layout.Step, names, px, canvas.SerifBold)
+	next = s.block(it.Scientific, image.Pt(x, next+at.Gap), room, layout.Close, names, layout.ReadPx, canvas.SerifItalic)
+	why := s.whole(it.Why, room, at.WhyLines, layout.ReadPx, canvas.SansBold)
+	next = s.block(why, image.Pt(x, next+at.Gap), room, layout.Step, at.WhyLines, layout.ReadPx, canvas.SansBold)
+	open := image.Pt(at.Opening.Min.X, at.Opening.Min.Y+layout.ReadPx-at.Gap)
+	if at.OpeningAfter {
+		open = image.Pt(x, next+at.Gap)
+	} else {
+		room = at.Opening.Dx()
+	}
+	s.start(it.Opening, open, room, layout.Step, at.OpeningLines, layout.ReadPx, canvas.Sans)
+	s.spot(at.Tap, Species, it.At)
+}
+
+// card draws a species in a card, whose picture gives way to a long name.
+func (s *sheet) card(at layout.Card, it application.Item) {
+	px, lines := layout.HeadPx, 1
+	if s.StyledWidth(it.Name, px, canvas.SerifBold) > at.NameRoom {
+		if at.Left {
+			at.Picture.Max.Y -= layout.Step
+			at.Sign = at.Sign.Sub(image.Pt(0, layout.Step))
+			at.Name.Y -= layout.Step
+			lines = 2
+		} else {
+			at.Picture.Min.Y += layout.Step
+			at.NameRoom = at.Tap.Max.X - at.Name.X
+			if s.StyledWidth(it.Name, px, canvas.SerifBold) > at.NameRoom {
+				px = layout.ReadPx
+			}
+		}
+	}
+	s.picture(it.Key, at.Picture, at.Left)
+	s.sign(it.Group, at.Sign)
+	s.block(it.Name, at.Name, at.NameRoom, layout.Step, lines, px, canvas.SerifBold)
+	why := s.whole(it.Why, at.WhyRoom, at.WhyLines, layout.ReadPx, canvas.Sans)
+	s.block(why, at.Why, at.WhyRoom, at.WhyStep, at.WhyLines, layout.ReadPx, canvas.Sans)
+	s.spot(at.Tap, Species, it.At)
+}
+
+// short draws a species in a line.
+func (s *sheet) short(r image.Rectangle, it application.Item) {
+	const apart = 24
+	at := s.g.Front
+	s.sign(it.Group, screens.Rect(r.Min.X, r.Min.Y+at.LineUp, layout.LineSign, layout.LineSign))
+	x, y := r.Min.X+layout.LineText, r.Min.Y+at.LineDrop
+	x = s.line(it.Name, image.Pt(x, y), r.Max.X-x, layout.ReadPx, canvas.SerifBold) + apart
+	why := s.whole(it.Why, r.Max.X-x, 1, layout.ReadPx, canvas.Sans)
+	s.line(why, image.Pt(x, y), r.Max.X-x, layout.ReadPx, canvas.Sans)
+	s.spot(r, Species, it.At)
+}

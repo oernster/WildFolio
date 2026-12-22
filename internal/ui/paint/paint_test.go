@@ -1,0 +1,176 @@
+package paint
+
+import (
+	"errors"
+	"image"
+	"image/color"
+	"strings"
+	"testing"
+	"time"
+
+	commonkit "remarkablepro-common/testkit"
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/reader"
+	"remarkablepro-common/ui/screens"
+
+	"wildfolio"
+	"wildfolio/internal/application"
+	"wildfolio/internal/domain"
+	"wildfolio/internal/ui/layout"
+	"wildfolio/internal/ui/theme"
+	"wildfolio/testkit"
+)
+
+var both = []layout.Geometry{layout.Landscape, layout.Portrait}
+
+var errNoPicture = errors.New("no such picture")
+
+func noPicture(int) (image.Image, error) { return nil, errNoPicture }
+
+// wall is a picture of one colour.
+func wall(w, h int) image.Image {
+	img := image.NewRGBA(image.Rect(0, 0, w, h))
+	c := color.RGBAModel.Convert(theme.Black).(color.RGBA)
+	for i := range img.Pix {
+		img.Pix[i] = [4]uint8{c.R, c.G, c.B, c.A}[i%4]
+	}
+	return img
+}
+
+func painterIn(t *testing.T, g layout.Geometry, album *Album) *Painter {
+	t.Helper()
+	fonts, err := canvas.NewFonts()
+	if err != nil {
+		t.Fatal(err)
+	}
+	about, err := screens.NewAbout(wildfolio.Manifest, wildfolio.Logo)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return New(g, fonts, about, album)
+}
+
+func desk() *application.Desk {
+	return application.Open(testkit.Guide(), application.Ports{
+		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Copier: &testkit.Table{}, Log: &commonkit.Log{},
+		Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) },
+	})
+}
+
+// FR-012: a wide picture and a tall one are shown whole, in their own shape
+// and as large as their place lets them be.
+func TestPicturesKeepTheirShape(t *testing.T) {
+	t.Parallel()
+	const slack = 1
+	for _, size := range []image.Point{{960, 400}, {300, 900}, {500, 500}} {
+		album := NewAlbum(func(int) (image.Image, error) { return wall(size.X, size.Y), nil }, &commonkit.Log{})
+		for _, g := range both {
+			for _, room := range []image.Point{g.Species.Picture.Size(), g.Front.Lead.Picture.Size(), g.Front.Cards[0].Picture.Size()} {
+				got := album.At(1, room).Bounds().Size()
+				if got.X > room.X || got.Y > room.Y || (got.X < room.X-slack && got.Y < room.Y-slack) {
+					t.Errorf("%v is drawn %v in %v", size, got, room)
+				}
+				if tall := got.X * size.Y / size.X; tall < got.Y-slack-size.Y/size.X || tall > got.Y+slack+size.Y/size.X {
+					t.Errorf("%v is drawn %v, another shape", size, got)
+				}
+			}
+		}
+	}
+}
+
+// The album reads a picture once for each size, lets the oldest go and says
+// when one cannot be read.
+func TestTheAlbum(t *testing.T) {
+	t.Parallel()
+	reads := 0
+	album := NewAlbum(func(int) (image.Image, error) { reads++; return wall(4, 4), nil }, &commonkit.Log{})
+	room := image.Pt(2, 2)
+	for range 2 {
+		album.At(0, room)
+	}
+	if reads != 1 {
+		t.Errorf("read %d times", reads)
+	}
+	for key := range albumMost + 1 {
+		album.At(key, room)
+	}
+	if album.At(0, room); reads != albumMost+2 || len(album.held) != albumMost {
+		t.Errorf("read %d times, holding %d", reads, len(album.held))
+	}
+	log := &commonkit.Log{}
+	if NewAlbum(noPicture, log).At(7, room) != nil || !log.Says("picture of 7: "+errNoPicture.Error()) {
+		t.Error("a picture that cannot be read is not in the log")
+	}
+}
+
+// A page is still drawn when its picture cannot be read.
+func TestAPageWithoutItsPicture(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		d := painterIn(t, g, NewAlbum(noPicture, &commonkit.Log{})).Species(desk().Page(testkit.Robin), "")
+		if at := g.Species.Picture; d.Frame.At(at.Min.X+at.Dx()/2, at.Min.Y+at.Dy()/2) != color.RGBAModel.Convert(theme.Idle) {
+			t.Errorf("%s: the picture's place is not grey", g.Layout)
+		}
+	}
+}
+
+// Whatever does not fit is told of, which is what holds the guide's words to
+// their places (tests/fit).
+func TestWordsThatDoNotFitAreTold(t *testing.T) {
+	t.Parallel()
+	const over = 60
+	long := strings.TrimSpace(strings.Repeat("word ", over))
+	for _, g := range both {
+		p := painterIn(t, g, NewAlbum(noPicture, &commonkit.Log{}))
+		for name, change := range map[string]func(*application.Page){
+			"name":    func(pg *application.Page) { pg.Name = long },
+			"credit":  func(pg *application.Page) { pg.Credit = strings.Repeat(long, 2) },
+			"habitat": func(pg *application.Page) { pg.Places = long },
+			"look":    func(pg *application.Page) { pg.Looks = []string{strings.Repeat(long, 5)} },
+			"warning": func(pg *application.Page) { pg.Warning = strings.Repeat(long, 2) },
+		} {
+			pg := desk().Page(testkit.Robin)
+			if d := p.Species(pg, ""); len(d.Cut) != 0 {
+				t.Fatalf("%s: the page as it is cuts %q", g.Layout, d.Cut)
+			}
+			change(&pg)
+			if d := p.Species(pg, ""); len(d.Cut) == 0 {
+				t.Errorf("%s: a long %s is cut without a word", g.Layout, name)
+			}
+		}
+	}
+}
+
+// Everything the app may say has room to be read whole (FR-021, FR-033,
+// FR-036, FR-037, FR-038).
+func TestEveryNoteFits(t *testing.T) {
+	t.Parallel()
+	const copied = "/home/root/wildfolio-journal.csv"
+	d := desk()
+	sighting := d.NewSighting(testkit.Moth).Counting(domain.MostCount)
+	sighting.Date.Month, sighting.Date.Year = time.September, sighting.Date.Year-1
+	if note, saved := d.Save(sighting); !saved {
+		t.Fatal(note)
+	}
+	for _, g := range both {
+		p := painterIn(t, g, NewAlbum(noPicture, &commonkit.Log{}))
+		whole := func(what string, d Drawn) {
+			t.Helper()
+			for _, words := range d.Cut {
+				t.Errorf("%s: %s cuts %q", g.Layout, what, words)
+			}
+		}
+		for _, says := range []string{reader.SaysFetching, reader.SaysOffline, reader.SaysNone, reader.SaysRefused, application.NoteSaved} {
+			whole("the species' page", p.Species(d.Page(testkit.Robin), says))
+		}
+		for _, note := range []string{"", application.NoteSaved, application.NoteRemoved, application.NoteNotRead, application.NoteNotCopied, strings.Replace(application.NoteCopied, "%s", copied, 1)} {
+			whole("the journal", p.Journal(d.Journal(), 0, note))
+		}
+		whole("the empty journal", p.Journal(application.Journal{}, 0, ""))
+		for _, note := range []string{"", application.NoteFuture, application.NoteNotKept} {
+			whole("a sighting", p.Sighting(application.SightingTitle, note, d.Journal().Rows[0].Sighting))
+		}
+		none, sorry := d.Find(strings.Repeat("w", len("Seven-spot ladybird")))
+		whole("a search", p.Find(application.PickTitle, "", none, sorry, 0, layout.NavJournal))
+	}
+}

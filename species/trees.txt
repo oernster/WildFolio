@@ -1,0 +1,67 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+English oak
+  scientific: Quercus robur
+  key: 2878688
+  peers: plants
+  also: Pedunculate oak, European oak
+  habitats: woodland, farmland
+  article: Quercus robur @ 1387404264
+  picture: Atlas roslin pl Dąb szypułkowy 2880 7714.jpg
+  open: English oaks can live to very old ages, often growing for over 500 years, with some specimens believed to be over 1,000 years old.
+  lives: Pedunculate oak is a long-lived tree of high-canopy woodland, coppice and wood pasture, and it is commonly planted in hedges.
+  look [leaves=lobed]: They have a cordate (auricled) base and 3–6 rounded lobes, divided no further than halfway to the midrib.
+  look [colours=grey,brown]: The bark is greyish-brown and closely grooved, with vertical plates.
+  look: The fruits (acorns) are borne in clusters of 2–3 on a long peduncle (stalk) 4–8 cm long.
+
+Holly
+  scientific: Ilex aquifolium
+  key: 5414222
+  peers: plants
+  habitats: woodland
+  article: Ilex aquifolium @ 1376851178
+  open: It is an evergreen tree or shrub found, for example, in shady areas of forests of oak and in beech hedges.
+  open: In the British Isles it is one of very few native hardwood evergreen trees.
+  lives: It is an evergreen tree or shrub found, for example, in shady areas of forests of oak and in beech hedges.
+  look [colours=green,red]: Its glossy green prickly leaves and bright red berries (produced only by the female plant) are represented in wreaths, garlands and cards wherever Christmas is celebrated.
+  look [leaves=spiny]: The edges of the leaves can be scalloped with sharp spines crowning each tooth or smooth with just one at the leaf tip.
+
+Mistletoe
+  scientific: Viscum album
+  key: 2889828
+  peers: plants
+  also: European mistletoe, common mistletoe
+  article: Viscum album @ 1392598001
+  open: Viscum album is a species of mistletoe in the family Santalaceae, commonly called European mistletoe, common mistletoe, or simply mistletoe (Old English mistle).
+  open: Viscum album is a hemiparasite on several species of trees, from which it draws water and nutrients.
+  look [leaves=plain edged;colours=yellow,green]: The leaves are in opposite pairs, strap-shaped, entire, leathery textured, 2–8 centimetres (0.79–3.15 in) long, 0.8–2.5 centimetres (0.31–0.98 in) broad and are a yellowish-green in colour.
+  look [colours=white,yellow]: The fruit is a white or yellow berry, and except for very rarely, containing one seed embedded in the very sticky, glutinous fruit pulp.
+
+Hawthorn
+  scientific: Crataegus monogyna
+  key: 9220780
+  peers: plants
+  also: May tree, whitethorn, common hawthorn
+  habitats: farmland
+  article: Crataegus monogyna @ 1379163565
+  open: It grows to about 10 metres (33 feet) tall, producing hermaphrodite flowers in late spring.
+  lives: Common hawthorn is extensively planted as a hedge plant, especially for agricultural use.
+  look [leaves=lobed]: The leaves are 20 to 40 mm (3⁄4 to 1 1⁄2 in) long, obovate, and deeply lobed, sometimes almost to the midrib, with the lobes spreading at a wide angle.
+  look [colours=white,pink]: The flowers are white, frequently pink.
+  look [colours=red]: The haw is a small, oval, dark red fruit about 10 mm (0.39 in) long, berry-like, but structurally a pome containing a single seed within a stone, the pyrene.
+
+Gorse
+  scientific: Ulex europaeus
+  key: 2951984
+  peers: plants
+  also: Common gorse, furze, whin
+  article: Ulex europaeus @ 1382611269
+  open: Ulex europaeus, commonly known as gorse, common gorse, furze or whin, is a species of flowering plant native to Western Europe.
+  open: Growing to 4.5 metres (10 ft) tall, it is an evergreen shrub.
+  look [leaves=spiny;colours=green]: The young stems are green, with the shoots and leaves modified into green spines, 1–3 centimetres (1⁄2–1 1⁄4 in) long.
+  look [colours=yellow]: The solitary flowers are yellow, 1–2 cm (1⁄2–3⁄4 in) long, with the pea-flower structure typical of the Fabaceae; they are produced throughout the year, but mainly over a long period in spring.

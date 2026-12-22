@@ -1,0 +1,158 @@
+package layout
+
+import (
+	"image"
+	"testing"
+
+	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/keys"
+
+	"wildfolio/internal/domain"
+)
+
+var both = []Geometry{Landscape, Portrait}
+
+// apart fails when any two of the places named overlap or one leaves within.
+func apart(t *testing.T, screen string, within image.Rectangle, places ...image.Rectangle) {
+	t.Helper()
+	for i, r := range places {
+		if r.Empty() || !r.In(within) {
+			t.Errorf("%s: place %d at %v leaves %v", screen, i, r, within)
+		}
+		for j, o := range places[:i] {
+			if r.Overlaps(o) {
+				t.Errorf("%s: places %d at %v and %d at %v overlap", screen, j, o, i, r)
+			}
+		}
+	}
+}
+
+// Nothing on a screen lies on anything else or on the controls along the foot.
+func TestThePartsOfEachScreenStayApart(t *testing.T) {
+	t.Parallel()
+	boxes := func(board []keys.Key) (out []image.Rectangle) {
+		for _, k := range board {
+			out = append(out, k.Box)
+		}
+		return out
+	}
+	join := func(all ...[]image.Rectangle) (out []image.Rectangle) {
+		for _, a := range all {
+			out = append(out, a...)
+		}
+		return out
+	}
+	for _, g := range both {
+		name := string(g.Layout)
+		page, body := image.Rect(0, 0, g.Width, g.NavRule), image.Rect(Margin, BodyTop, g.Right(), g.NavRule)
+		bar := []image.Rectangle{g.Reader.StoryBack, g.Reader.StoryPrev, g.Reader.StoryNext}
+
+		front := join([]image.Rectangle{g.Front.Mark, g.Front.Earlier, g.Front.Later, g.Front.Month, g.Front.Region, g.Front.Lead.Tap}, g.Front.Tiles, g.Front.Lines)
+		for _, c := range g.Front.Cards {
+			front = append(front, c.Tap)
+			if !c.Picture.In(c.Tap) || !c.Sign.In(c.Tap) || c.Picture.Overlaps(c.Sign) {
+				t.Errorf("%s: a card's picture %v and sign %v do not sit in %v", name, c.Picture, c.Sign, c.Tap)
+			}
+		}
+		apart(t, name+" front", page, front...)
+		if n := 1 + len(g.Front.Cards) + len(g.Front.Lines); n != domain.FrontSize {
+			t.Errorf("%s: the front page has room for %d species", name, n)
+		}
+
+		apart(t, name+" year", body, g.Months...)
+		apart(t, name+" tiles", body, g.Tiles...)
+		apart(t, name+" list", body, join(g.Rows, bar)...)
+		apart(t, name+" find", body, join([]image.Rectangle{g.Typed}, g.Found, boxes(g.Keys))...)
+		apart(t, name+" journal", body, join(g.Entries, bar)...)
+		apart(t, name+" sighting", body, g.Fields...)
+		apart(t, name+" writing", body, join([]image.Rectangle{g.Page}, boxes(g.Letters))...)
+		if !g.MenuControl.In(image.Rect(0, g.NavRule, g.Width, g.Height)) {
+			t.Errorf("%s: the menu's button is at %v", name, g.MenuControl)
+		}
+		if len(g.Months) != domain.Year || len(g.Tiles) != len(domain.Groups) || len(g.Tiles) != len(domain.Habitats) || len(g.Found) == 0 {
+			t.Errorf("%s: %d months, %d tiles and %d rows for what is found", name, len(g.Months), len(g.Tiles), len(g.Found))
+		}
+	}
+}
+
+// A species' picture, year and buttons keep clear of each other; a plant's
+// rows stay inside what its bars gave up.
+func TestTheSpeciesPagesPartsStayApart(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		s, name := g.Species, string(g.Layout)
+		body := image.Rect(Margin, HeadRule, g.Right(), g.NavRule)
+		apart(t, name, body, append([]image.Rectangle{s.Picture, s.Year.Bars}, s.Buttons...)...)
+		if foot := s.CreditY + (CreditLines-1)*NoteStep; foot >= min(s.YearY, s.Year.Bars.Min.Y) {
+			t.Errorf("%s: the credit's last line at %d is on the year", name, foot)
+		}
+		plant := s.Year.Plant()
+		apart(t, name+" plant", image.Rect(Margin, s.Year.Bars.Min.Y, g.Right(), s.Year.Bars.Max.Y+InitialDrop), plant.Bars, plant.Bloom, plant.Leaf)
+		if notes := s.NotesY + (1+s.BorrowedLines)*NoteStep; notes >= g.NavRule {
+			t.Errorf("%s: the notes end at %d, past the rule at %d", name, notes, g.NavRule)
+		}
+	}
+}
+
+// The twelve months fill a row with none over another.
+func TestTheMonthsOfARow(t *testing.T) {
+	t.Parallel()
+	row := image.Rect(7, 0, 1000, 10)
+	x := row.Min.X
+	for m := range domain.Month(domain.Year) {
+		r := Month(row, m)
+		if r.Min.X != x || r.Empty() {
+			t.Errorf("month %d is at %v, not from %d", m, r, x)
+		}
+		x = r.Max.X
+	}
+	if x != row.Max.X {
+		t.Errorf("the months end at %d", x)
+	}
+}
+
+// Every letter has one key on each keyboard; the middle of each answers it.
+func TestEveryKeyAnswers(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		for _, board := range [][]keys.Key{g.Keys, g.Letters} {
+			seen := map[string]int{}
+			for _, k := range board {
+				if got, ok := keys.Pressed(board, k.Box.Min.Add(k.Box.Size().Div(2))); !ok || got != k {
+					t.Errorf("%s: %+v answers %+v", g.Layout, k, got)
+				}
+				seen[k.Types]++
+			}
+			for l := 'a'; l <= 'z'; l++ {
+				if seen[string(l)] != 1 {
+					t.Errorf("%s: %q has %d keys", g.Layout, l, seen[string(l)])
+				}
+			}
+		}
+	}
+}
+
+// NFR-LEGIBLE-001.
+func TestNoTextIsTooSmall(t *testing.T) {
+	t.Parallel()
+	const comfortable, least = 52, 30
+	for _, px := range []int{ReadPx, HeadPx, LeadPx, TitlePx, AppPx, keys.Px} {
+		if px < comfortable {
+			t.Errorf("text of %d px", px)
+		}
+	}
+	for _, px := range []int{InitialPx, CreditPx} {
+		if px < least {
+			t.Errorf("small text of %d px", px)
+		}
+	}
+}
+
+func TestEachLayoutHasItsGeometry(t *testing.T) {
+	t.Parallel()
+	for _, l := range []surface.Layout{surface.Landscape, surface.Portrait} {
+		if For(l).Layout != l {
+			t.Errorf("%s has the other's geometry", l)
+		}
+	}
+}

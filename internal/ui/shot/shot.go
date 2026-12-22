@@ -1,0 +1,109 @@
+// Package shot draws the guide's screens as the tablet shows them, one of each
+// in both layouts. They are the pictures in the README and on the project
+// site, written by cmd/screenshot; they are also how a change to a screen is
+// looked at.
+package shot
+
+import (
+	"fmt"
+	"image"
+	"slices"
+	"time"
+
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
+
+	"wildfolio/internal/application"
+	"wildfolio/internal/domain"
+	"wildfolio/internal/ui/layout"
+	"wildfolio/internal/ui/paint"
+)
+
+// Shot is one picture and the file name it is saved under.
+type Shot struct {
+	Name  string
+	Image *image.RGBA
+}
+
+// memory keeps a thing while the shots are drawn.
+type memory[T any] struct{ kept T }
+
+func (m *memory[T]) Read() (T, error) { return m.kept, nil }
+func (m *memory[T]) Write(v T) error  { m.kept = v; return nil }
+
+// today is the day the screens are drawn for.
+var today = time.Date(2026, time.December, 22, 12, 0, 0, 0, time.UTC)
+
+const (
+	bird, flower = "Waxwing", "Primrose"
+	other, third = "Redwing", "Robin"
+	sought       = "wax"
+	unknown      = "zzz"
+	seen         = 14
+	place        = "Hyde Park"
+	remark       = "A flock in the rowan trees beside the lake, feeding on the berries."
+)
+
+// Draw draws the screens over a guide with the pictures read answers.
+func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screens.About, log application.Logger) ([]Shot, error) {
+	fonts, err := canvas.NewFonts()
+	if err != nil {
+		return nil, err
+	}
+	at := map[string]int{}
+	for _, name := range []string{bird, flower, other, third} {
+		i := slices.IndexFunc(g.Species, func(s domain.Species) bool { return s.Name == name })
+		if i < 0 {
+			return nil, fmt.Errorf("the guide has no %s to draw", name)
+		}
+		at[name] = i
+	}
+	var out []Shot
+	for _, geo := range []layout.Geometry{layout.Landscape, layout.Portrait} {
+		p := paint.New(geo, fonts, about, paint.NewAlbum(read, log))
+		d := application.Open(g, application.Ports{
+			State: &memory[application.State]{}, Journal: &memory[[]domain.Sighting]{},
+			Now: func() time.Time { return today }, Log: log,
+		})
+		add := func(name string, drawn paint.Drawn) {
+			out = append(out, Shot{"wildfolio-" + name + "-" + string(geo.Layout) + ".png", drawn.Frame})
+		}
+		add("front", p.Front(d.Front(d.ThisMonth())))
+		add("year", p.Year(application.YearTitle, d.Year(), d.ThisMonth()))
+		add("species", p.Species(d.Page(at[bird]), ""))
+		add("list", p.List(application.GroupName(domain.Birds), domain.Birds, d.Group(domain.Birds), 0, screens.NoControl))
+		for name, typed := range map[string]string{"find": sought, "find-none": unknown} {
+			found, none := d.Find(typed)
+			add(name, p.Find(application.FindTitle, typed, found, none, 0, layout.NavFind))
+		}
+		add("groups", p.Groups(application.IdentifyTitle))
+		add("habitats", p.Habitats(application.HabitatsTitle, d.Places()))
+
+		identify := func(name string, group domain.Group, marked []int, chosen ...domain.Choice) {
+			add(name, p.Identify(paint.Asked{
+				Group: group, Questions: application.Questions(group, chosen), Matches: d.Matches(group, chosen), Marked: marked, Chosen: len(chosen) > 0,
+			}))
+		}
+		red := domain.Choice{Question: domain.ColourKey, Answer: "red"}
+		identify("identify", domain.Birds, []int{at[other], at[third]}, red)
+		identify("identify-none", domain.Fungi, nil, domain.Choice{Question: domain.ColourKey, Answer: "blue"})
+		add("compare", p.Compare(application.CompareTitle, d.Compare([]int{at[bird], at[other]})))
+		add("compare-three", p.Compare(application.CompareTitle, d.Compare([]int{at[bird], at[other], at[third]})))
+
+		first := d.NewSighting(at[flower])
+		first.Date = first.Date.AddMonths(-9)
+		d.Save(first)
+		unnamed := d.NewSighting(-1)
+		unnamed.Date, unnamed.Sure = unnamed.Date.AddDays(-1), false
+		d.Save(unnamed)
+		sighting := d.NewSighting(at[bird]).Counting(seen - 1)
+		sighting.Place, sighting.Note = place, remark
+		note, _ := d.Save(sighting)
+		add("journal", p.Journal(d.Journal(), 0, ""))
+		add("journal-saved", p.Journal(d.Journal(), 0, note))
+		add("sighting", p.Sighting(application.SightingTitle, "", d.Journal().Rows[0].Sighting))
+		add("writing", p.Writing(application.NoteField, remark))
+		add("plant", p.Species(d.Page(at[flower]), ""))
+	}
+	return out, nil
+}

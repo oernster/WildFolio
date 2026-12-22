@@ -1,2 +1,153 @@
 # WildFolio
-Principally wildlife taxonomy, seasonal discovery, species identification filters and a private field journal for a reMarkable Paper Pro
+
+![The front page for December in landscape: a waxwing leading, seven more species with why each is shown and the eight groups along the foot](cmd/screenshot/testdata/wildfolio-front-landscape.png)
+
+*The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
+tablet shows the [portrait page](cmd/screenshot/testdata/wildfolio-front-portrait.png).
+A tap opens [a species](cmd/screenshot/testdata/wildfolio-species-landscape.png);
+[Identify](cmd/screenshot/testdata/wildfolio-identify-landscape.png) helps put a name
+to one.*
+
+A field guide to the wildlife of the United Kingdom for the reMarkable Paper Pro.
+It shows which species people record in each month, helps you put a name to what
+you saw and keeps a private journal of it. The guide is built in, so it needs no
+network.
+
+> **Commercial licences available.** WildFolio is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me separately.
+> It covers my own code; third-party libraries, the records, the words and the
+> pictures keep their own licences. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+## Who it is for
+
+Anyone with a reMarkable Paper Pro in developer mode, with xovi and AppLoad, who
+likes to know what is about at this time of year.
+
+## Who it is not for
+
+- An unmodified tablet.
+- Anyone outside the United Kingdom: it knows no other country.
+- Anyone who needs a name to be certain. It offers possible matches from a small
+  part of the species living here.
+- Anyone looking for food. Never eat a wild plant or fungus on the strength of
+  this guide.
+
+## What it does
+
+- **This month:** eight species worth looking for, each with why it is shown.
+  Step to any month or choose England, Scotland, Wales or Northern Ireland.
+- **A species:** its picture, what to look for, where it lives and its year
+  month by month. **Read more** opens its Wikipedia article; that needs Wi-Fi the
+  first time and is then kept on the tablet.
+- **Find** lists species by the first letters of any word in their names.
+- **Habitats** lists what lives in woodland, by the coast and in six more places.
+- **Identify** asks what you saw, then lists what agrees and why. Two or three can
+  be compared side by side.
+- **Journal** keeps what you saw, when and how many, with a place and a note of
+  your own if you want them. It can be saved as a CSV file.
+- **Turns with the tablet** between a landscape and a portrait layout.
+
+## What it does not claim
+
+- The bars of a year show when people record a species, not how many there are.
+- It holds 40 species across eight groups: birds, mammals, reptiles and
+  amphibians, invertebrates, flowers, trees and shrubs, fungi and the seashore.
+- It never says where a species has been found: no place finer than a nation is
+  in the app or in this repository.
+- It has no camera, no account and no AI. Your journal never leaves the tablet.
+  The only requests it makes are for an article you ask to read. Each names the
+  app, its version and this page, as Wikipedia asks.
+
+## Built with
+
+| Part | With |
+|---|---|
+| Language | Go 1.26, one binary with no C code |
+| Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
+| When species are seen | monthly counts of records from [GBIF](https://www.gbif.org) |
+| Flowering and leaf | [Plant Atlas 2020](https://zenodo.org/records/11092846) |
+| Words and pictures | Wikipedia and Wikimedia Commons |
+| Fonts | DejaVu Sans and DejaVu Serif, embedded |
+
+[SOURCES.md](SOURCES.md) names every article, picture and licence.
+
+## Install
+
+Build it and copy it to the tablet over SSH; then start WildFolio from AppLoad.
+In outline:
+
+1. Back up your documents first: turning on developer mode erases the tablet.
+   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
+   shows how to back them up and restore them afterwards.
+2. Prepare the tablet with
+   [SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md):
+   developer mode, SSH, then xovi and AppLoad.
+3. Clone this repository and run its build and deploy scripts. The shared module
+   is fetched beside it automatically the first time.
+
+With Go 1.26 installed and the tablet prepared:
+
+```powershell
+git clone https://github.com/oernster/WildFolio.git
+```
+
+```powershell
+Set-Location WildFolio
+```
+
+```powershell
+.\build.ps1
+```
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+On Linux and macOS:
+
+```sh
+git clone https://github.com/oernster/WildFolio.git
+cd WildFolio
+./build.sh
+./deploy.sh <tablet address>
+```
+
+After a reMarkable software update, AppLoad does not come back until xovi is set
+up again:
+[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
+gives the steps.
+
+## Test
+
+```powershell
+.\test.ps1
+```
+
+```sh
+./test.sh
+```
+
+## Documents
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [TESTING.md](TESTING.md): the gate and what each suite proves
+- [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source and adding a species
+- [SOURCES.md](SOURCES.md): what the guide is made of and who by
+
+## Licence
+
+GPL-3.0; see [LICENSE](LICENSE). A commercial licence for my own code is also
+available, separately from the open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+The guide built in keeps its sources' licences:
+
+- Wikipedia's words, here in `species` and in the guide, are
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Each picture has its own licence, shown beside it in the app and listed in
+  [SOURCES.md](SOURCES.md).
+- The Plant Atlas is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The counts come from records published through GBIF under CC0 or CC BY 4.0.

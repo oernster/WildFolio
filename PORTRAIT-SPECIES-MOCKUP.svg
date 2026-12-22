@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
+<!-- A species, portrait: sample species, a grey box where each picture goes. -->
+<rect width="1620" height="2160" fill="#fff"/>
+<rect x="40" y="30" width="90" height="90" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<g transform="translate(85.0 75.0) scale(0.9)" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 6C-20 -14 0 -22 14 -14C18 -26 32 -24 34 -12L44 -8L34 -4C32 16 8 28 -14 18L-38 24Z" fill="#fff" stroke="none"/></g>
+<text x="154" y="100" font-size="88" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Waxwing</text>
+<text x="633" y="100" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-style:italic">Bombycilla garrulus</text>
+<line x1="40" y1="142" x2="1580" y2="142" stroke="#000" stroke-width="3"/>
+<rect x="40" y="164" width="900" height="600" fill="#b8b8b8" stroke="#000" stroke-width="2"/>
+<text x="490" y="478" font-size="40" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture</text>
+<text x="40" y="800" font-size="30" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Picture: its maker and licence</text>
+<text x="970" y="212" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Most recorded</text>
+<text x="970" y="274" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">November to</text>
+<text x="970" y="336" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">February</text>
+<text x="970" y="420" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Woodland, gardens</text>
+<text x="970" y="482" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">and towns</text>
+<rect x="970" y="520" width="610" height="88" fill="#000" stroke="#000" stroke-width="3"/>
+<text x="1275" y="583" font-size="52" text-anchor="middle" fill="#fff" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">I saw this</text>
+<rect x="970" y="624" width="610" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1275" y="687" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Compare</text>
+<rect x="970" y="728" width="610" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1275" y="791" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Read more</text>
+<text x="40" y="886" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">The Bohemian waxwing is a starling-sized passerine bird</text>
+<text x="40" y="948" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">that breeds in the northern forests of the Palearctic and</text>
+<text x="40" y="1010" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">North America. It has mainly buff-grey plumage, black</text>
+<text x="40" y="1072" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">face markings and a pointed crest.</text>
+<text x="40" y="1170" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">What to look for</text>
+<circle cx="52" cy="1218" r="8" fill="#000"/>
+<text x="84" y="1236" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">It is short-tailed, mainly brownish-grey, and has a</text>
+<text x="84" y="1298" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">conspicuous crest on its head.</text>
+<circle cx="52" cy="1350" r="8" fill="#000"/>
+<text x="84" y="1368" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">There is a white streak behind the bill and a white curve</text>
+<text x="84" y="1430" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">below the eye.</text>
+<circle cx="52" cy="1482" r="8" fill="#000"/>
+<text x="84" y="1500" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">The eyes are dark brown, the bill is mainly black, and</text>
+<text x="84" y="1562" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">the legs are dark grey or black.</text>
+<text x="40" y="1676" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Its year</text>
+<rect x="45" y="1706" width="118" height="160" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="104" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">J</text>
+<rect x="173" y="1706" width="118" height="160" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="232" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">F</text>
+<rect x="302" y="1786" width="118" height="80" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="361" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">M</text>
+<rect x="430" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="489" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">A</text>
+<rect x="558" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="618" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">M</text>
+<rect x="687" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="746" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">J</text>
+<rect x="815" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="874" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">J</text>
+<rect x="943" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1003" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">A</text>
+<rect x="1072" y="1850" width="118" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1131" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">S</text>
+<rect x="1200" y="1786" width="118" height="80" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="1259" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">O</text>
+<rect x="1328" y="1706" width="118" height="160" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="1388" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">N</text>
+<rect x="1457" y="1706" width="118" height="160" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="1516" y="1906" font-size="36" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">D</text>
+<line x1="40" y1="1866" x2="1580" y2="1866" stroke="#000" stroke-width="3"/>
+<text x="40" y="1952" font-size="30" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">When people record it (2005 to 2025), not how many there are.</text>
+<text x="40" y="1992" font-size="30" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Tall: 1.5 times its average month or more. Records: GBIF.</text>
+<line x1="40" y1="2034" x2="1580" y2="2034" stroke="#000" stroke-width="2"/>
+<g transform="translate(68 2078)" stroke="#000" stroke-width="5" fill="none"><path d="M-26 2L0 -24L26 2V28H8V8H-8V28H-26Z" /></g>
+<text x="104" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Home</text>
+<g transform="translate(341 2078)" stroke="#000" stroke-width="5" fill="none"><circle cx="-5" cy="-5" r="18"/><path d="M9 9L26 26" stroke-width="8"/></g>
+<text x="377" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Find</text>
+<g transform="translate(570 2078)" stroke="#000" stroke-width="5" fill="none"><circle r="26"/><path d="M-9 -7C-9 -20 10 -20 10 -7C10 2 0 2 0 9M0 16V19"/></g>
+<text x="606" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Identify</text>
+<g transform="translate(885 2078)" stroke="#000" stroke-width="5" fill="none"><path d="M-28 24L-8 -14L4 8L12 -4L28 24Z"/><circle cx="16" cy="-18" r="7"/></g>
+<text x="921" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Habitats</text>
+<g transform="translate(1221 2078)" stroke="#000" stroke-width="5" fill="none"><path d="M-20 -26H20V26H-20ZM-10 -12H10M-10 0H10M-10 12H4"/></g>
+<text x="1257" y="2097" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Journal</text>
+<rect x="1516" y="2054" width="64" height="8" fill="#000"/>
+<rect x="1516" y="2074" width="64" height="8" fill="#000"/>
+<rect x="1516" y="2094" width="64" height="8" fill="#000"/>
+<text x="40" y="2144" font-size="30" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Words: Wikipedia, “Bohemian waxwing”, CC BY-SA 4.0.</text>
+</svg>

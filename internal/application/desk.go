@@ -1,0 +1,231 @@
+// Package application is what the guide does: the month's page, the species
+// and their years, the lists, naming what was seen and the journal, each worded
+// for a page. It reaches the disk and the clock only through the ports below.
+package application
+
+import (
+	"fmt"
+	"slices"
+	"time"
+
+	"remarkablepro-common/application/logging"
+
+	"wildfolio/internal/domain"
+)
+
+// Logger is where failures go.
+type Logger = logging.Logger
+
+// State is what the guide remembers beside the journal.
+type State struct{ Region domain.Region }
+
+// Store keeps one thing between runs. Read answers the zero one when nothing
+// is kept.
+type Store[T any] interface {
+	Read() (T, error)
+	Write(T) error
+}
+
+// Copier writes a copy of the journal as a table and answers where it is.
+type Copier interface {
+	Copy(rows [][]string) (path string, err error)
+}
+
+// Ports are what the desk reaches the tablet through. Now is the tablet's
+// clock.
+type Ports struct {
+	State   Store[State]
+	Journal Store[[]domain.Sighting]
+	Copier  Copier
+	Now     func() time.Time
+	Log     Logger
+}
+
+// Desk is the guide in use. Only the run loop uses it.
+type Desk struct {
+	Guide  *domain.Guide
+	ports  Ports
+	region domain.Region
+
+	sightings []domain.Sighting // the latest first
+	// lost says that the journal kept before could not be read.
+	lost bool
+}
+
+// Open is the guide with the region and the journal as they were left. What
+// cannot be read is logged; the journal says so on its page too.
+func Open(g *domain.Guide, ports Ports) *Desk {
+	d := &Desk{Guide: g, ports: ports}
+	st, err := ports.State.Read()
+	if err != nil {
+		ports.Log.Printf("the region: %v", err)
+	}
+	if st.Region.Held() {
+		d.region = st.Region
+	}
+	if d.sightings, err = ports.Journal.Read(); err != nil {
+		ports.Log.Printf("the journal: %v", err)
+		d.sightings, d.lost = nil, true
+	}
+	domain.LatestFirst(d.sightings)
+	return d
+}
+
+// Today is the tablet's day.
+func (d *Desk) Today() domain.Date { return domain.DateOf(d.ports.Now()) }
+
+// ThisMonth is the month of the tablet's day (FR-001).
+func (d *Desk) ThisMonth() domain.Month { return domain.Month(d.Today().Month - 1) }
+
+// Region is the one chosen.
+func (d *Desk) Region() domain.Region { return d.region }
+
+// SetRegion shows and remembers a region (FR-010).
+func (d *Desk) SetRegion(r domain.Region) {
+	d.region = r
+	if err := d.ports.State.Write(State{Region: r}); err != nil {
+		d.ports.Log.Printf("keeping the region: %v", err)
+	}
+}
+
+// Item is a species as the front page and the lists have it.
+type Item struct {
+	At int // its place in the guide
+	domain.Species
+	Why  Said
+	Year domain.Season
+}
+
+func (d *Desk) item(i int, m domain.Month) Item {
+	s, year := d.Guide.Species[i], d.Guide.Season(i, d.region)
+	return Item{At: i, Species: s, Why: why(s, year, m), Year: year}
+}
+
+// Front is the front page of a month (FR-002, FR-005).
+type Front struct {
+	Month, Region string
+	Items         []Item
+}
+
+// Front is the page of month m. Another month than this one is led by its
+// first highlight.
+func (d *Desk) Front(m domain.Month) Front {
+	day := 1
+	if m == d.ThisMonth() {
+		day = d.Today().Day
+	}
+	f := Front{Month: MonthName(m), Region: regionNames[d.region]}
+	for _, i := range d.Guide.Front(m, d.region, day) {
+		f.Items = append(f.Items, d.item(i, m))
+	}
+	return f
+}
+
+// MonthNames is a month with the names of its first highlights (FR-009).
+type MonthNames struct {
+	Name  string
+	Three []string
+}
+
+// Year is the twelve months.
+func (d *Desk) Year() [domain.Year]MonthNames {
+	const shown = 3
+	var out [domain.Year]MonthNames
+	for m := range domain.Month(domain.Year) {
+		out[m].Name = MonthName(m)
+		in := d.Guide.Highlights(m, d.region)
+		for _, i := range in[:min(shown, len(in))] {
+			out[m].Three = append(out[m].Three, d.Guide.Species[i].Name)
+		}
+	}
+	return out
+}
+
+// Page is a species' page (FR-012 to FR-016, FR-022, FR-035).
+type Page struct {
+	Item
+	Places   string // its habitats
+	Credit   string // of its picture: the maker and the licence
+	Words    string // the credit of its words
+	Borrowed Said
+	LastSeen string
+	Warning  string
+}
+
+// Page is the page of species i.
+func (d *Desk) Page(i int) Page {
+	it := d.item(i, d.ThisMonth())
+	p := Page{
+		Item: it, Places: places(it.Habitats), Borrowed: borrowed(it.Year, d.region),
+		Credit: fmt.Sprintf(pictureBy, it.Picture.Maker, it.Picture.Licence), Words: fmt.Sprintf(WordsCredit, it.Article),
+	}
+	if last, ever := domain.LastSeen(d.sightings, it.Key); ever {
+		p.LastSeen = fmt.Sprintf(lastSeen, last.Format(LongDate))
+	}
+	if it.Group.Picked() {
+		p.Warning = NotFood
+	}
+	return p
+}
+
+func places(habitats []domain.Habitat) string {
+	names := make([]string, len(habitats))
+	for i, h := range habitats {
+		names[i] = string(h)
+	}
+	if len(names) == 0 {
+		return "Habitat " + NotRecorded
+	}
+	return Capital(joined(names))
+}
+
+func (d *Desk) items(of []int) []Item {
+	out := make([]Item, len(of))
+	for n, i := range of {
+		out[n] = d.item(i, d.ThisMonth())
+	}
+	return out
+}
+
+// Group is the list of a group (FR-014).
+func (d *Desk) Group(g domain.Group) []Item { return d.items(d.Guide.In(g)) }
+
+// Habitat is the list of a habitat (FR-017).
+func (d *Desk) Habitat(h domain.Habitat) []Item {
+	return d.items(d.Guide.InHabitat(h, d.ThisMonth(), d.region))
+}
+
+// Place is a habitat to choose with the key of a species of it, the first of
+// its list that no habitat before it shows; Any is false when it has none.
+type Place struct {
+	Name string
+	Key  int
+	Any  bool
+}
+
+// Places are the habitats in their order.
+func (d *Desk) Places() []Place {
+	out := make([]Place, len(domain.Habitats))
+	shown := map[int]bool{}
+	for n, h := range domain.Habitats {
+		out[n].Name = Capital(HabitatName(h))
+		in := d.Guide.InHabitat(h, d.ThisMonth(), d.region)
+		if len(in) == 0 {
+			continue
+		}
+		pick := in[max(0, slices.IndexFunc(in, func(i int) bool { return !shown[i] }))]
+		shown[pick] = true
+		out[n].Key, out[n].Any = d.Guide.Species[pick].Key, true
+	}
+	return out
+}
+
+// Find is the species letters find, with what to say when there are none
+// (FR-018, FR-019).
+func (d *Desk) Find(typed string) (found []Item, none string) {
+	found = d.items(d.Guide.Find(typed))
+	if len(found) == 0 && typed != "" {
+		none = fmt.Sprintf(noneFound, typed)
+	}
+	return found, none
+}

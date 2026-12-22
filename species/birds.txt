@@ -1,0 +1,82 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+# Size, by the length given: robin under 18 cm, blackbird to 30 cm, crow to 55 cm.
+
+Robin
+  scientific: Erithacus rubecula
+  key: 2492462
+  peers: birds
+  also: European robin, redbreast
+  habitats: gardens
+  article: European robin @ 1391952717
+  open: The European robin (Erithacus rubecula), known simply as the robin or robin redbreast in the British Isles, is a small insectivorous passerine bird belonging to the Old World flycatcher family Muscicapidae.
+  lives: Continental European robins that migrate during winter prefer spruce woods in northern Europe, in contrast to their preference for parks and gardens in Great Britain.
+  look [colours=red,orange,grey,brown,white]: The male and female are identical in plumage, with an orange-toned red breast and face lined with grey, brown upper-parts and a whitish belly.
+  look [size=robin]: It is 12.5–14.0 cm (4.9–5.5 in) in length.
+
+Redwing
+  scientific: Turdus iliacus
+  key: 2490781
+  peers: birds
+  article: Redwing @ 1386483325
+  open: The redwing (Turdus iliacus) is a bird in the thrush family, Turdidae, native to Europe and the Palearctic, slightly smaller than the related song thrush.
+  look [colours=red,white]: The most striking identification features are the red flanks and underwing, and the creamy white stripe above the eye.
+  look [colours=brown,white]: The sexes are similar, with plain brown backs and with dark brown spots on the white underparts.
+  look [size=blackbird]: The thrush is 20–24 cm long with a wingspan of 33–34.5 cm and a weight of 50–75 g.
+
+Waxwing
+  scientific: Bombycilla garrulus
+  key: 2484605
+  peers: birds
+  also: Bohemian waxwing
+  habitats: gardens
+  article: Bohemian waxwing @ 1392152720
+  open: The Bohemian waxwing (Bombycilla garrulus) is a starling-sized passerine bird that breeds in the northern forests of the Palearctic and North America.
+  open [colours=black]: It has mainly buff-grey plumage, black face markings and a pointed crest.
+  lives: Waxwings can be very tame in winter, entering towns and gardens in search of food, rowan berries being a particular favourite.
+  look [colours=grey,brown]: It is short-tailed, mainly brownish-grey, and has a conspicuous crest on its head.
+  look [colours=grey,yellow,black]: The rump is grey and the tail ends in a bright yellow band with a broad black border above it.
+  look [size=blackbird]: The Bohemian waxwing is a starling-sized bird 19–23 cm (7.5–9.1 in) in length with a 32–35.5 cm (12.6–14.0 in) wingspan, and an average weight of 55 g (1.9 oz).
+
+Blue tit
+  scientific: Cyanistes caeruleus
+  key: 2487879
+  peers: birds
+  also: Eurasian blue tit
+  habitats: woodland, gardens
+  article: Eurasian blue tit @ 1389150088
+  open: The Eurasian blue tit (Cyanistes caeruleus) is a small passerine bird in the tit family, Paridae.
+  open: It inhabits deciduous or mixed woodlands, often with a high proportion of oak, and it is usually non-migratory.
+  lives: In Great Britain the Eurasian blue tit can be found in a variety of environments, and is typically found in deciduous woodland, parks, gardens and even in the centre of towns.
+  look [colours=blue,yellow]: It is easily recognised by its blue and yellow plumage and small size.
+  look [colours=blue,yellow,green]: The nape, wings and tail are blue, and the back is yellowish green.
+  look [size=robin]: The Eurasian blue tit is usually 10.5–12 cm (4.1–4.7 in) long with a wingspan of 17.5–20 cm (6.9–7.9 in) for both sexes, and weighs about 11 g (0.39 oz).
+
+Swallow
+  scientific: Hirundo rustica
+  key: 9515886
+  peers: birds
+  also: Barn swallow
+  habitats: grassland, farmland
+  article: Barn swallow @ 1386456959
+  open: It is a distinctive passerine bird with blue upperparts and a long, deeply forked tail.
+  lives: The preferred habitat of the barn swallow is open country with low vegetation, such as pasture, meadows and farmland, preferably with nearby water.
+  look [colours=blue,red,white]: It has steel blue upperparts and a rufous forehead, chin and throat, which are separated from the off-white underparts by a broad dark blue breast band.
+  look: The outer tail feathers are elongated, giving the distinctive deeply forked "swallow tail".
+  look [colours=white]: There is a line of white spots across the outer end of the upper tail.
+
+Grey heron
+  scientific: Ardea cinerea
+  key: 9797180
+  peers: birds
+  habitats: fresh water, coast
+  article: Grey heron @ 1392570981
+  open: A bird of wetland areas, it can be seen around lakes, rivers, ponds, marshes and on the sea coast.
+  lives: A bird of wetland areas, it can be seen around lakes, rivers, ponds, marshes and on the sea coast.
+  look [colours=white,black]: They have a white head and neck with a broad black stripe that extends from the eye to the black crest.
+  look [colours=grey,white,black]: The body and wings are grey above and the underparts are greyish-white, with some black on the flanks.
+  look [size=bigger]: The grey heron is a large bird, standing up to 100 cm (40 in) tall and measuring 84–102 cm (33–40 in) long with a 155–195 cm (61–77 in) wingspan.

@@ -1,0 +1,72 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+Bluebell
+  scientific: Hyacinthoides non-scripta
+  key: 5304283
+  peers: plants
+  also: Common bluebell, English bluebell
+  habitats: woodland
+  article: Hyacinthoides non-scripta @ 1380860747
+  open: It is known in English as the common bluebell, English bluebell or simply bluebell, a name which is used in Scotland to refer to the harebell, Campanula rotundifolia.
+  lives: Bluebells are a species of deciduous woodland over much of their range, flowering and leafing early before the canopy closes in late spring.
+  look [flower=bell or tube;colours=blue,purple]: In spring, H. non-scripta produces a nodding, one-sided inflorescence of 5–12 tubular, sweet-scented violet–blue flowers, with strongly recurved tepals, and 3–6 long, linear, basal leaves.
+  look: The flowers are strongly and sweetly scented.
+
+Snowdrop
+  scientific: Galanthus nivalis
+  key: 2855356
+  peers: plants
+  also: Common snowdrop
+  habitats: woodland, gardens
+  article: Galanthus nivalis @ 1364735232
+  picture: Galanthus nivalis close-up aka.jpg
+  open: Galanthus nivalis, the snowdrop or common snowdrop, is the best-known and most widespread of the 20 species in its genus, Galanthus.
+  open: Snowdrops are among the first bulbs to bloom in spring and can form impressive carpets of white in areas where they are native or have been naturalised.
+  lives: Galanthus nivalis is widely grown in gardens, particularly in northern Europe, and is widely naturalised in woodlands in the regions where it is grown.
+  look [flower=bell or tube;colours=white]: From between them emerges a solitary, pendulous, bell-shaped white flower, held on a slender pedicel.
+  look [colours=green]: The inner surface has a faint green mark covering all or most of it.
+  look: Galanthus nivalis grows to around 7–15 cm tall, flowering between January and April in the northern temperate zone (January–May in the wild).
+
+Primrose
+  scientific: Primula vulgaris
+  key: 5414335
+  peers: plants
+  also: Common primrose, English primrose
+  habitats: woodland, grassland, farmland
+  article: Primula vulgaris @ 1377355693
+  picture: 20220403 105636 Primula vulgaris Huds.jpg
+  open: Primula vulgaris is a species of flowering plant in the family Primulaceae, native to Eurasia.
+  lives: In appropriate conditions, P. vulgaris can cover the ground in open woods and shaded hedgerows.
+  lives: Occasionally it also appears in meadows.
+  look [colours=yellow,white,pink]: They are typically pale yellow, though white or pink forms are often seen in nature.
+  look: Primula vulgaris is a perennial growing 10–30 centimetres (4–12 inches) tall, with a basal rosette of leaves which are more-or-less evergreen in favoured habitats.
+
+Common poppy
+  scientific: Papaver rhoeas
+  key: 2888443
+  peers: plants
+  also: Corn poppy, field poppy
+  habitats: grassland, farmland
+  article: Papaver rhoeas @ 1375086318
+  open: As the plant thrives in areas of disturbed soil, it was often abundant in agricultural fields before the advent of herbicides.
+  lives: It grows in fields, beside roads, and on grasslands.
+  look [flower=open petals;colours=red,black]: The stems hold single flowers, which are large and showy, 5–10 cm (2–4 in) across, with four petals that are vivid red, most commonly with a black spot at their base.
+  look: The petals slightly overlap each other.
+
+Foxglove
+  scientific: Digitalis purpurea
+  key: 5414995
+  peers: plants
+  also: Common foxglove
+  habitats: woodland, heath, coast, farmland, moor
+  article: Digitalis purpurea @ 1385880245
+  open: Digitalis purpurea, the foxglove or common foxglove, is a toxic species of flowering plant in the plantain family Plantaginaceae, native to and widespread throughout most of temperate Europe.
+  lives: Digitalis purpurea grows in acidic soils, in partial sunlight to deep shade, in a range of habitats, including open woods, woodland clearings, moorland and heath margins, sea-cliffs, rocky mountain slopes and hedge banks.
+  look [flower=bell or tube]: The flowers are arranged in a showy, terminal, elongated cluster, and each flower is tubular and pendent.
+  look [colours=purple,pink,yellow,white]: The flowers are typically purple, but some plants, especially those under cultivation, may be pink, rose, yellow, or white.
+  look: The inside surface of the flower tube is heavily spotted.

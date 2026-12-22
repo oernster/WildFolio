@@ -1,0 +1,69 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+Common limpet
+  scientific: Patella vulgata
+  key: 5190391
+  peers: shore life
+  also: European limpet
+  habitats: coast
+  article: Patella vulgata @ 1387326081
+  open: Patella vulgata, common name the common limpet or common European limpet is a species of sea snail.
+  open: This species occurs in the waters of Western Europe.
+  lives: Patella vulgata is found attached to firm substrates from the high shore to the edge of the sublittoral zone, although it predominates in areas of wave action.
+  look [body=shell]: Its shell is conical, up to around 6 cm long, and lacks defined chirality.
+  look: Patella vulgata is found attached to firm substrates from the high shore to the edge of the sublittoral zone, although it predominates in areas of wave action.
+
+Shore crab
+  scientific: Carcinus maenas
+  key: 5178595
+  peers: shore life
+  also: Green shore crab
+  habitats: coast
+  article: Carcinus maenas @ 1387639256
+  open [body=legs and claws]: Carcinus maenas is a common littoral crab.
+  open: In the British Isles, it is generally referred to as the shore crab or green shore crab.
+  lives: Carcinus maenas is native to European and North African coasts as far as the Baltic Sea in the east, and Iceland and Central Norway in the north, and is one of the most common crabs throughout much of its range.
+  look [colours=green,brown,grey,red]: The colour of C. maenas varies greatly, from green to brown, grey, or red.
+  look: The carapace has five short teeth along the rim behind each eye, and three undulations between the eyes.
+
+Common starfish
+  scientific: Asterias rubens
+  key: 7765831
+  peers: shore life
+  also: Common sea star
+  habitats: coast
+  article: Common starfish @ 1379223320
+  open: The common starfish, common sea star or sugar starfish (Asterias rubens) is the most common and familiar starfish in the north-east Atlantic.
+  lives: The common starfish is found on rocky and gravelly substrates where it feeds on mollusks and other benthic invertebrates.
+  look [body=arms]: The common starfish normally has five arms, broad at their base and gradually tapering to a point at their tips, which are often turned up slightly.
+  look [colours=orange,brown,purple]: The common starfish is usually orange or brownish in color, and sometimes violet; specimens found in deeper waters are pale.
+
+Beadlet anemone
+  scientific: Actinia equina
+  key: 2256559
+  peers: shore life
+  also: Sea tomato
+  habitats: coast
+  article: Beadlet anemone @ 1385166258
+  open: It is highly adapted to the intertidal zone as it can tolerate both high temperatures and desiccation.
+  lives: The beadlet anemone (Actinia equina), also known as the sea tomato, is a common sea anemone found on rocky shores around all coasts of Northern and Western Europe as well as the Mediterranean Sea, along the Atlantic coast of Africa as far south as South Africa, Australia and the coasts of East Asia.
+  look [body=tentacles]: Underwater, it displays up to 192 tentacles, arranged in six circles.
+  look [colours=red,brown,green,orange]: Out of water, the tentacles retract and the anemone resembles a blob of red, brown, green or orange jelly, up to about 5 centimetres (2.0 in) across.
+  look: Beadlet anemones can live in solitary or in aggregations.
+
+Moon jellyfish
+  scientific: Aurelia aurita
+  key: 2264442
+  peers: shore life
+  also: Common jellyfish, moon jelly
+  habitats: coast
+  article: Aurelia aurita @ 1383738367
+  open: The species now identified as A. aurita is only found in the north Atlantic and in Argentina and is not dangerous to humans.
+  lives: They can be found in estuaries, bays, fjords, and polluted waters, among other habitats.
+  look: Like other species in the genus, the jellyfish is almost entirely translucent, usually about 25–40 cm (10–16 in) in diameter, and can be recognized by its four horseshoe-shaped gonads, easily seen through the top of the bell.
+  look [body=tentacles]: It feeds by collecting medusae, plankton, copepods, mollusks, and fish eggs with its short, fine tentacles, and bringing them into its body for digestion.

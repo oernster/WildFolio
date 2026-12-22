@@ -1,0 +1,67 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+Fly agaric
+  scientific: Amanita muscaria
+  key: 8168319
+  peers: fungi
+  also: Red toadstool
+  habitats: woodland
+  article: Amanita muscaria @ 1389957694
+  open: Amanita muscaria, commonly known as the fly agaric or fly amanita or simply red toadstool, is a basidiomycete fungus of the genus Amanita.
+  lives: A. muscaria is a cosmopolitan mushroom, native to conifer and deciduous woodlands throughout the temperate and boreal regions of the Northern Hemisphere, including higher elevations of warmer latitudes in regions such as Hindu Kush, the Mediterranean and also Central America.
+  look [shape=cap on a stem;colours=red,white]: It is a distinctive, large, white-gilled mushroom typically featuring a bright red cap covered with white warts.
+  look [colours=red]: The bright red cap ranges from 5–30 centimetres (2–12 inches) in diameter.
+  look: Age and rain may cause the red colour to fade and the warts to fall off.
+
+Velvet shank
+  scientific: Flammulina velutipes
+  key: 3341441
+  peers: fungi
+  also: Velvet foot, velvet stem
+  article: Flammulina velutipes @ 1389977802
+  picture: Fluweelpootje, (Flammulina velutipes), 22-01-2026. (d.j.b.). 01.jpg
+  open: Flammulina velutipes, the velvet foot, velvet stem, velvet shank or wild enoki, is a species of gilled mushroom in the family Physalacriaceae.
+  open: Velvet shank is saprotrophic especially on dead or dying elm, as well as ash, beech and oak.
+  look [colours=orange]: The cap is light orange, darker toward the center.
+  look [shape=cap on a stem;colours=yellow,brown]: The flesh of the cap is yellow, while that of the stem is brown.
+  look: The stem fades to a darker color near the base.
+
+Jelly ear
+  scientific: Auricularia auricula-judae
+  key: 5249271
+  peers: fungi
+  also: Wood ear
+  article: Auricularia auricula-judae @ 1331010774
+  open: They grow on wood, especially elder.
+  open: The fungus can be found throughout the year in Europe, where it normally grows on wood of broadleaf trees and shrubs.
+  look [shape=cup or ear;colours=brown]: Basidiocarps (fruit bodies) are brown, gelatinous, and have a noticeably ear-like shape.
+  look: It is often reminiscent of a floppy ear, but can also be cup-shaped.
+  look: The colour becomes darker with age.
+
+Turkey tail
+  scientific: Trametes versicolor
+  key: 2548311
+  peers: fungi
+  article: Trametes versicolor @ 1382067870
+  open: Because its shape is similar to that of a wild turkey's tail feathers when spread, T. versicolor is most commonly referred to as turkey tail.
+  open: T. versicolor commonly grows in tiled layers in groups or rows on logs and stumps of deciduous trees.
+  look [shape=bracket]: The fruiting body is somewhat semicircular, with no discernable stalk, and the tough flesh is 1–3 millimetres (1⁄16–1⁄8 in) thick.
+  look [colours=brown,black]: It is often triangular or round, with zones of fine hairs coloured rust-brown or darker brown, sometimes with black zones.
+
+Common puffball
+  scientific: Lycoperdon perlatum
+  key: 5243258
+  peers: fungi
+  also: Warted puffball, devil's snuff-box
+  habitats: woodland, grassland, gardens, farmland
+  article: Lycoperdon perlatum @ 1382359879
+  open [shape=ball]: It is a medium-sized puffball with a round fruit body tapering to a wide stalk, and dimensions of 1.5 to 6 cm (1⁄2 to 2 1⁄4 in) wide by 3 to 10 cm (1 1⁄4 to 4 in) tall.
+  lives: A widespread species with a cosmopolitan distribution, the species grows in fields, gardens, and grassy clearings.
+  lives: Typical habitats include woods, grassy areas, and along roads.
+  look [colours=white]: It is off-white with a top covered in short spiny bumps or "jewels", which are easily rubbed off to leave a netlike pattern on the surface.
+  look [colours=brown]: When mature it becomes brown and a hole in the top opens to release spores in a burst when the body is compressed by touch or falling raindrops.

@@ -1,0 +1,62 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# A species is a line at the margin; the lines beneath tell of it. "open" is
+# its opening, "lives" where it lives, "look" what to look for. In brackets are
+# the answers a sentence gives to its group's questions. A species with no
+# "lives" has an article that names no habitat of the eight.
+
+Common frog
+  scientific: Rana temporaria
+  key: 2426805
+  peers: amphibians
+  habitats: fresh water, gardens
+  article: Common frog @ 1371074037
+  open: The nominative, and most common, subspecies Rana temporaria temporaria is a largely terrestrial frog native to Europe.
+  lives: Outside the breeding season, common frogs live a solitary life in damp wetland niches near ponds or marshes or among long riparian grass.
+  lives: They will re-emerge as early as February if conditions are favorable, and migrate to bodies of water such as garden ponds to spawn.
+  look [legs=with legs]: They have plump bodies with rounded snouts, webbed feet, and long hind legs adapted for swimming and hopping on land.
+  look [colours=green,brown,grey,yellow,red]: In addition, its back and flanks vary in colour from olive green to grey-brown, brown, olive brown, grey, yellowish and rufous.
+
+Smooth newt
+  scientific: Lissotriton vulgaris
+  key: 5218405
+  peers: amphibians
+  also: Common newt
+  habitats: woodland, grassland, fresh water, gardens
+  article: Smooth newt @ 1388896497
+  open: The smooth newt, European newt, northern smooth newt or common newt (Lissotriton vulgaris) is a species of newt.
+  open: For most of the year, smooth newts live on land, are mostly nocturnal, and hide during the day.
+  lives: On land, it inhabits wooded areas (dense coniferous woods are avoided), as well as more open areas such as damp meadows, field edges, parks, and gardens.
+  lives: Between spring and summer, they breed in ponds or similar bodies of water.
+  look [colours=brown,orange,white]: Individuals are brown with a spotted underside that ranges in colour from orange to white.
+  look: They reach an average length of 8–11 cm (3.1–4.3 in), with males being larger than females.
+  look: Males develop a more vivid colour pattern and a conspicuous skin seam (crest) on their back during the breeding season.
+
+Grass snake
+  scientific: Natrix helvetica
+  key: 9350124
+  peers: reptiles
+  also: Barred grass snake
+  habitats: woodland, grassland, fresh water, gardens, farmland
+  article: Barred grass snake @ 1372106987
+  open [legs=no legs]: The barred grass snake (Natrix helvetica) is a non-venomous colubrid snake from Western Europe, typically living in and close to water.
+  lives: The preferred habitat appears to be open woodland and "edge" habitats, such as the edges of fields and woodlands.
+  lives: Pond edges are also favoured and the relatively high likelihood of observing this elusive species in such areas may explain why they are associated with ponds and water.
+  lives: Barred grass snakes also inhabit gardens and parks in their native range, as well as dry grasslands.
+  look [colours=green,grey,black]: The barred grass snake has a dark grey-green upper body with distinctive black markings in the form of bars running along its sides.
+  look [colours=yellow,black]: Like the grass snake, it has a distinctive yellow and black collar around its neck.
+  look: It can grow to over a metre in length.
+
+Slow worm
+  scientific: Anguis fragilis
+  key: 2468095
+  peers: reptiles
+  habitats: gardens
+  article: Common slow worm @ 1387339385
+  picture: Common slowworm (Anguis fragilis).jpg
+  open [legs=no legs]: The common slow worm (Anguis fragilis) is a non-venomous species of legless lizard native to Europe.
+  open: Despite its name, the common slow worm is neither a worm nor a snake.
+  lives: In the UK, slow worms are commonly encountered in gardens and allotments, where they can be encouraged to enter and assist in the removal of pest insects by placing black plastic or providing places to shelter such as piles of logs, corrugated iron sheets, or tiles.
+  look [legs=no legs]: Slow worms have an elongated body with a circular cross-section without limbs and reach a maximum length of up to 57.5cm.
+  look: The skin of slow worms is smooth, with scales that do not overlap.
+  look: There is no visible neck.
