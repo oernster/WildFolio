@@ -208,19 +208,52 @@ func TestTheGuideIsMade(t *testing.T) {
 	t.Parallel()
 	m, _ := maker(t, newGBIF())
 	robin := entry(t)
-	g, pictures, err := m.Guide(t.Context(), []Entry{robin}, nil)
+	g, pictures, files, err := m.Guide(t.Context(), []Entry{robin}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, ok := g.ByKey(robin.Key); !ok || len(pictures) != 1 || len(pictures[robin.Key]) == 0 || len(g.Datasets) != 2 {
+	if _, ok := g.ByKey(robin.Key); !ok || len(pictures) != 1 || len(pictures[robin.Key]) == 0 || files[robin.Key] != "A.jpg" || len(g.Datasets) != 2 {
 		t.Errorf("made %+v with %d pictures", g, len(pictures))
 	}
 	wrong, other := robin, robin
 	wrong.Key, wrong.Name = 8, "Wrong"
 	other.Key, other.Name = 9, "Other"
-	_, _, err = m.Guide(t.Context(), []Entry{wrong, robin, other}, nil)
+	_, _, _, err = m.Guide(t.Context(), []Entry{wrong, robin, other}, nil)
 	if !errors.Is(err, ErrName) || !strings.Contains(err.Error(), "Wrong: ") || !strings.Contains(err.Error(), "Other: ") {
 		t.Errorf("two wrong entries say %v", err)
+	}
+}
+
+// DATA-006: a licence that asks for credit is linked where it is published; one
+// that forbids passing a picture on has no address.
+func TestWhereALicenceIsPublished(t *testing.T) {
+	t.Parallel()
+	for licence, want := range map[string]string{
+		"CC0":             "https://creativecommons.org/publicdomain/zero/1.0/",
+		"CC BY 2.0":       "https://creativecommons.org/licenses/by/2.0/",
+		"CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+		"Public domain":   "",
+	} {
+		if got, free := licenceAddress(licence); !free || got != want {
+			t.Errorf("%s is at %q (%v), want %q", licence, got, free, want)
+		}
+	}
+	for _, closed := range []string{"", "CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY", "GFDL", "CC BY-SA 4.0 or later"} {
+		if got, free := licenceAddress(closed); free {
+			t.Errorf("%q passed, at %q", closed, got)
+		}
+	}
+}
+
+// DATA-006: the credits link a picture's file and its licence, whatever the
+// file is called.
+func TestAPictureIsCredited(t *testing.T) {
+	t.Parallel()
+	g := domain.NewGuide([]domain.Species{{Key: 1, Name: "Robin", Picture: domain.Picture{Maker: "Someone", Licence: "CC BY 4.0"}}}, nil)
+	got := Credits(g, Files{1: "A [b] (c).jpg"})
+	const want = `| [A \[b\] (c).jpg](https://commons.wikimedia.org/wiki/File:A_%5Bb%5D_%28c%29.jpg) | Someone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |`
+	if !strings.Contains(got, want) {
+		t.Errorf("%q is not in %q", want, got)
 	}
 }
 

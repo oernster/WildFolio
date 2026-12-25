@@ -46,10 +46,13 @@ type Maker struct {
 	Plants map[string]PlantMonths
 }
 
-// Made is a species with its picture, a JPEG.
+// Made is a species with its picture (a JPEG) and the name of the Wikimedia
+// Commons file the picture is of. The name is no part of the species: it can
+// say where the picture was taken, which the app never tells (I-9).
 type Made struct {
 	domain.Species
 	JPEG []byte
+	File string
 }
 
 // The size a picture is kept within (the largest place it is shown in) and
@@ -100,7 +103,7 @@ func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
 		Article: e.Article, Revision: e.Revision, Opening: strings.Join(sentences(e.Opening), " "), Looks: sentences(e.Looks), Traits: e.Traits(),
 		Picture: pic, Peers: e.Peers, Records: records, Flowering: plant.Flowering, Leaf: plant.Leaf,
 	}
-	return Made{Species: s, JPEG: body}, nil
+	return Made{Species: s, JPEG: body, File: a.Main.Name}, nil
 }
 
 // eating are the words no sentence about a plant or a fungus may hold, by
@@ -132,13 +135,10 @@ func holds(a article.Article, e Entry) error {
 	return nil
 }
 
-// free are the beginnings of the licences a picture may be passed on under.
-var free = []string{"CC0", "Public domain", "CC BY ", "CC BY-SA "}
-
 // picture fetches p and keeps it whole within its largest place. Encoding it
 // afresh leaves out whatever the camera wrote.
 func (m Maker) picture(ctx context.Context, p article.Picture) (domain.Picture, []byte, error) {
-	if !p.Usable() || p.Author == "" || !slices.ContainsFunc(free, func(l string) bool { return strings.HasPrefix(p.Licence, l) }) {
+	if _, free := licenceAddress(p.Licence); !free || !p.Usable() || p.Author == "" {
 		return domain.Picture{}, nil, fmt.Errorf("%w: %q by %q under %q", ErrPicture, p.Name, p.Author, p.Licence)
 	}
 	img, err := m.Images.Picture(ctx, p.Link)

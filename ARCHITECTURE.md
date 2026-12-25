@@ -63,7 +63,8 @@ cmd/wildfolio               the composition root
 cmd/packguide               makes the guide and SOURCES.md from the lists and sources
 cmd/genicon                 the launcher icon, from assets/app-icon.png
 cmd/screenshot              writes the screens as pictures; holds the golden images
-species/                    the list of species, a text file a group; peers.txt
+species/                    the list of species, a text file a group; peers.txt;
+                            pictures.json, each picture's file name, never in the app
 files.go                    the files built in from the repository's root
 appload/                    the AppLoad manifest
 testkit/                    the small made-up guide the tests share

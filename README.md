@@ -159,3 +159,5 @@ The guide built in keeps its sources' licences:
   [SOURCES.md](SOURCES.md).
 - The Plant Atlas is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - The counts come from records published through GBIF under CC0 or CC BY 4.0.
+
+[NOTICE.md](NOTICE.md) says what the GPL covers and what it does not.

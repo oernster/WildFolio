@@ -612,6 +612,9 @@ On the maintainer's computer, by the packing command:
 - **DATA-005 Checked by eye:** each species' picture and sentences are looked at by a
   person before the species enters the list, since a sentence can be word for word
   and still be wrong.
+- **DATA-006 Credits:** the packing command shall write in SOURCES.md, for each
+  picture, its maker and links to its Wikimedia Commons file and to its licence. The
+  file's name can say where the picture was taken, so it stays out of the app.
 - **Notebooks:** a file for each sighting beside the journal, holding its pages, layers
   and strokes, each stroke with its pen, its colour and its points, each point with its width.
 - **State kept on the tablet:** the region, the journal, its notebooks and articles read. They stay
@@ -624,7 +627,8 @@ On the maintainer's computer, by the packing command:
 The app's own code is GPL-3.0. The built-in guide carries its sources' licences:
 Wikipedia's words are CC BY-SA 4.0; each picture has its own licence, shown with it;
 the Plant Atlas is CC BY 4.0; GBIF's counts are drawn from records under CC0 and CC
-BY, credited by the datasets that gave most. About and Licence say which is which.
+BY, credited by the datasets that gave most. About and Licence say which is which;
+NOTICE.md says what the GPL covers here.
 Decision: words and pictures are built in, unlike in CurioVault and InkEpoch,
 because a field guide is used where there is no network.
 

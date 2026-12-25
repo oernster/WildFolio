@@ -18,27 +18,27 @@ import (
 // question at a time.
 const atOnce = 4
 
-// Guide makes the whole guide from the lists, with each species' picture by
-// its key.
-func (m Maker) Guide(ctx context.Context, entries []Entry, taxa map[string][]Taxon) (*domain.Guide, map[int][]byte, error) {
+// Guide makes the whole guide from the lists, with each species' picture and
+// the name of the file it is of, both by its key.
+func (m Maker) Guide(ctx context.Context, entries []Entry, taxa map[string][]Taxon) (*domain.Guide, map[int][]byte, Files, error) {
 	peers, err := m.Peers(ctx, taxa)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	made, err := m.all(ctx, entries)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
-	pictures := map[int][]byte{}
+	pictures, files := map[int][]byte{}, Files{}
 	species, keys := make([]domain.Species, len(made)), make([]int, len(made))
 	for i, s := range made {
-		species[i], keys[i], pictures[s.Key] = s.Species, s.Key, s.JPEG
+		species[i], keys[i], pictures[s.Key], files[s.Key] = s.Species, s.Key, s.JPEG, s.File
 	}
 	g := domain.NewGuide(species, peers)
 	if g.Datasets, err = m.GBIF.Datasets(ctx, keys); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
-	return g, pictures, nil
+	return g, pictures, files, nil
 }
 
 // all makes every entry, a few at once. It tells every fault rather than the

@@ -62,7 +62,24 @@ func TestTheCreditsAreThoseOfTheGuide(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.ReplaceAll(string(said), "\r", "") != sources.Credits(built(t)) {
+	raw, err := os.ReadFile(filepath.Join(lists, sources.FilesList))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var files sources.Files
+	if err := json.Unmarshal(raw, &files); err != nil {
+		t.Fatal(err)
+	}
+	g := built(t)
+	if len(files) != len(g.Species) {
+		t.Errorf("%d pictures are named for %d species", len(files), len(g.Species))
+	}
+	for _, s := range g.Species {
+		if files[s.Key] == "" {
+			t.Errorf("%s's picture names no file", s.Name)
+		}
+	}
+	if strings.ReplaceAll(string(said), "\r", "") != sources.Credits(g, files) {
 		t.Error("SOURCES.md differs from the guide: pack it again")
 	}
 }

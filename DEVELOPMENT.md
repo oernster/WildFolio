@@ -139,8 +139,8 @@ its lines mean.
    go run ./cmd/packguide
    ```
 
-   It names whatever is wrong. When all is well it writes the guide and
-   `SOURCES.md`; it keeps the sources' answers in `build\sources`, so a second
+   It names whatever is wrong. When all is well it writes the guide,
+   `species\pictures.json` (each picture's file name) and `SOURCES.md`; it keeps the sources' answers in `build\sources`, so a second
    run asks only for what is new. Delete that folder to count everything afresh.
 5. Run `.\test.ps1`. `tests/fit` says whether every word has room in both
    layouts. A golden image that changes is looked at, then redrawn.

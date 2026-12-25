@@ -4,8 +4,8 @@
 //
 //	go run ./cmd/packguide
 //
-// It writes internal/infrastructure/guide/data and SOURCES.md, stopping at the first thing
-// wrong. Answers from the sources are kept in build/sources: delete that folder
+// It writes internal/infrastructure/guide/data, species\pictures.json and
+// SOURCES.md, stopping at the first thing wrong. Answers from the sources are kept in build/sources: delete that folder
 // to count afresh.
 //
 //	go run ./cmd/packguide -article "Common frog"
@@ -16,6 +16,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"image"
@@ -23,8 +24,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
+	"remarkablepro-common/infrastructure/atomic"
 	"remarkablepro-common/infrastructure/pace"
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/wikipedia"
@@ -102,7 +105,7 @@ func pack(ctx context.Context, m sources.Maker) error {
 	if err != nil {
 		return err
 	}
-	g, pictures, err := m.Guide(ctx, entries, taxa)
+	g, pictures, files, err := m.Guide(ctx, entries, taxa)
 	if err != nil {
 		return err
 	}
@@ -114,6 +117,13 @@ func pack(ctx context.Context, m sources.Maker) error {
 	if err := guide.Write(target, g, pictures); err != nil {
 		return err
 	}
+	names, err := json.MarshalIndent(files, "", " ")
+	if err != nil {
+		return err
+	}
+	if err := atomic.Write(filepath.Join(lists, sources.FilesList), append(names, '\n')); err != nil {
+		return err
+	}
 	const readable = 0o644
-	return os.WriteFile(credits, []byte(sources.Credits(g)), readable)
+	return os.WriteFile(credits, []byte(sources.Credits(g, files)), readable)
 }
