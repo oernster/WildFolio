@@ -71,7 +71,7 @@ Out of scope (decided, not deferred):
 - Plant Atlas 2020, flowering and leafing months:
   <https://zenodo.org/records/11092846>
 - CurioVault: REQUIREMENTS.md, whose front page and article reader this follows
-- ChronoAtlas: REQUIREMENTS.md, whose search by letters this follows
+- InkEpoch: REQUIREMENTS.md, whose search by letters this follows
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg, the front page in each layout;
   LAYOUT-SPECIES-MOCKUP.svg and PORTRAIT-SPECIES-MOCKUP.svg, a species;
@@ -88,7 +88,7 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-A fifth AppLoad application beside InkBoard, Inkquirer, CurioVault and ChronoAtlas,
+A fifth AppLoad application beside InkBoard, Inkquirer, CurioVault and InkEpoch,
 sharing their code through the `reMarkablePro-common` module.
 
 ### 2.2 User classes
@@ -123,7 +123,7 @@ The sources, measured on 2026-12-22:
 - C-4: No user-specific data in source code, documentation or tests.
 - C-5: Code the other apps share comes from `reMarkablePro-common` through a
   `replace` directive to the sibling folder; a piece a second app needs moves there
-  rather than being copied. ChronoAtlas's letter keys move there for FR-018.
+  rather than being copied. InkEpoch's letter keys move there for FR-018.
 - C-6: Clean architecture as in the other apps: ui → application → domain ←
   infrastructure, held by structural tests; domain and application at 100%
   coverage. Go only, with no cgo.
@@ -625,7 +625,7 @@ The app's own code is GPL-3.0. The built-in guide carries its sources' licences:
 Wikipedia's words are CC BY-SA 4.0; each picture has its own licence, shown with it;
 the Plant Atlas is CC BY 4.0; GBIF's counts are drawn from records under CC0 and CC
 BY, credited by the datasets that gave most. About and Licence say which is which.
-Decision: words and pictures are built in, unlike in CurioVault and ChronoAtlas,
+Decision: words and pictures are built in, unlike in CurioVault and InkEpoch,
 because a field guide is used where there is no network.
 
 ### 4.2 Localisation
