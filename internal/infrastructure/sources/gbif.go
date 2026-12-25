@@ -1,12 +1,16 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
+	"strings"
 
 	"remarkablepro-common/infrastructure/webjson"
 
@@ -109,19 +113,35 @@ func (g GBIF) facet(ctx context.Context, name string, most int, nation string, k
 	return got.Facets[0].Counts, nil
 }
 
-// credited is how many datasets are credited by name.
-const credited = 3
+const (
+	// credited is how many datasets are credited by name.
+	credited = 3
+	// together is how many species GBIF is asked about at once. It answers 200
+	// and refuses 250.
+	together = 100
+	// datasets is more than hold records of so many species: 733 did.
+	datasets = 1000
+)
 
 // Datasets are the titles of those that gave most records of keys.
 func (g GBIF) Datasets(ctx context.Context, keys []int) ([]string, error) {
-	counted, err := g.facet(ctx, "datasetKey", credited, "", keys)
-	if err != nil {
-		return nil, err
+	records := map[string]int{}
+	for some := range slices.Chunk(keys, together) {
+		found, err := g.facet(ctx, "datasetKey", datasets, "", some)
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range found {
+			records[c.Name] += c.Count
+		}
 	}
+	names := slices.SortedFunc(maps.Keys(records), func(a, b string) int {
+		return cmp.Or(records[b]-records[a], strings.Compare(a, b))
+	})
 	var out []string
-	for _, c := range counted {
+	for _, name := range names[:min(credited, len(names))] {
 		var set struct{ Title string }
-		if err := g.ask(ctx, "/dataset/"+url.PathEscape(c.Name), nil, &set); err != nil {
+		if err := g.ask(ctx, "/dataset/"+url.PathEscape(name), nil, &set); err != nil {
 			return nil, err
 		}
 		out = append(out, set.Title)

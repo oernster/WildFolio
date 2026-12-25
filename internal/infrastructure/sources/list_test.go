@@ -48,6 +48,21 @@ func TestAListIsRead(t *testing.T) {
 	}
 }
 
+func TestTheNameAskedFor(t *testing.T) {
+	t.Parallel()
+	if e := entry(t); e.asked() != "Erithacus rubecula" {
+		t.Errorf("asked for %q", e.asked())
+	}
+	text := strings.Replace(robin, "  key:", "  author: Linnaeus, 1758\n  key:", 1)
+	list, err := ReadList(domain.Birds, text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if e := list[0]; e.asked() != "Erithacus rubecula Linnaeus, 1758" || e.Scientific != "Erithacus rubecula" {
+		t.Errorf("asked for %q, shown as %q", e.asked(), e.Scientific)
+	}
+}
+
 func TestAListThatIsWrong(t *testing.T) {
 	t.Parallel()
 	for name, change := range map[string][2]string{

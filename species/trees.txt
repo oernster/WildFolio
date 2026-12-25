@@ -65,3 +65,419 @@ Gorse
   open: Growing to 4.5 metres (10 ft) tall, it is an evergreen shrub.
   look [leaves=spiny;colours=green]: The young stems are green, with the shoots and leaves modified into green spines, 1–3 centimetres (1⁄2–1 1⁄4 in) long.
   look [colours=yellow]: The solitary flowers are yellow, 1–2 cm (1⁄2–3⁄4 in) long, with the pea-flower structure typical of the Fabaceae; they are produced throughout the year, but mainly over a long period in spring.
+
+Ash
+  scientific: Fraxinus excelsior
+  key: 3172358
+  peers: plants
+  also: European ash, common ash
+  article: Fraxinus excelsior @ 1391378430
+  open: Fraxinus excelsior, known as the ash, or European ash or common ash to distinguish it from other types of ash, is a flowering plant species in the olive family Oleaceae.
+  look [colours=green,grey,black]: The shoots are stout, greenish-grey, with jet-black buds (which distinguish it from most other ash species, which have grey or brown buds).
+  look: The fruit is a samara 2.5–4.5 cm (0.98–1.77 in) long and 5–8 mm (0.20–0.31 in) broad, often hanging in bunches through the winter; they are often called 'ash keys'.
+
+Beech
+  scientific: Fagus sylvatica
+  key: 2882316
+  peers: plants
+  also: European beech, common beech
+  habitats: woodland
+  article: Fagus sylvatica @ 1385287958
+  picture: Fagus sylvatica 1 (cropped).JPG
+  open: Fagus sylvatica, the European beech or common beech, is a species of tree in the flowering plant family Fagaceae.
+  lives: Like most trees, its form depends on the location; in forest areas, F. sylvatica grows to over 30 m (98 ft), with branches being high up on the trunk.
+  look [colours=grey]: It can grow to a height of more than 40 metres (130 feet) and has smooth silvery-grey bark, large leaf area, and a short trunk with low branches.
+  look [leaves=plain edged]: The leaves are alternate, simple, and entire or with a slightly crenate margin, 5–10 cm (2–3 7⁄8 in) long and 3–7 cm (1.2–2.8 in) broad, with 6–7 veins on each side of the leaf (as opposed to 7–10 veins in F. orientalis).
+
+Silver birch
+  scientific: Betula pendula
+  key: 5331916
+  peers: plants
+  habitats: heath, gardens
+  article: Betula pendula @ 1377221570
+  open: Betula pendula, the silver birch, is a species of tree in the flowering plant family, Betulaceae.
+  lives: It is planted as a decorative tree in parks and gardens, and is used for forest products such as joinery timber, plywood, firewood, tanning, racecourse jumps, and brooms.
+  lives: It needs plenty of light and does best on dry, acidic soils and is found on heathland, mountainsides, and clinging to crags.
+  look [colours=white]: The trees can reach a height of 30 m, and have white bark that sheds regularly.
+  look [colours=yellow,brown]: The twigs are slender and often pendulous and the leaves are roughly triangular with doubly serrate margins and turn yellow and brown in autumn before they fall.
+
+Scots pine
+  scientific: Pinus sylvestris
+  key: 5285637
+  peers: plants
+  article: Pinus sylvestris @ 1390606202
+  open: It is known as the Scots pine in English, alternatively as the Scotch pine in the United States, and occasionally the Baltic pine or European red pine.
+  open: The pine formed much of the Caledonian Forest, which once covered much of the Scottish Highlands.
+  look [colours=blue,green,orange,red]: It can readily be identified by its combination of fairly short, blue-green leaves and orange-red bark.
+  look [colours=orange,red,grey,brown]: The bark is thick, flaky and orange-red when young to scaly and gray-brown in maturity, sometimes retaining the former on the upper portion.
+
+Hazel
+  scientific: Corylus avellana
+  key: 2875979
+  peers: plants
+  also: Common hazel
+  habitats: woodland, farmland
+  article: Corylus avellana @ 1390870187
+  picture: Hazelnoten aan een hazelaar 19-08-2026 (d.j.b.) 02.jpg
+  open: Corylus avellana, the common hazel, is a species of flowering plant in the birch family Betulaceae.
+  open: The shrubs usually grow 3–8 metres (10–26 feet) tall.
+  lives: This shrub is common in many European woodlands.
+  lives: It is an important component of the hedgerows that were the traditional field boundaries in lowland England.
+  look: The leaves are deciduous, rounded, 6–12 centimetres (2 1⁄2–4 1⁄2 inches) long and across, softly hairy on both surfaces, and with a double-serrate margin.
+  look [colours=yellow,red]: Male catkins are pale yellow and 5–12 cm long, while female flowers are very small and largely concealed in the buds with only the bright red 1–3 millimetres (1⁄16–1⁄8 in) long styles visible.
+
+Rowan
+  scientific: Sorbus aucuparia
+  key: 3012167
+  peers: plants
+  also: Mountain ash
+  habitats: woodland
+  article: Sorbus aucuparia @ 1388848394
+  open: Sorbus aucuparia, commonly called rowan (/ˈroʊən/, also UK: /ˈraʊən/) and mountain-ash, is an Old World species of deciduous tree or shrub in the rose family.
+  lives: It can be found in light woodland of all kinds and as a pioneer species over fallen dead trees or in clearcuttings, and at the edge of forests or at the sides of roads.
+  look: The tree has a slender trunk with smooth bark, a loose and roundish crown, and its leaves are pinnate in pairs of leaflets on a central vein with a terminal leaflet.
+  look [colours=green,orange,red]: The fruit are green before they ripen and then typically turn to orange or scarlet when ripe.
+
+Ivy
+  scientific: Hedera helix
+  key: 8351737
+  peers: plants
+  also: Common ivy, English ivy
+  article: Hedera helix @ 1393194721
+  open: Hedera helix, commonly known as common ivy or English ivy, is a species of flowering plant in the family Araliaceae.
+  open: It is a clinging evergreen vine that grows on tree trunks, walls, fences, waste spaces, and wild habitats.
+  look [leaves=lobed]: The leaves are alternate, 50–100 mm (2–4 in) long, with a 15–20 mm (0.6–0.8 in) petiole; they are of two types, with palmately five-lobed juvenile leaves on creeping and climbing stems, and unlobed cordate adult leaves on fertile flowering stems exposed to full sun, usually high in the crowns of trees or the top of rock faces.
+
+Alder
+  scientific: Alnus glutinosa
+  key: 2876213
+  peers: plants
+  also: Common alder, black alder
+  habitats: woodland, fresh water
+  article: Alnus glutinosa @ 1392908417
+  open: Alnus glutinosa, the common alder, black alder, European alder, European black alder, or just alder, is a species of tree in the family Betulaceae, native to most of Europe, southwest Asia and northern Africa.
+  lives: Its more usual habitat is forest edges, swamps and riverside corridors.
+  look [colours=green,brown,grey]: The bark of young trees is smooth, glossy and greenish-brown while in older trees it is dark grey and fissured.
+  look [leaves=toothed]: The leaves of the common alder are short-stalked, rounded, up to 10 centimetres (4 inches) long with a slightly wedge-shaped base and a wavy, serrated margin.
+
+Aspen
+  scientific: Populus tremula
+  key: 3040249
+  peers: plants
+  also: Common aspen, quaking aspen
+  article: Populus tremula @ 1385359883
+  open: Populus tremula (commonly called aspen, common aspen, Eurasian aspen, European aspen, or quaking aspen) is a species of poplar native to cool temperate regions of the Old World.
+  look: It is a substantial deciduous tree growing to 40 metres (130 ft) tall by 10 m (33 ft) broad, with a trunk attaining over 1 metre (3 ft 3 in) in diameter.
+  look [leaves=toothed]: The adult leaves, produced on branches of mature trees, are nearly round, slightly wider than long, 2–8 cm (1–3 in) diameter, with a coarsely toothed margin and a laterally flattened petiole 4–8 cm (2–3 in) long.
+
+Bell heather
+  scientific: Erica cinerea
+  key: 5333411
+  peers: plants
+  habitats: moor, heath, coast, woodland
+  article: Erica cinerea @ 1371143647
+  open: Erica cinerea, the bell heather, is a species of flowering plant in the heath family Ericaceae, native to western and central Europe.
+  lives: It mostly occurs on moors and heathland with relatively dry, acidic, nutrient poor soils.
+  lives: It occurs in coastal dune heath and dune slack and occasionally in woodland.
+  look: It is a low, spreading shrub growing to 15–60 centimetres (6–23 1⁄2 inches) tall, with fine needle-like leaves 4–8 millimetres (1⁄8–3⁄8 in) long arranged in whorls of three.
+  look [colours=purple,white]: The flowers are bell-shaped, purple (rarely white), 4–7 mm (1⁄8–1⁄4 in) long, produced in mid- to late summer.
+
+Blackthorn
+  scientific: Prunus spinosa
+  key: 3023221
+  peers: plants
+  also: Sloe
+  article: Prunus spinosa @ 1388445437
+  picture: Prunus spinosa Blüten 2.jpg
+  open: It is native to Europe and West Asia, and has been naturalised in parts of North America.
+  look [leaves=toothed]: The leaves are oval, 2–4.5 centimetres (3⁄4–1 3⁄4 inches) long and 1.2–2 cm (1⁄2–3⁄4 in) broad, with a serrated margin.
+  look [colours=white]: The flowers are about 1.5 cm (1⁄2 in) in diameter, with five creamy-white petals; they are produced shortly before the leaves in early spring, and are hermaphroditic and insect-pollinated.
+
+Broom
+  scientific: Cytisus scoparius
+  key: 5354656
+  peers: plants
+  also: Common broom
+  article: Cytisus scoparius @ 1392659237
+  open: In Great Britain and Ireland, the standard name is broom; this name is also used for other members of the Genisteae tribe, such as French broom or Spanish broom; and the term common broom is sometimes used for clarification.
+  look [colours=green]: Stems are ridged and green.
+  look [colours=yellow]: The shrubs have green shoots with small deciduous trifoliate leaves 5–15 millimetres (1⁄4–5⁄8 in) long, and in spring and summer are covered in profuse golden yellow flowers 20–30 mm (3⁄4–1 1⁄8 in) from top to bottom and 15–20 mm wide.
+
+Crab apple
+  scientific: Malus sylvestris
+  key: 3001509
+  peers: plants
+  also: European crab apple
+  habitats: woodland
+  article: Malus sylvestris @ 1389209861
+  open: Malus sylvestris, the European crab apple, also known as the European wild apple or simply the crab apple, is a species of the genus Malus.
+  lives: In Scotland, it is most commonly found in woodlands and wood pastures.
+  look: The leaves are roundish-oval and sometimes hairy on the underside.
+  look [colours=white,pink]: The hermaphrodite flowers appear in May to June, slightly preceding hawthorn, have white or pinkish petals and are insect-pollinated.
+  look: The bark is light brown and breaks up in flakes.
+
+Dog rose
+  scientific: Rosa canina
+  key: 3002461
+  peers: plants
+  article: Rosa canina @ 1385977264
+  open: Rosa canina, the dog rose, is a variable climbing, wild rose species native to Europe, northwest Africa, and western Asia.
+  look: Its multiple arching stems are covered with small, sharp, hooked prickles, which aid it in climbing.
+  look [colours=pink,white]: The dog rose blooms from June to July, with sweet-scented flowers that are usually pale pink, but can vary between a deep pink and white.
+
+Dogwood
+  scientific: Cornus sanguinea
+  key: 3082234
+  peers: plants
+  also: Common dogwood
+  article: Cornus sanguinea @ 1346406207
+  picture: 20170523Cornus sanguinea2.jpg
+  open: Cornus sanguinea, the common dogwood or bloody dogwood, is a species of dogwood native to most of Europe and western Asia, from England and central Scotland east to the Caspian Sea.
+  look [colours=white]: The hermaphrodite flowers are small, 5–10 millimetres (0.2–0.4 in) diameter, with four creamy white petals, produced in clusters 3–5 centimetres (1–2 in) diameter, and are insect pollinated.
+  look [colours=black]: The fruit is a globose black berry 5–8 millimetres (0.2–0.3 in) diameter, containing a single seed.
+
+Downy birch
+  scientific: Betula pubescens
+  key: 9118014
+  peers: plants
+  also: Moor birch
+  habitats: moor
+  article: Betula pubescens @ 1390857894
+  open: It is closely related to, and often confused with, the silver birch (B. pendula), but grows in wetter places with heavier soils and poorer drainage; smaller trees can also be confused with the dwarf birch (B. nana).
+  lives: The two have differences in habitat requirements, with downy birch more common on wet, poorly drained sites, such as clays and peat bogs, and silver birch found mainly on dry, sandy soils.
+  look: The shoots are grey-brown with fine downy.
+  look [leaves=toothed]: The leaves are ovate-acute, 2 to 5 cm (0.8 to 2.0 in) long and 1.5 to 4.5 cm (0.6 to 1.8 in) broad, with a finely serrated margin.
+  look: The bark of the downy birch is a dull greyish white, whereas the silver birch has striking white, papery bark with black fissures.
+
+Elder
+  scientific: Sambucus nigra
+  key: 2888728
+  peers: plants
+  also: Common elder, black elder
+  habitats: woodland, grassland, fresh water
+  article: Sambucus nigra @ 1380322926
+  open: Sambucus nigra is a temperate species of tree or shrub in the family Viburnaceae native to the Azores, Europe, and the Middle East.
+  lives: S. nigra grows in a wide range of habitats, including woodland, grassland, hedgerows, scrub, river banks, roadsides, railway banks and waste ground.
+  look: Common elder is a deciduous shrub or small tree often growing to 6–10 metres (20–33 ft) tall; exceptionally, trees can reach 15 m (49 ft) tall.
+  look [colours=white]: The individual flowers are ivory white, 5.5–7.5 millimetres (0.22–0.30 in) in diameter, with five petals, and despite having no nectar, produce a strong scent which attracts pollinating flies, beetles, and bees.
+
+European larch
+  scientific: Larix decidua
+  key: 2686212
+  peers: plants
+  article: Larix decidua @ 1375082537
+  open: Larix decidua, the European larch, is a species of larch native to the mountains of central Europe, in the Alps and Carpathian Mountains, with small disjunct lowland populations in northern Poland.
+  look: The leaves are needle-like, light green, 2–4 centimetres (3⁄4–1 5⁄8 in) long which turn bright yellow before they fall in the autumn, leaving the pale yellow-buff shoots bare until the next spring.
+  look: The old cones commonly remain on the tree for many years, turning dull grey-black.
+
+Field maple
+  scientific: Acer campestre
+  key: 3189863
+  peers: plants
+  article: Acer campestre @ 1366038360
+  picture: Acer campestre 004.jpg
+  open: It is native to much of continental Europe, Britain, southwest Asia from Turkey to the Caucasus, and north Africa in the Atlas Mountains.
+  look [leaves=lobed]: The leaves are in opposite pairs, 5–16 cm (2.0–6.3 in) long (including the 3–9 cm (1.2–3.5 in) petiole) and 5–10 cm (2.0–3.9 in) broad, with five blunt, rounded lobes with a smooth margin.
+
+Goat willow
+  scientific: Salix caprea
+  key: 5372952
+  peers: plants
+  also: Pussy willow, great sallow
+  habitats: fresh water
+  article: Salix caprea @ 1390259514
+  open: Salix caprea, known as goat willow, pussy willow or great sallow, is a common species of willow native to Europe and western and central Asia.
+  lives: S. caprea occurs both in wet/damp environments, such as riverbanks and lake shores, and in drier sites, wherever bare soil becomes available due to ground disturbance.
+  look: The leaves are 3–12 cm long and from 2.5–8 cm wide, broader than most other willows, dull green and slightly hairy above, grey and woolly pubescent below.
+  look [colours=yellow,green]: The male catkins mature yellow at pollen release, the female catkins mature pale green.
+
+Guelder rose
+  scientific: Viburnum opulus
+  key: 2888605
+  peers: plants
+  article: Viburnum opulus @ 1382925693
+  open: Viburnum opulus is a deciduous shrub growing to 4–5 m (13–16 ft) tall.
+  look [colours=white]: The hermaphrodite flowers are white, produced in corymbs 4–11 cm (2–4 in) in diameter at the top of the stems.
+  look [colours=red]: The fruit is a globose bright red drupe 7–10 mm (1⁄4–3⁄8 in) in diameter, containing a single seed.
+
+Heather
+  scientific: Calluna vulgaris
+  key: 2882482
+  peers: plants
+  also: Common heather, ling
+  habitats: heath, moor, woodland
+  article: Calluna @ 1392919593
+  open: Calluna vulgaris, common heather, ling, or simply heather, is the only accepted species in the genus Calluna in the flowering plant family Ericaceae.
+  lives: It is the dominant plant in most heathland and moorland in Europe, and in some bog vegetation and acidic pine and oak woodland.
+  look: It has small scale leaves (less than 2–3 mm long) borne in opposite and decussate pairs, whereas those of Erica are generally larger and in whorls of 3–4, sometimes 5.
+  look [colours=purple,white]: In wild plants these are normally mauve, but white-flowered plants also occur occasionally.
+
+Honeysuckle
+  scientific: Lonicera periclymenum
+  key: 5334277
+  peers: plants
+  also: Common honeysuckle, woodbine
+  habitats: woodland
+  article: Lonicera periclymenum @ 1354922261
+  picture: Lonicera periclymenum 137722466.jpg
+  open: The flowers are highly scented by night, much less so by day.
+  lives: It is often found in woodland, scrubland, and in hedgerows.
+  look: Growing to 7 m (23 ft) or more in height, it is a vigorous deciduous twining climber, occasionally keeping its old leaves over winter.
+  look [colours=white,yellow,pink,red]: The tubular, two-lipped flowers, creamy white or yellowish in colour, may be flushed with pink or red on the outside and in bud, and are carried in showy clusters at the ends of the shoots.
+
+Hornbeam
+  scientific: Carpinus betulus
+  key: 2875818
+  peers: plants
+  also: Common hornbeam
+  habitats: woodland
+  article: Carpinus betulus @ 1379832356
+  open: Carpinus betulus, the European or common hornbeam, is a species of tree in the birch family Betulaceae, native to Western Asia and central, eastern, and southern Europe, including southern England.
+  lives: As a woodland tree traditionally managed in this way, it is particularly frequent in the ancient woodlands of south Essex, Hertfordshire and north Kent where it typically occupies more than half of most ancient woods and wood pastures.
+  look: The bark is smooth and greenish-grey, even in old trees.
+  look [leaves=toothed]: The leaves are alternate, 4–9 cm (1.6–3.5 in) long, with prominent veins giving a distinctive corrugated texture, and a serrated margin.
+  look: The fruit is a small 7–8 mm (0.28–0.31 in) long nut, partially surrounded by a three-pointed leafy involucre 3–4 cm (1.2–1.6 in) long; it matures in autumn.
+
+Horse chestnut
+  scientific: Aesculus hippocastanum
+  key: 3189815
+  peers: plants
+  also: Conker tree
+  article: Aesculus hippocastanum @ 1384259782
+  open: Aesculus hippocastanum, the horse chestnut, is a species of flowering plant in the maple, soapberry and lychee family Sapindaceae.
+  look: The leaves are opposite and palmately compound, with 5–7 leaflets 13–30 cm (5–12 in) long, making the whole leaf up to 60 cm (24 in) across, with a 7–20 cm (3–8 in) petiole.
+  look: The shell is a green, spiky capsule containing one (rarely two or three) nut-like seeds called conkers or horse-chestnuts.
+
+Juniper
+  scientific: Juniperus communis
+  key: 2684709
+  peers: plants
+  also: Common juniper
+  article: Juniperus communis @ 1392538737
+  open: Juniperus communis, the common juniper, is a species of small tree or shrub in the cypress family Cupressaceae.
+  look: It has needle-like leaves in whorls of three; the leaves are green, with a single white stomatal band on the inner surface.
+  look [colours=yellow]: The male cones are yellow, 2–3 millimetres (3⁄32–1⁄8 in) long, and fall soon after shedding their pollen in March–April.
+
+Norway spruce
+  scientific: Picea abies
+  key: 5284884
+  peers: plants
+  article: Picea abies @ 1390540409
+  open: Picea abies, the Norway spruce, is a species of spruce native to Northern, Central and Eastern Europe.
+  look: It has branchlets that typically hang downwards, and the longest cones of any spruce, 9–20 cm long.
+  look: The shoots are orange-brown and hairless.
+  look: The leaves are needle-like with blunt tips, 15–25 mm long, quadrangular in cross-section and dark green on all four sides with inconspicuous stomatal lines.
+
+Old man's beard
+  scientific: Clematis vitalba
+  key: 3033558
+  peers: plants
+  also: Traveller's joy
+  article: Clematis vitalba @ 1392907919
+  open: Clematis vitalba (also known as old man's beard and traveller's joy) is a shrub in the genus Clematis of the family Ranunculaceae.
+  open: In the UK it is a native plant and is common throughout England south of a line between the River Mersey and the River Humber.
+  look [colours=white,green]: Clematis vitalba is a climbing shrub with branched, grooved stems, deciduous leaves, and scented greeny-white flowers with fluffy underlying sepals.
+
+Sea buckthorn
+  scientific: Hippophae rhamnoides
+  key: 3039285
+  peers: plants
+  also: Seaberry
+  habitats: coast
+  article: Sea buckthorn @ 1392742494
+  open: It is a spiny deciduous shrub.
+  lives: It is found in a variety of locations: on hills and hillsides, valleys, riverbeds, along coastal regions, on islands, in small isolated or continuous pure stands, but also in mixed stands with other shrub and tree species.
+  look: It has rough, brown or black bark and a thick crown of greyish-green foliage.
+  look: The globose to oval fruit are 6–8 mm diameter, grow in compact dense clusters, and are typically bright orange, but vary from pale yellow to dark orange.
+
+Sessile oak
+  scientific: Quercus petraea
+  key: 2880130
+  peers: plants
+  article: Quercus petraea @ 1381151304
+  open: Quercus petraea, commonly known as the sessile oak, Welsh oak, Cornish oak, Irish oak or durmast oak, is a species of deciduous oak tree in the flowering plant family Fagaceae.
+  open: The sessile oak is the national tree of Ireland, and an unofficial emblem in Wales and Cornwall.
+  look [leaves=lobed]: The leaves are 7–14 centimetres (2 3⁄4–5 1⁄2 inches) long and 4–8 cm (1 1⁄2–3 in) broad, evenly lobed with five to six lobes on each side and a 1 cm-long (1⁄2 in) petiole.
+  look: The male flowers are grouped into catkins, produced in the spring.
+
+Spindle
+  scientific: Euonymus europaeus
+  key: 3169131
+  peers: plants
+  also: European spindle
+  habitats: woodland
+  article: Euonymus europaeus @ 1391412949
+  open: It is a deciduous shrub or small tree.
+  lives: E. europaeus occurs as an understorey shrub or small tree primarily in old hedgerows, open woodland clearings and margins, and scrubland on base-rich or calcareous soils.
+  look [leaves=toothed]: The leaves are opposite, lanceolate to elliptical, 3–8 cm long and 1–3 cm broad, with a finely serrated edge.
+  look: Autumn colour ranges from yellow-green to reddish-purple, depending on environmental conditions.
+  look: The capsular fruit ripens in autumn, and is red to purple or pink in colour and approximately 1–1.5 cm wide.
+  look: When ripe, the four lobes split open to reveal the orange seeds.
+
+Sweet chestnut
+  scientific: Castanea sativa
+  key: 5333294
+  peers: plants
+  also: Spanish chestnut, European chestnut
+  article: Sweet chestnut @ 1393146542
+  picture: Sweet chestnut - geograph.org.uk - 7578536.jpg
+  open: The sweet chestnut (Castanea sativa), also known as the Spanish chestnut or European chestnut, is a species of tree in the flowering plant family Fagaceae.
+  open: Sweet chestnut trees live to an age of 500 to 600 years.
+  look: Growing up to 35 m (115 ft) tall and with trunks over 4 m (13 ft) wide, the tree has long toothed leaves.
+  look [leaves=toothed]: The oblong-lanceolate, boldly toothed leaves are 15–32 centimetres (6–13 inches) long and 5–10 cm (2–4 in) broad.
+
+Sycamore
+  scientific: Acer pseudoplatanus
+  key: 3189870
+  peers: plants
+  also: Sycamore maple
+  article: Acer pseudoplatanus @ 1383069958
+  open: Acer pseudoplatanus, known as the sycamore in the British Isles and as the sycamore maple in the United States, is a species of maple native to Central Europe and Western Asia.
+  look [colours=green,yellow]: The flowers are greenish-yellow and hang in dangling flowerheads called panicles.
+  look [leaves=lobed]: The leaves are opposite, large, 10 to 25 cm (4 to 10 in) long and broad, palmate with 5 pointed lobes that are coarsely toothed or serrated.
+
+White willow
+  scientific: Salix alba
+  author: L.
+  key: 5372513
+  peers: plants
+  habitats: fresh water
+  article: Salix alba @ 1388931489
+  open: Salix alba, the white willow, is a species of willow native to Europe and western and Central Asia.
+  lives: Like all willows, Salix alba is usually to be found in wet or poorly-drained soil at the edge of pools, lakes or rivers.
+  look: It is a medium to large deciduous tree growing up to 10–30 m (33–98 ft) tall, with a trunk up to 1 m (3.3 ft) diameter and an irregular, often-leaning crown.
+  look: The leaves are paler than most other willows because they are covered with very fine, silky white hairs, in particular on the underside; they are 5–10 cm (2–4 in) long and 0.5–1.5 cm (0.20–0.59 in) wide.
+
+Wild cherry
+  scientific: Prunus avium
+  key: 3020791
+  peers: plants
+  also: Sweet cherry, gean
+  article: Prunus avium @ 1380998001
+  open: It is native to western Eurasia and naturalized elsewhere.
+  look: Prunus avium is a deciduous tree growing to 5–25 metres (16–82 feet) tall, with a trunk up to 1.5 m (5 ft) in diameter.
+  look: In autumn, the leaves turn orange, pink or red before falling.
+
+Wych elm
+  scientific: Ulmus glabra
+  key: 5361866
+  peers: plants
+  habitats: fresh water
+  article: Ulmus glabra @ 1390927666
+  open: A large deciduous tree, it is essentially a montane species, growing at altitudes up to 1,500 m (5,000 ft), preferring sites with moist soils and high humidity.
+  lives: The wych elm is moderately shade-tolerant, but requires deep, rich soils as typically found along river valleys.
+  look: Leaves on juvenile or shade-grown shoots sometimes have three or more lobes near the apex.
+  look: The perfect hermaphrodite flowers appear before the leaves in early spring, produced in clusters of 10–20; they are 4 mm across on 10 mm long stems, and being wind-pollinated, are apetalous.
+
+Yew
+  scientific: Taxus baccata
+  key: 5284517
+  peers: plants
+  also: Common yew, European yew
+  habitats: woodland, grassland
+  article: Taxus baccata @ 1393209718
+  open: It is the tree originally known as yew, though to distinguish it from related species it is sometimes called common yew, European yew, or, in North America, English yew.
+  lives: It is a woodland tree in its native range, which spans much of Europe and parts of West Asia, the Caucasus and Northwest Africa.
+  lives: In the UK it grows best on steep slopes of the chalk downs, forming extensive stands invading the grassland outside the beech woods.
+  look: The bark is thin, scaly reddish-brown, and comes off in small flakes aligned with the stem.
+  look: The seed cones are modified, each cone containing a single seed, which is 4–7 mm (3⁄16–1⁄4 in) long and almost surrounded by a fleshy scale which develops into a soft, bright red berry-like aril.

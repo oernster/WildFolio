@@ -84,7 +84,9 @@ func everyPage(t *testing.T, d *application.Desk, p *paint.Painter) {
 	check("the habitats", p.Habitats(application.HabitatsTitle, d.Places()))
 	check("the groups", p.Groups(application.IdentifyTitle))
 	for _, g := range domain.Groups {
-		check("the list of "+string(g), p.List(application.GroupName(g), g, d.Group(g), 0, screens.NoControl))
+		for page := range screens.Pages(len(d.Group(g)), len(geo.Rows)) {
+			check(fmt.Sprintf("page %d of the list of %s", page, g), p.List(application.GroupName(g), g, d.Group(g), page, screens.NoControl))
+		}
 		asked := func(chosen []domain.Choice) {
 			matches := d.Matches(g, chosen)
 			for page := range max(1, len(matches)) {

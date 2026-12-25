@@ -92,7 +92,8 @@ sentence or picture that is wrong:
 5. The Plant Atlas gives the months of flowering and leaf. Its file is checked
    against the SHA-256 written in the code.
 
-The guide comes to 4.7 MB and is built into the binary.
+The guide is built into the binary and comes to about 36 MB, nearly all of it pictures. The system reads it in as pages ask for it, so it is counted apart from what
+the app holds; `cmd/wildfolio` tells the runtime to hold no more than 120 MB.
 
 ### 3.2 When a species is worth looking for
 

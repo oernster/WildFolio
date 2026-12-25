@@ -57,3 +57,484 @@ Red squirrel
   look [colours=red]: A lighter, redder overall coat colour, along with the ear-tufts in adults and smaller size, distinguish the red squirrel from the eastern grey squirrel.
   look [colours=white]: The underside of the squirrel is always white-cream in colour.
   look [size=rabbit]: The red squirrel has a typical head-and-body length of 19 to 23 cm (7.5 to 9.1 in), a tail length of 15 to 20 cm (5.9 to 7.9 in), and a mass of 250 to 340 g (8.8 to 12.0 oz).
+
+Badger
+  scientific: Meles meles
+  key: 2433875
+  peers: mammals
+  also: European badger, Eurasian badger
+  habitats: woodland, grassland, farmland
+  article: European badger @ 1392196863
+  open: The European badger (Meles meles), also known as the Eurasian badger, is a species of badger in the family Mustelidae native to Europe and West Asia and parts of Central Asia.
+  lives: The European badger inhabits deciduous and mixed woodlands, clearings, spinneys, pastureland and scrub, including Mediterranean maquis shrubland.
+  look [colours=black,white,brown,grey]: The European badger is a powerfully built animal with a small head, stocky body, small black eyes and short tail, and a coat of black, white, brown, and grey fur.
+  look [colours=white]: A wide, white band extends from the nose tip through the forehead and crown.
+  look [size=fox]: Adults measure 25–30 cm (9.8–11.8 in) at the shoulder, 60–90 cm (24–35 in) in body length, 12–24 cm (4.7–9.4 in) in tail length, 7.5–13 cm (3.0–5.1 in) in hind foot length and 3.5–7 cm (1.4–2.8 in) in ear height.
+
+Rabbit
+  scientific: Oryctolagus cuniculus
+  key: 2436940
+  peers: mammals
+  also: European rabbit, coney
+  habitats: grassland, farmland
+  article: European rabbit @ 1391814791
+  open: The European rabbit (Oryctolagus cuniculus) or coney is a species of rabbit native to the Iberian Peninsula and southwestern France.
+  open: The European rabbit is a gregarious animal, which lives in stable social groups centred around females and sharing access to one or more burrow systems.
+  lives: European rabbits prefer grassland habitats and are herbivorous, mainly feeding on grasses and leaves, though they may supplement their diet with berries, tree bark, and field crops such as maize.
+  lives: Rabbits living on light soil with nothing but grass to feed on are noticeably smaller than specimens living on highly cultivated farmlands with plenty of roots and clover.
+  look [colours=grey,brown]: The fur of the European rabbit is made up of soft down hair covered by stiff guard hairs, and is generally greyish-brown, though this is subject to much variation.
+  look [colours=brown,white,grey]: The chest patch is brown, while the rest of the underparts are white or grey.
+  look: The European rabbit is smaller than the European hare and mountain hare, has proportionately shorter legs and lacks black ear tips.
+
+Grey seal
+  scientific: Halichoerus grypus
+  key: 2434806
+  peers: mammals
+  habitats: coast
+  article: Grey seal @ 1392633693
+  picture: Farne Grey seal.jpg
+  open: The grey seal (Halichoerus grypus), or gray seal in the United States, is a large seal of the family Phocidae, which are commonly referred to as "true seals" or "earless seals".
+  lives: They can be seen hauled out on rocks, islands, and shoals not far from shore, occasionally coming ashore to rest.
+  look: Compared to the harbour seal, the grey seal has a longer, more sloped snout, a flatter head, and eyes which are set farther apart.
+  look [size=bigger]: The grey seal is large and heavy: In the eastern Atlantic, males are typically 1.95–2.3 m (6 ft 5 in – 7 ft 7 in) long and weigh 170–310 kg (370–680 lb); the females are much smaller, typically 1.6–1.95 m (5 ft 3 in – 6 ft 5 in) long and 100–190 kg (220–420 lb) in weight.
+
+Roe deer
+  scientific: Capreolus capreolus
+  key: 5220126
+  peers: mammals
+  also: Roe, European roe
+  habitats: woodland, farmland
+  article: Roe deer @ 1388001069
+  open: The roe deer (Capreolus capreolus), also known as the roe, western roe deer, or European roe, is a species of deer.
+  open: The male of the species is sometimes referred to as a roebuck.
+  lives: This species is found across multiple habitats, including open agricultural areas and above the tree line, but a requisite factor is access to food and cover.
+  lives: It retreats to dense woodland, especially among conifers, or bramble scrub when it must rest, but it is very opportunistic and a hedgerow may be good enough.
+  look [colours=red,grey,brown]: The roe is a small deer, reddish and grey-brown, and well-adapted to cold environments.
+  look [size=bigger]: The roe deer is a relatively small deer, with a body length of 95–135 cm (3 ft 1 in – 4 ft 5 in) throughout its range, and a shoulder height of 63–67 cm (2 ft 1 in – 2 ft 2 in), and an average weight of 20–25 kg (45–55 lb).
+  look: Bucks in good conditions develop antlers up to 20–25 cm (8–10 in) long with two or three, rarely even four, points.
+
+Brown hare
+  scientific: Lepus europaeus
+  key: 7952072
+  peers: mammals
+  also: European hare
+  habitats: farmland, grassland
+  article: European hare @ 1388428589
+  open: The European hare (Lepus europaeus), also known as the brown hare, is a species of hare native to Europe and parts of Asia.
+  open: Generally nocturnal and shy in nature, hares change their behaviour in the spring, when they can be seen in broad daylight chasing one another around in fields.
+  lives: The European hare primarily lives in open fields and shelter in scattered vegetation.
+  lives: It is a versatile species and thrives in mixed farmland.
+  look [colours=yellow,brown,white,black]: Grizzled yellow-brown fur covers the back and becomes rufous on the shoulders, legs, neck and throat and white on the underside and black on the tail and ear tips.
+  look [size=fox]: It is the largest of the hares native to Europe, being 55 to 65 cm (22 to 26 in) long from head to body with 7.5–14 cm (3.0–5.5 in) tail and weighing 3.5–5 kg (7.7–11.0 lb).
+
+Grey squirrel
+  scientific: Sciurus carolinensis
+  key: 5219681
+  peers: mammals
+  also: Eastern grey squirrel
+  habitats: woodland
+  article: Eastern gray squirrel @ 1384566601
+  open: The eastern gray squirrel (Sciurus carolinensis), spelled as grey squirrel outside of the United States, is a species of tree squirrel in the genus Sciurus.
+  open: For example, in Britain, they have largely displaced the red squirrel; in Ireland, they compete with the Eurasian red squirrel.
+  lives: In the wild, eastern gray squirrels can be found inhabiting large areas of mature, dense woodland ecosystems, generally covering 100 acres (40 hectares) of land.
+  look [colours=grey,brown]: The eastern gray squirrel has predominantly gray fur with brown spots and streaks.
+  look [colours=white]: It has a white underside as compared to the brownish-orange underside of the fox squirrel; both exhibit countershading.
+  look [size=rabbit]: The head and body length is from 23 to 30 cm (9.1 to 11.8 in), the tail from 19 to 25 cm (7.5 to 9.8 in), and the adult weight varies between 400 and 600 g (14 and 21 oz).
+
+American mink
+  scientific: Mustela vison
+  key: 5218823
+  peers: mammals
+  habitats: coast, fresh water
+  article: American mink @ 1390577297
+  open: The American mink (Neogale vison) is a semiaquatic species of mustelid native to North America, though human introduction has expanded its range to many parts of Europe, Asia, and South America.
+  lives: Most territories are in undisturbed, rocky coastal habitats with broad littoral zones and dense cover.
+  lives: Some are on estuaries, rivers and canals near urban areas.
+  look [size=rabbit]: Males measure 13–18 in (34–45 cm) in body length, while females measure 12–15 in (31–37.5 cm).
+  look [colours=brown,black]: The guard hairs are bright and dark-tawny, often approaching black on the spine.
+
+Bank vole
+  scientific: Myodes glareolus
+  key: 5706764
+  peers: mammals
+  habitats: woodland
+  article: Bank vole @ 1379920489
+  open: The bank vole is found in much of Europe and in northwestern Asia.
+  lives: The bank vole is found in forests, especially in deciduous and mixed woodland with scrub, low plants and leaf litter.
+  look [colours=brown,red,grey]: The bank vole (Clethrionomys glareolus) is a small vole with red-brown fur and some grey patches, with a tail about half as long as its body.
+  look [size=mouse]: A rodent, it lives in woodland areas and is around 100 millimetres (3.9 in) in length.
+
+Beaver
+  scientific: Castor fiber
+  key: 4409131
+  peers: mammals
+  also: Eurasian beaver, European beaver
+  article: Eurasian beaver @ 1387275197
+  open: The Eurasian beaver (Castor fiber) or European beaver is a species of beaver widespread across Eurasia, with a rapidly increasing population of 1.5 million in 2020.
+  look: The Eurasian beaver's fur colour varies between regions.
+  look [size=fox,bigger]: Its head-to-body length is 80–100 cm (31–39 in) with a 25–50 cm (9.8–19.7 in) long tail length.
+  look [colours=brown,black]: In Russia's Sozh River basin, it is predominantly blackish brown, while in the Voronezh Nature Reserve beavers are both brown and blackish-brown.
+
+Bottlenose dolphin
+  scientific: Tursiops truncatus
+  key: 2440447
+  peers: mammals
+  also: Common bottlenose dolphin
+  habitats: coast
+  article: Common bottlenose dolphin @ 1390642779
+  open: The common bottlenose dolphin or Atlantic bottlenose dolphin (Tursiops truncatus) is one of three species of bottlenose dolphin in the genus Tursiops.
+  lives: They can be found in harbors, bays, lagoons and estuaries.
+  look [colours=grey]: Common bottlenose dolphins have a grey coloration, a short beak, a single blowhole, and a hooked dorsal fin.
+  look [size=bigger]: The bottlenose is between 2 and 4 m (6.6 and 13.1 ft) long, and weighs between 150 and 650 kg (330 and 1,430 lb).
+
+Brown long-eared bat
+  scientific: Plecotus auritus
+  key: 5218507
+  peers: mammals
+  also: Common long-eared bat
+  habitats: woodland
+  article: Brown long-eared bat @ 1387274598
+  open: The brown long-eared bat or common long-eared bat (Plecotus auritus) is a small Eurasian insectivorous bat.
+  lives: It hunts above woodland, often by day, and mostly for moths, but its diet also consists of earwigs, flies, and beetles, gleaning these insects from leaves and bark.
+  look: It has distinctive ears, long and with a distinctive fold.
+  look [size=mouse]: An adult brown long-eared bat has a body length of 4.5–4.8 cm, a tail of 4.1–4.6 cm, and a forearm length of 4–4.2 cm.
+  look: The ears are 3.3–3.9 cm in length, and readily distinguish the long-eared bats from most other bat species.
+
+Brown rat
+  scientific: Rattus norvegicus
+  key: 2439261
+  peers: mammals
+  also: Common rat
+  article: Brown rat @ 1390152859
+  open: The brown rat (Rattus norvegicus), also known as the common rat, street rat, sewer rat, wharf rat, Hanover rat, Norway rat and Norwegian rat, is a widespread, common species of rat.
+  look [colours=grey,brown]: The brown rat's fur is usually brown or dark grey, while the underparts are lighter grey or brown.
+  look [size=rabbit]: The head and body length ranges from 15 to 28 cm (5.9 to 11.0 in) while the tail ranges in length from 10.5 to 24 cm (4.1 to 9.4 in), therefore being shorter than the head and body.
+
+Common pipistrelle
+  scientific: Pipistrellus pipistrellus
+  key: 5218465
+  peers: mammals
+  habitats: woodland, farmland
+  article: Common pipistrelle @ 1387495585
+  open: The common pipistrelle (Pipistrellus pipistrellus) is a small pipistrelle microbat whose very large range extends across most of Europe, North Africa, and central South Asia, and may extend into Korea.
+  open: It is one of the most common bat species in the British Isles.
+  lives: It is common in woodland and farmland, but is also found in suburban areas, where the females roost in lofts and buildings when rearing young.
+  look [size=mouse]: It is 3.5–5.2 cm (1.4–2.0 in) long along the head-and-body, with the tail adding 2.3–3.6 cm (0.91–1.42 in).
+  look [colours=brown]: Its brown fur is variable in tone.
+
+Common seal
+  scientific: Phoca vitulina
+  key: 2434793
+  peers: mammals
+  also: Harbor seal
+  habitats: coast
+  article: Harbor seal @ 1392507914
+  open: The harbor (or harbour) seal (Phoca vitulina), also known as the common seal, is a true seal found along temperate and Arctic marine coastlines of the Northern Hemisphere.
+  lives: The most widely distributed species of pinniped (walruses, eared seals, and true seals), they are found in coastal waters of the northern Atlantic and Pacific oceans, Baltic and North seas.
+  look [colours=brown,white,grey]: Harbor seals are brown, silvery white, tan, and sometimes gray, depending on where they are from with distinctive V-shaped nostrils.
+  look [size=bigger]: Including the head and flippers, they may reach an adult length of 1.85 m (6.1 ft) and a weight of 55 to 168 kg (120 to 370 lb).
+
+Common shrew
+  scientific: Sorex araneus
+  key: 8316400
+  peers: mammals
+  also: Eurasian shrew
+  habitats: woodland, grassland
+  article: Common shrew @ 1387266148
+  open: The common shrew (Sorex araneus), also known as the Eurasian shrew, is the most common shrew, and one of the most common mammals, throughout Northern Europe, including Great Britain, but excluding Ireland.
+  open: It is one of the rare venomous mammals.
+  lives: Common shrews are found throughout the woodlands, grasslands, and hedgelands of Britain, Scandinavia, and Eastern Europe.
+  look [size=mouse;colours=brown]: It is 55 to 82 millimetres (2.2 to 3.2 in) long and weighs 5 to 12 grams (0.2 to 0.4 oz), and has velvety dark brown fur with a pale underside.
+  look: The common shrew has small eyes, a pointed, mobile snout and red-tipped teeth.
+
+Daubenton's bat
+  scientific: Myotis daubentonii
+  key: 2432439
+  peers: mammals
+  habitats: woodland, fresh water
+  article: Daubenton's bat @ 1374333011
+  open: Daubenton's bat or Daubenton's myotis (Myotis daubentonii) is a Eurasian bat with rather short ears.
+  lives: The bat is mostly found in woodlands and often chooses roosts close to water sources such as rivers or canals.
+  look [colours=grey,brown]: The bat's fluffy fur is brownish-grey on the back and silvery-grey on the underside.
+  look [colours=red,pink]: The bats have reddish-pink faces and noses, but the area around the eyes is bare.
+  look [size=mouse]: Daubenton's bat is typically 45 to 55 mm long, with an average wingspan of 240 to 275 mm, and weighs between 7 and 15 g.
+
+Fallow deer
+  scientific: Dama dama
+  key: 5220136
+  peers: mammals
+  also: European fallow deer
+  habitats: woodland, grassland
+  article: European fallow deer @ 1387275340
+  open: The European fallow deer (Dama dama), also known as the common fallow deer or simply fallow deer, is a species of deer native to Eurasia.
+  lives: Their preferred habitat is mixed woodland and open grassland.
+  look [size=bigger]: Globally, the largest bucks may measure 190 cm (75 in) long and weigh 150 kg (330 lb).
+  look [colours=white,brown,black]: Leucistic coats are the lightest in colour, almost white; common and menil are darker, and melanistic is very dark, sometimes even black (and may be confused with the sika deer).
+  look: The light-coloured area around the tail is edged with black.
+
+Field vole
+  scientific: Microtus agrestis
+  key: 2438616
+  peers: mammals
+  also: Short-tailed field vole
+  habitats: grassland, woodland
+  article: Short-tailed field vole @ 1387277686
+  picture: Microtus agrestis 01 by-dpc.jpg
+  open: It is one of the most common mammals in Europe, with a range extending from the Atlantic coast to Lake Baikal.
+  lives: These voles are found in moist grassy habitats, such as woodland, marsh or on river banks.
+  look [size=mouse;colours=brown,grey]: The short-tailed field vole, short-tailed vole, or simply field vole (Microtus agrestis), is a grey-brown vole, around 10 cm in length, with a short tail.
+  look [colours=brown]: The short-tailed field vole is a small, dark brown rodent with a short tail, distinguishable from the closely related common vole (Microtus arvalis) by its darker, longer and shaggier hair and by its more densely haired ears.
+
+Greater horseshoe bat
+  scientific: Rhinolophus ferrumequinum
+  key: 2432655
+  peers: mammals
+  habitats: woodland, grassland
+  article: Greater horseshoe bat @ 1384667753
+  open: The greater horseshoe bat (Rhinolophus ferrumequinum) is an insectivorous bat of the genus Rhinolophus.
+  open: It is the largest of the horseshoe bats in Europe and is thus easily distinguished from other species.
+  lives: Pastures, deciduous temperate woodland, Mediterranean and sub-mediterranean shrubland and woodlands are common foraging habitats for this species.
+  look [size=mouse]: The greater horseshoe bat is, on average, between 57–71 millimetres (2.2–2.8 in) long, with a 35–43 mm tail (1.4–1.7 in) and a 350–400 mm wingspan (14–16 in); Rhinolophus ferrumequinum also exhibits slight sexual dimorphism, with females being slightly larger than males.
+  look [colours=grey,brown]: Wing membranes and ears are light grey-brown.
+
+Harbour porpoise
+  scientific: Phocoena phocoena
+  key: 2440669
+  peers: mammals
+  habitats: coast
+  article: Harbour porpoise @ 1389564853
+  open: The harbour porpoise (Phocoena phocoena) is one of eight extant species of porpoise.
+  open: This species of porpoise often ventures up rivers, and has been seen hundreds of kilometres from the sea.
+  lives: It is commonly found in coastal areas and shallow seas of the northern hemisphere, such as the North Sea, and is very familiar to whale watchers.
+  look [colours=grey]: The flippers, dorsal fin, tail fin and back are a dark grey.
+  look [colours=grey]: The sides are a slightly speckled, lighter grey.
+  look [colours=white,grey]: The underside is much whiter, though there are usually grey stripes running along the throat from the underside of the body.
+
+Harvest mouse
+  scientific: Micromys minutus
+  key: 5219833
+  peers: mammals
+  also: Eurasian harvest mouse
+  habitats: farmland, grassland
+  article: Eurasian harvest mouse @ 1381883908
+  open: The harvest mouse (Micromys minutus) is a small mouse native to Europe and Asia.
+  lives: It is typically found in fields of cereal crops, such as wheat, rice and oats, in reed beds and in other tall ground vegetation, such as long grass and hedgerows.
+  look [colours=brown,red,white]: It has reddish-brown fur with white underparts and a naked, highly prehensile tail, which it uses for climbing.
+  look [size=mouse]: The harvest mouse ranges from 55 to 75 mm (2.2 to 3.0 in) long, and its tail from 50 to 75 mm (2.0 to 3.0 in) long; it weighs from 4 to 11 g (0.14 to 0.39 oz), or about half the weight of the house mouse (Mus musculus).
+
+Hazel dormouse
+  scientific: Muscardinus avellanarius
+  key: 2439658
+  peers: mammals
+  also: Common dormouse
+  habitats: woodland
+  article: Hazel dormouse @ 1391232546
+  open: The hazel dormouse or common dormouse (Muscardinus avellanarius) is a small dormouse species native to Europe and the only living species in the genus Muscardinus.
+  lives: Its habitat includes mainly woodland, hedgerows and scrub.
+  look [size=mouse]: It is 6 to 9 cm (2.4 to 3.5 in) long with a tail of 5.7 to 7.5 cm (2.2 to 3.0 in).
+  look [colours=brown,red,yellow,orange]: This small mammal has reddish brown fur that can vary up to golden-brown or yellow-orange-brown becoming lighter in the lower part.
+  look: Eyes are large and black.
+
+House mouse
+  scientific: Mus musculus
+  key: 7429082
+  peers: mammals
+  habitats: farmland
+  article: House mouse @ 1391536414
+  picture: Mausprofil.jpg
+  open: The house mouse (Mus musculus) is a small mammal of the rodent family Muridae, characteristically having a pointed snout, large rounded ears, and a long and almost hairless tail.
+  lives: House mice thrive under a variety of conditions; they are found in and around homes and commercial structures, as well as in open fields and agricultural lands.
+  look [size=mouse]: House mice have an adult body length (nose to base of tail) of 7.5–10 centimetres (3–4 in) and a tail length of 5–10 cm (2–4 in).
+  look [colours=grey,brown,black]: In the wild they vary in color from grey and light brown to black (individual hairs are actually agouti coloured), but domesticated fancy mice and laboratory mice are produced in many colors ranging from white through champagne to pink.
+
+Lesser horseshoe bat
+  scientific: Rhinolophus hipposideros
+  key: 2432614
+  peers: mammals
+  habitats: woodland
+  article: Lesser horseshoe bat @ 1374339157
+  picture: Kleine hoefijzerneus - lesser horseshoe bat - Rhinolophus hipposideros.jpg
+  open: The lesser horseshoe bat (Rhinolophus hipposideros) is a type of small European and North African insectivorous bat, related to its larger cousin, the greater horseshoe bat.
+  lives: The lesser horseshoe bat lives in warmer regions in foothills and highland, in particular wooded areas or areas of limestone, where it roosts in caves.
+  look [size=mouse]: The lesser horseshoe bat is one of the world's smallest bats, weighing only 5 to 9 grams (0.18 to 0.32 oz), with a wingspan of 192–254 millimetres (7.6–10.0 in) and a body length of 35–45 millimetres (1.4–1.8 in).
+  look [colours=grey,brown]: The base of its fur, which is soft and fluffy, is light grey in colour, with dorsal side fur smoky brown and the ventral side grey, with the exception of juvenile bats which are entirely dark grey.
+
+Minke whale
+  scientific: Balaenoptera acutorostrata
+  key: 2440728
+  peers: mammals
+  also: Common minke whale
+  article: Common minke whale @ 1390412243
+  open: The common minke whale or northern minke whale (Balaenoptera acutorostrata) is a species of minke whale within the suborder of baleen whales.
+  open: It is the smallest species of the rorquals and the second smallest species of baleen whale.
+  look [size=bigger]: The longest measured by Icelandic scientists were an 8.7 m (29 ft) male and a 9 m (30 ft) female, while the longest caught by the Japanese in the western North Pacific were 8.5 m (28 ft) males and a 9.1 m (30 ft) female – the latter caught off eastern Hokkaido in 1977.
+  look [colours=grey,white]: They are dark gray dorsally and clean white ventrally.
+
+Mole
+  scientific: Talpa europaea
+  key: 7872906
+  peers: mammals
+  also: European mole, Common mole
+  article: European mole @ 1388232753
+  open: The European mole (Talpa europaea) is a mammal of the order Eulipotyphla.
+  open: This mole lives in a tunnel system, which it constantly extends.
+  look [size=mouse,rabbit]: The European mole has a cylindrical body and is 11 to 16 cm (4.3 to 6.3 in) long, weighing 70 to 130 g (2.5 to 4.6 oz).
+  look [colours=grey]: The fur is usually dark grey, but the actual range of colours is larger, as due to the subterranean habits there is no disadvantage in having off-coloured fur.
+  look [colours=white,grey,black]: European moles with white, light grey, tan, taupe, and black fur have all been reported.
+
+Mountain hare
+  scientific: Lepus timidus
+  key: 2436756
+  peers: mammals
+  also: Blue hare, white hare
+  habitats: moor
+  article: Mountain hare @ 1392471127
+  open: The mountain hare (Lepus timidus), also known as arctic hare, blue hare, tundra hare, variable hare, white hare, snow hare, alpine hare, and Irish hare, is a hare species that is largely adapted to polar and mountainous habitats in the Palearctic realm.
+  lives: Mountain hares prefer the dwarf willow in tundra habitats, and common heather on the islands of Sweden and in the Scottish moorlands.
+  look [colours=white]: It is a large hare and identifiable by its completely white tail.
+  look [colours=white,grey,brown]: It has a brown coat in summer and white to grey in winter.
+  look [size=fox]: The mountain hare is a large species and grows to a length of 45–65 cm (18–26 in), with a tail of 4–8 cm (1.6–3.1 in), and a mass of 2–5.3 kg (4.4–11.7 lb), females being slightly heavier than males.
+
+Muntjac
+  scientific: Muntiacus reevesi
+  key: 2440946
+  peers: mammals
+  also: Reeves's muntjac
+  habitats: woodland
+  article: Reeves's muntjac @ 1392861175
+  open: Reeves's muntjac (Muntiacus reevesi), also known as the Chinese muntjac, is a species of muntjac found widely in south-eastern China (from Gansu to Yunnan) and Taiwan.
+  open: It has also been introduced in the United Kingdom, Ireland, the Netherlands, Belgium, and Japan.
+  lives: Its preferred habitats are forest and shrubland.
+  look [size=bigger]: Reeves's muntjac grows to 0.5 m (1 ft 8 in) high at the shoulder and 0.95 m (3 ft 1 in) in length, plus a short tail up to 4 in (10 cm) long.
+  look [colours=brown,red]: It is reddish-brown in appearance with striped markings on its face.
+  look [colours=white]: The belly is creamy-white, with lighter fur extending to the neck, chin, and the underside of the tail.
+
+Noctule
+  scientific: Nyctalus noctula
+  key: 5218524
+  peers: mammals
+  also: Common noctule
+  habitats: woodland, farmland
+  article: Common noctule @ 1384667735
+  open: The common noctule (Nyctalus noctula) is a species of insectivorous bat common throughout Europe, Asia, and North Africa.
+  lives: The common noctule is usually found at altitudes up to 2,000 metres, with recorded populations in a variety of habitats, from deciduous forests to agricultural landscapes.
+  look [colours=brown,red]: The common noctule's short fur is dark brown after moulting in June (males) or July/August (females); later it changes to red-brown before the onset of winter.
+  look: The body mass of adult common noctule is 25–30 g (0.88–1.1 oz) and they have a wingspan of 37–40 cm (15–16 in).
+
+Pine marten
+  scientific: Martes martes
+  key: 5218878
+  peers: mammals
+  also: European pine marten
+  article: European pine marten @ 1387266386
+  open: The European pine marten (Martes martes), also known as the pine marten, is a mustelid native to and widespread in most of Europe, Asia Minor, the Caucasus, and parts of Iran, Iraq, and Syria.
+  look [colours=brown]: The European pine marten's fur is usually light to dark brown.
+  look [colours=yellow]: It has a cream- to yellow-coloured "bib" marking on its throat.
+  look [size=fox]: Its body is up to 53 cm (21 in) long, with a bushy tail of about 25 cm (9.8 in).
+
+Polecat
+  scientific: Mustela putorius
+  key: 5218911
+  peers: mammals
+  also: European polecat
+  article: European polecat @ 1387275410
+  open: The European polecat (Mustela putorius), also known as the western polecat, is a mustelid species occurring in Europe and the Rif mountains.
+  look [colours=brown]: It is of a generally dark brown colour, with a pale underbelly and a dark mask across the face.
+  look [size=rabbit]: Males measure 350–460 mm (14–18 in) in body length and females are 290–394 mm (11–16 in).
+  look [colours=black,brown]: The limbs are pure black or black with brown tints, while the tail is black or blackish brown, completely lacking light underfur.
+
+Pygmy shrew
+  scientific: Sorex minutus
+  key: 7571319
+  peers: mammals
+  also: Eurasian pygmy shrew
+  article: Eurasian pygmy shrew @ 1387266289
+  open: The Eurasian pygmy shrew (Sorex minutus), often known simply as the pygmy shrew, is a widespread shrew of the northern Palearctic.
+  look [size=mouse]: The Eurasian pygmy shrew measures about 5 cm (2.0 in) in length, plus a 3.5 cm (1.4 in) long tail; it has an average weight of 4 g (0.14 oz).
+  look [colours=black,white]: The very dense and shiny fur on its back is blackish with shades ranging from reddish to purplish; the belly, throat, jaw, periocular area and lower part of the tail are contrasted whitish.
+
+Red deer
+  scientific: Cervus elaphus
+  key: 2440958
+  peers: mammals
+  habitats: woodland
+  article: Red deer @ 1389034716
+  open: The red deer (Cervus elaphus) is a species of deer in the genus Cervus.
+  open: In the UK, indigenous populations occur in Scotland, the Lake District, and the south west of England (principally on Exmoor).
+  lives: Red deer in Europe generally spend their winters at lower altitudes in more wooded terrain.
+  look [size=bigger]: In Scotland, stags average 201 cm (79 in) in head-and-body length and 122 cm (48 in) high at the shoulder and females average 180 cm (71 in) long and 114 cm (45 in) tall.
+  look [colours=brown,red]: European red deer tend to be reddish-brown in their summer coats, and some individuals may have a few spots on the backs of their summer coats.
+
+Stoat
+  scientific: Mustela erminea
+  key: 5219019
+  peers: mammals
+  also: Ermine
+  article: Stoat @ 1392851739
+  open: The stoat (Mustela erminea), also known as the Eurasian ermine or ermine, is a species of mustelid native to Eurasia and the northern regions of North America.
+  look [size=rabbit]: On average, males measure 187–325 mm (7.4–12.8 in) in body length, while females measure 170–270 mm (6.7–10.6 in).
+  look [colours=white,brown]: In summer, the fur is sandy-brown on the back and head and a white below.
+  look [colours=white,black]: In the stoat's northern range, it adopts a completely white coat (save for the black tail-tip) during the winter period.
+
+Water shrew
+  scientific: Neomys fodiens
+  key: 2435767
+  peers: mammals
+  also: Eurasian water shrew
+  habitats: fresh water
+  article: Eurasian water shrew @ 1392644038
+  open: The Eurasian water shrew (Neomys fodiens), known in the United Kingdom as the water shrew, is a relatively large shrew, up to 10 cm (4 in) long, with a tail up to three-quarters as long again.
+  lives: It lives close to fresh water, hunting aquatic prey in the water and invertebrates nearby.
+  look [size=mouse]: The Eurasian water shrew grows to a length of about 10 cm (4 in) long with a tail length of 8 cm (3 in) and weight of 15 to 19 grams (1⁄2 to 5⁄8 oz).
+  look [colours=grey,black]: The dense short fur on the head, back and sides is greyish-black.
+  look [colours=white]: There is a white spot just behind the eye and often another near the small, rounded ear which is nearly hidden in the fur.
+
+Water vole
+  scientific: Arvicola amphibius
+  key: 4265185
+  peers: mammals
+  also: European water vole, water rat
+  habitats: fresh water
+  article: European water vole @ 1387275434
+  open: The European water vole (Arvicola amphibius) or northern water vole is a semi-aquatic rodent.
+  lives: In Britain, water voles live in burrows excavated within the banks of rivers, ditches, ponds, and streams.
+  look [colours=brown]: Water voles have rounder noses than rats, deep brown fur, chubby faces, and short fuzzy ears; unlike rats, their tails, paws, and ears are covered with hair.
+  look [size=rabbit]: Water voles reach 14–22 centimetres (5.5–8.7 in) in length, plus a tail which is about half the length of the body.
+  look [colours=brown]: Overall, European water voles are a uniform dark brown colour, with slightly paler coloration on the underside.
+
+Weasel
+  scientific: Mustela nivalis
+  key: 5218987
+  peers: mammals
+  also: Least weasel, common weasel
+  habitats: farmland, woodland, gardens
+  article: Least weasel @ 1390309204
+  open: The least weasel (Mustela nivalis), little weasel, common weasel, or simply weasel is the smallest member of the genus Mustela, family Mustelidae and order Carnivora.
+  lives: The least weasel inhabits fields, open woodland, bushy and rocky areas, parks and gardens at elevations of up to about 3,000 m (9,800 ft).
+  look [colours=white,brown]: The dorsal surface, flanks, limbs and tail of the animal are usually some shade of brown while the underparts are white.
+  look [size=rabbit]: Average body length in males is 130 to 260 mm (5.1 to 10.2 in), while females average 114 to 204 mm (4.5 to 8.0 in).
+
+Wildcat
+  scientific: Felis silvestris
+  key: 7964291
+  peers: mammals
+  also: European wildcat
+  habitats: woodland
+  article: European wildcat @ 1391887865
+  open: The European wildcat (Felis silvestris) is a small wildcat species that was described in the late 18th century.
+  lives: The European wildcat lives primarily in broad-leaved and mixed forests.
+  look [colours=grey,brown]: Its fur is brownish to grey with stripes on the forehead and on the sides.
+  look [colours=black]: It has a bushy tail with a black tip.
+  look [size=fox]: Its head-to-body length reaches up to 65 cm (26 in) with a 34.5 cm (13.6 in) long tail, and it weighs up to 7.5 kg (17 lb).
+
+Wood mouse
+  scientific: Apodemus sylvaticus
+  key: 2437760
+  peers: mammals
+  also: Long-tailed field mouse
+  habitats: woodland, grassland, farmland
+  article: Wood mouse @ 1387367049
+  open: The wood mouse (Apodemus sylvaticus) is a murid rodent native to Europe and northwestern Africa.
+  open: Despite its name, it prefers hedgerows to woodland.
+  lives: Wood mice inhabit forests, grasslands, and cultivated fields, tending to seek out more wooded areas in winter.
+  look [size=mouse]: It is closely related to the yellow-necked mouse (A. flavicollis) but differs in that it has no band of yellow fur around the neck, has slightly smaller ears, and is usually slightly smaller overall: around 90 mm (3.54 in) in length and 23 g in weight.

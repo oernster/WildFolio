@@ -122,7 +122,8 @@ func (s *sheet) matches(r image.Rectangle, a Asked) {
 	}
 }
 
-// match draws a possible match with a box to mark it by.
+// match draws a possible match with a box to mark it by; its picture gives way
+// to a long name.
 func (s *sheet) match(r image.Rectangle, m application.Match, marked, markable bool) {
 	const (
 		apart          = 24
@@ -130,9 +131,11 @@ func (s *sheet) match(r image.Rectangle, m application.Match, marked, markable b
 		boxTop, tick   = 30, 7
 	)
 	pic := screens.Rect(r.Min.X, r.Min.Y+(r.Dy()-layout.MatchPicTall)/2, layout.MatchPicture, layout.MatchPicTall)
+	right := r.Max.X - layout.MatchMark - apart
+	pic.Max.X = min(pic.Max.X, right-apart-s.StyledWidth(m.Name, layout.ReadPx, canvas.SerifBold))
 	s.picture(m.Key, pic, false)
-	x, right := pic.Max.X+apart, r.Max.X-layout.MatchMark-apart
-	s.line(m.Name, image.Pt(x, r.Min.Y+nameY), right-x, layout.HeadPx, canvas.SerifBold)
+	x := pic.Max.X + apart
+	s.name(m.Name, image.Pt(x, r.Min.Y+nameY), right-x, 1)
 	s.block(m.Reason, image.Pt(x, r.Min.Y+reasonY), right-x, layout.Close, 2, layout.ReadPx, canvas.Sans)
 	if markable {
 		box := screens.Rect(r.Max.X-layout.MatchMark, r.Min.Y+boxTop, layout.MatchMark, layout.MatchMark)

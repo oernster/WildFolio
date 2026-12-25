@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"syscall"
 	"time"
 
@@ -40,6 +41,9 @@ const (
 	copyFile = "wildfolio-journal.csv"
 	// stateFormat versions the state's file.
 	stateFormat = 1
+	// memoryLimit is where the runtime clears up rather than ask the tablet for
+	// more, in bytes: under the 150 MB of NFR-MEMORY-001. About 40 MB is in use.
+	memoryLimit = 120e6
 )
 
 func main() {
@@ -47,6 +51,7 @@ func main() {
 }
 
 func run() int {
+	debug.SetMemoryLimit(memoryLimit)
 	// The window keeps the portrait size, the panel's own shape (FR-042).
 	session, ok := launch.Start(appName, wildfolio.Version, image.Pt(layout.Portrait.Width, layout.Portrait.Height))
 	if !ok {
@@ -81,8 +86,9 @@ func run() int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
+	album := paint.NewAlbum(guide.Picture, log) // one for both layouts
 	painter := func(g layout.Geometry) app.Painter {
-		return paint.New(g, fonts, info.About, paint.NewAlbum(guide.Picture, log))
+		return paint.New(g, fonts, info.About, album)
 	}
 	app.New(app.Deps{
 		Desk: application.Open(kept, application.Ports{

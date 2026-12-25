@@ -132,6 +132,7 @@ its lines mean.
 3. Write the species into its group's file. Copy each sentence whole; choose
    only those that are true and clear. In brackets go the answers it gives to the
    group's questions. For flowers, trees and fungi, no sentence about eating.
+   `author:` is needed only where GBIF knows two of a scientific name.
 4. Make the guide:
 
    ```powershell

@@ -77,3 +77,457 @@ Garden spider
   open [kind=spider]: It is an orb-weaver spider found in Europe, where it is native, and North America, where it was introduced.
   look [colours=yellow,grey,white]: Individual spiders' colourings can range from extremely light yellow to very dark grey, but all A. diadematus spiders have mottled white markings across the dorsal abdomen, with four or more segments forming a cross.
   look: Adult females range in length from 6.5 to 20 mm (0.26 to 0.79 in), while males range from 5.5 to 13 mm (0.22 to 0.51 in).
+
+Red admiral
+  scientific: Vanessa atalanta
+  key: 1898286
+  peers: insects
+  habitats: woodland
+  article: Vanessa atalanta @ 1387353456
+  open [kind=butterfly or moth;colours=black,red,white]: Vanessa atalanta, the red admiral or, previously, the red admirable, is a well-characterized, medium-sized butterfly with black wings, red bands, and white spots.
+  lives: Typically found in moist woodlands, the red admiral caterpillar's primary host plant is the stinging nettle (Urtica dioica); it can also be found on the false nettle (Boehmeria cylindrica).
+  look: The red admiral is identified by its striking black, orange, and white wing pattern.
+  look [colours=brown,red,white,black]: The ventral side of the wings are brown with patches of red, white, and black.
+  look: It has a wingspan of about 2 inches (5 cm).
+
+Brimstone
+  scientific: Gonepteryx rhamni
+  key: 1920712
+  peers: insects
+  also: Common brimstone
+  habitats: woodland
+  article: Gonepteryx rhamni @ 1387350351
+  open [kind=butterfly or moth]: Gonepteryx rhamni, commonly named the Common Brimstone, is a butterfly of the family Pieridae.
+  lives: The adult brimstone travels to woodland areas to spend seven months overwintering.
+  look [colours=yellow,green,white]: The adult common brimstone has sexual dimorphism in its wing coloration: males have yellow wings and iridescence while females have greenish-white wings and are not iridescent.
+  look [colours=orange,pink]: Both males and females have orange spots in the discoidal cell of each wing, pink head and antennae, and a thorax covered in white hair.
+  look: Its wing span size is 60–74 mm (2.4–2.9 in).
+
+Small tortoiseshell
+  scientific: Aglais urticae
+  key: 1894840
+  peers: insects
+  article: Small tortoiseshell @ 1387353099
+  open [kind=butterfly or moth]: The small tortoiseshell (Aglais urticae) is a colourful Eurasian butterfly in the family Nymphalidae.
+  open: Adults feed on nectar and may hibernate over winter; in warmer climates they may have two broods in a season.
+  look [colours=red,orange,black,yellow,blue]: It is a medium-sized butterfly that is mainly reddish orange, with black and yellow markings on the forewings as well as a ring of blue spots around the edge of the wings.
+  look: It has a wingspan ranging from 4.5 to 6.2 cm.
+
+Orange tip
+  scientific: Anthocharis cardamines
+  key: 1919712
+  peers: insects
+  habitats: woodland, grassland, farmland
+  article: Anthocharis cardamines @ 1387348883
+  open [kind=butterfly or moth]: Anthocharis cardamines, the orange tip, is a butterfly in the family Pieridae, which contains about 1,100 species.
+  lives: Males and females of this species occupy different habitats: males mostly frequent the edges of forests whereas females frequent meadows.
+  lives: The males are a common sight in spring, flying along hedgerows and damp meadows in search of the more reclusive female which lacks the orange and is often mistaken for other species of butterfly.
+  look [colours=orange]: The males feature wings with a signature orange pigmentation, which is the origin of A. cardamines' common name.
+  look [colours=green,white]: The undersides are mottled green and white and create a superb camouflage when settled on flowerheads such as cow parsley and garlic mustard (Alliaria petiolata).
+
+Stag beetle
+  scientific: Lucanus cervus
+  key: 5743122
+  peers: insects
+  also: European stag beetle
+  article: Lucanus cervus @ 1388768111
+  open [kind=beetle]: Lucanus cervus, known as the European stag beetle, or the greater stag beetle, is one of the best-known species of stag beetle (family Lucanidae) in Western Europe, and is the eponymous example of the genus.
+  open: Females lay about 30 eggs in a piece of decaying wood deep in the soil.
+  look [colours=black,red]: Their colour is usually black with reddish elytra (and red mandibles in males).
+  look: Males grow up to 7.5 centimetres (3.0 in) in length, and females grow between 3 and 5 centimetres (1.2 and 2.0 in).
+
+Emperor dragonfly
+  scientific: Anax imperator
+  key: 5051775
+  peers: insects
+  also: Blue emperor
+  habitats: fresh water
+  article: Emperor dragonfly @ 1378655735
+  open: The emperor dragonfly or blue emperor (Anax imperator) is a large species of hawker dragonfly of the family Aeshnidae.
+  open: It is the largest dragonfly in most of Europe, including the United Kingdom, although exceeded in some areas by other species.
+  lives: The dragonflies breed in a variety of aquatic habitats from large ponds to dikes and slow-moving rivers, but require a plentiful supply of vegetation in the water.
+  look [colours=blue,black]: Males have a bright sky blue or turquoise abdomen marked with a diagnostic black dorsal stripe.
+  look [colours=green,blue]: The thorax and head of a male is apple green and their prominent eyes are blue.
+  look: It is 73–82 mm (2.9–3.2 in) long, with average being 78 mm (3.1 in) and males growing larger than females.
+
+Common wasp
+  scientific: Vespula vulgaris
+  key: 1311671
+  peers: insects
+  also: European wasp
+  habitats: woodland, grassland, gardens
+  article: Vespula vulgaris @ 1387515168
+  open [kind=bee or wasp]: Vespula vulgaris, known as the common wasp, is a species of wasp found in regions that include the United Kingdom, Ireland, Germany, India, China, New Zealand and Australia.
+  lives: It flourishes in most types of habitats, including prairie, grassland, natural and planted forests, shrub lands, and even in urban zones such as gardens, orchards, and buildings.
+  look [colours=black,yellow]: It has aposematic colours of black and yellow; yellow pronotal bands which are almost parallel to each other and black dots and rings on its abdomen.
+  look: Adult workers of V. vulgaris measure about 12–17 mm (0.5–0.7 in) from head to tip of abdomen, and weigh 84.1 ± 19.0 mg, whereas the queen is about 20 mm (0.8 in) long.
+
+Azure damselfly
+  scientific: Coenagrion puella
+  key: 1421964
+  peers: insects
+  habitats: fresh water
+  article: Azure damselfly @ 1387506240
+  open: The azure damselfly (Coenagrion puella) is a species of damselfly found in most of Europe.
+  lives: They are commonly found around ponds and lakesides during the summer.
+  look [colours=black,blue]: Adult male azure damselflies have a head and thorax patterned with blue and black.
+  look [colours=black,blue]: They have an azure blue abdomen patterned with black markings.
+  look [colours=green,black]: Adult female azure damselflies have a head and thorax pattern similar to that of the male, but with glittering, glossy green replacing the blue colouring.
+
+Banded demoiselle
+  scientific: Calopteryx splendens
+  key: 1427067
+  peers: insects
+  habitats: fresh water
+  article: Banded demoiselle @ 1376695945
+  open: The banded demoiselle (Calopteryx splendens) is a species of damselfly belonging to the family Calopterygidae.
+  lives: It is often found along slow-flowing streams and rivers.
+  look [colours=blue,black]: The male has translucent wings which each have a broad, dark iridescent blue-black spot (or band) across the outer part.
+  look [colours=green,blue]: The body can be a metallic blue or bluish green or a combination of both colours, depending on the time of year and location.
+  look [colours=green,white]: The female has translucent, pale green iridescent wings with a white patch near the tip (a pseudopterostigma), and a metallic green or bronze/green body.
+
+Cinnabar moth
+  scientific: Tyria jacobaeae
+  key: 5115777
+  peers: insects
+  article: Cinnabar moth @ 1391401325
+  open [kind=butterfly or moth;colours=red,black]: The moth is named after the red mineral cinnabar because of the red patches on its predominantly black wings.
+  look: Cinnabar moths are about 20 mm (0.79 in) long and have a wingspan of 34–46 mm (1.3–1.8 in).
+  look [colours=pink,red,black]: Cinnabar moths are day-flying insects with distinctive pinkish-red and black wings.
+  look [colours=yellow,black,orange]: Initially, the larvae are pale yellow, but later larval stages develop a jet-black and orange/yellow striped colouring.
+
+Comma
+  scientific: Polygonia c-album
+  key: 1898544
+  peers: insects
+  habitats: woodland, gardens
+  article: Polygonia c-album @ 1387352563
+  open [kind=butterfly or moth]: Polygonia c-album, or the comma, is a food generalist (polyphagous) butterfly species belonging to the family Nymphalidae.
+  lives: Specifically, the species is commonly found in the woodland, country lanes, and garden areas of Norway, Sweden, and Great Britain.
+  look [colours=orange,brown,black]: Comma butterflies can be identified by their prominent orange and dark brown/black dorsal wings.
+  look [colours=brown,orange]: The upper side of the wings has a bright orange color, decorated with brown marks and light spots on the edge.
+  look: Full-grown comma butterflies have a wingspan of about 45 mm or 1.8 inches.
+
+Common carder bee
+  scientific: Bombus pascuorum
+  key: 1340405
+  peers: insects
+  habitats: grassland, gardens
+  article: Bombus pascuorum @ 1377269050
+  open: It is similar in appearance to Bombus muscorum, and is replacing that species in northern Britain.
+  lives [kind=bee or wasp]: Bombus pascuorum, the common carder bee, is a species of bumblebee present in most of Europe in a wide variety of habitats such as meadows, pastures, waste ground, ditches and embankments, roads, and field margins, as well as gardens and parks in urban areas and forests and forest edges.
+  look [colours=yellow,brown,red]: The thorax of the common carder bee is either yellowish or reddish-brown in color.
+  look [colours=grey,yellow,brown,red]: The hair of the first four abdominal segments is gray, while the hair of the fifth and sixth terga is yellowish or reddish-brown.
+
+Common cockchafer
+  scientific: Melolontha melolontha
+  key: 4990995
+  peers: insects
+  also: Cockchafer, Maybug, Doodlebug
+  habitats: farmland, grassland
+  article: Cockchafer @ 1387345444
+  open [kind=beetle]: The common cockchafer (Melolontha melolontha), known colloquially as the Maybug, Maybeetle, or doodlebug, among many other names, is a species of scarab beetle belonging to the genus Melolontha.
+  lives: It typically disperses no more than 2 to 3 km (1.2 to 1.9 mi) from where it emerges and remains in close proximity to the fields or grasslands where it occurs.
+  look: The adult cockchafer reaches 25 to 30 mm (1.0 to 1.2 in) in length.
+  look [colours=brown,red,black,white]: The top of its body has reddish-brown elytra and it has a black abdomen which is partly white on the sides.
+
+Common earwig
+  scientific: Forficula auricularia
+  key: 1419845
+  peers: insects
+  also: European earwig
+  article: Forficula auricularia @ 1387508521
+  open: It is also known as the European earwig.
+  open: European earwigs spend the daytime in cool, dark, inaccessible places, such as flowers, fruits, and wood crevices.
+  look [colours=brown,red]: Forficula auricularia is reddish-brown in color with a flattened elongated body and slender beaded antennae.
+  look: They are about 12–15 mm (0.47–0.59 in) long.
+
+Common green grasshopper
+  scientific: Omocestus viridulus
+  key: 1710755
+  peers: insects
+  habitats: grassland
+  article: Omocestus viridulus @ 1387511412
+  open: Omocestus viridulus, known in the British Isles as the common green grasshopper, is a Palearctic species of grasshopper in the subfamily Gomphocerinae.
+  lives: Their preferred habitat consists of areas with longer grass.
+  look [colours=green,brown]: Omocestus viridulus are usually green all over, but some may have brown coloration on the sides.
+  look: The typical body length is 17–20 millimetres (0.67–0.79 in).
+
+Common pond skater
+  scientific: Gerris lacustris
+  key: 5154105
+  peers: insects
+  also: Common water strider
+  article: Gerris lacustris @ 1387508733
+  open: Gerris lacustris, commonly known as the common pond skater or common water strider, is a species of water strider, found across Europe.
+  look: Water striders vary in length ranging between 8 millimetres (0.31 in) and 10 mm (0.39 in) in size.
+  look: They have six legs; the first pair is short and stubby while the other two pairs are thin and elongated which are used for moving over the water surface which we call "walking on water".
+  look [colours=brown]: G. lacustris are dark brown in colour.
+
+Daddy long-legs spider
+  scientific: Pholcus phalangioides
+  key: 2149937
+  peers: arachnids
+  also: Cellar spider
+  article: Pholcus phalangioides @ 1376341564
+  open [kind=spider]: Pholcus phalangioides, commonly known as the cosmopolitan cellar spider, long-bodied cellar spider, or one of various types called a daddy long-legs spider, is a spider of the family Pholcidae.
+  look [colours=grey]: As indicated by their common name, "daddy long-legs" (in North America), these spiders boast eight very long and thin legs which are covered in thin, grey bristles.
+  look: The average length of an adult female's legs is roughly 50 mm.
+  look [colours=grey,brown]: The translucent bodies of P. phalangioides tend to be a grey-pale brown color with a dark spot on the back of the prosoma and some dark, blurred spots on the dorsal side of the opisthosoma.
+
+Devil's coach horse
+  scientific: Ocypus olens
+  key: 5746121
+  peers: insects
+  also: Devil's coach-horse beetle
+  habitats: grassland, heath, moor, woodland, gardens
+  article: Devil's coach horse beetle @ 1388317469
+  open [kind=beetle]: The devil's coach-horse beetle (Ocypus olens) is a species of beetle belonging to the large family of the rove beetles (Staphylinidae).
+  lives: They prefer areas with damp conditions and can be found from April to October in meadows, heath and moorland, woodlands, hedgerows, and parks and gardens.
+  look [colours=black]: It is a long-bodied, black beetle.
+  look: It is covered with fine, black hairs.
+  look: It emits a foul-smelling odour, as a defensive secretion, from a pair of white glands at the end of its abdomen.
+
+Elephant hawk-moth
+  scientific: Deilephila elpenor
+  key: 1864377
+  peers: insects
+  also: Large elephant hawk moth
+  habitats: grassland, heath, coast, woodland, gardens
+  article: Deilephila elpenor @ 1387308990
+  open [kind=butterfly or moth]: Deilephila elpenor, the elephant hawk moth or large elephant hawk moth, is a moth in the family Sphingidae.
+  open: Its common name is derived from the caterpillar's resemblance to an elephant's trunk.
+  lives: D. elpenor inhabits a variety of habitats, including rough grassland, heathland, sand dunes, hedgerows, woodland, open countryside, and even urban gardens.
+  look [colours=green,brown,pink]: The D. elpenor moth has olive-brown-coloured forewings outlined with pink.
+  look [colours=black,pink]: The hindwings have a black inner half that gradually turns pink from the middle outwards.
+  look [colours=green,brown,pink]: The head, thorax, and body are also olive-brown in colour with pink markings throughout.
+
+Garden tiger moth
+  scientific: Arctia caja
+  key: 5115874
+  peers: insects
+  also: Great tiger moth
+  habitats: grassland, woodland
+  article: Garden tiger moth @ 1387310934
+  picture: Garden Tiger Moth.JPG
+  open [kind=butterfly or moth]: Arctia caja, the garden tiger moth or great tiger moth is a moth of the family Erebidae.
+  lives: This species prefers numerous types of wild habitat, from grasslands to forests.
+  look: The garden tiger moth has a wingspan of 45 to 65 millimeters (1.8 to 2.6 in).
+  look [colours=brown,white,orange,blue,black]: The design of the wings vary; the front wings are brown with a white pattern (which is sometimes missing), the back wings are orange with a pattern of dark blue dots with black outlines.
+
+Gatekeeper
+  scientific: Pyronia tithonus
+  key: 7622059
+  peers: insects
+  also: Hedge brown
+  habitats: grassland, woodland
+  article: Gatekeeper (butterfly) @ 1377081474
+  open [kind=butterfly or moth]: The gatekeeper or hedge brown (Pyronia tithonus) is a species of butterfly found across Europe.
+  lives: Some of the largest colonies can be found in scrubby grassland, woodland rides, country lanes, hedgerows, and other similar conditions within its range.
+  look: However, the gatekeeper tends to rest with its wings open, whereas the meadow brown usually rests with its wings closed.
+  look [colours=orange]: The gatekeeper is also smaller and more orange than the meadow brown and has double pupils on its eyespots.
+  look [colours=brown,orange]: The gatekeeper is orange with two large brown spots on its wings and a brown pattern on the edge of its wings.
+
+Holly blue
+  scientific: Celastrina argiolus
+  key: 1925918
+  peers: insects
+  article: Holly blue @ 1389749995
+  open [kind=butterfly or moth]: The Holly blue (Celastrina argiolus) is a butterfly that belongs to the lycaenids or blues family and is native to the Palearctic.
+  open: The common name Holly blue is derived from the association of the larval stage with the Holly tree.
+  look [colours=blue,purple,grey,black]: The holly blue has violet-blue wings and pale silver-blue underwings with black dots.
+  look: The wingspan is around 2.6 to 3.4 cm.
+  look: The Holly blue usually perches with its wings almost closed or at around 90 degrees.
+
+Honey bee
+  scientific: Apis mellifera
+  key: 1341976
+  peers: insects
+  also: Western honey bee
+  article: Western honey bee @ 1390423667
+  open [kind=bee or wasp]: The western honey bee (Apis mellifera) is the most common of the 7–12 species of honey bees worldwide.
+  open: In most climates, western honey bees swarm in the spring and early summer, when there is an abundance of blooming flowers from which to collect nectar and pollen.
+  look: Like all honey bee species, the western honey bee is eusocial, creating colonies with a single fertile female (or "queen"), many normally non-reproductive females or "workers", and a small proportion of fertile males or "drones".
+
+Hornet
+  scientific: Vespa crabro
+  key: 1311527
+  peers: insects
+  also: European hornet
+  article: European hornet @ 1387508284
+  picture: European-Hornet.jpg
+  open [kind=bee or wasp]: The European hornet (Vespa crabro) is the largest eusocial wasp native to Europe.
+  open: V. crabro prefers to build nests in dark places, usually hollow tree trunks.
+  look [colours=red,orange,brown,yellow]: Its wings are reddish-orange, while the petiolate abdomen is striped with brown and yellow.
+  look: Workers average around 25 mm (1.0 in) in length, while the larger queens can reach up to 35 mm (1 3⁄8 in).
+
+Hummingbird hawk-moth
+  scientific: Macroglossum stellatarum
+  key: 1864652
+  peers: insects
+  article: Hummingbird hawk-moth @ 1387311476
+  open [kind=butterfly or moth]: The hummingbird hawk-moth (Macroglossum stellatarum) is a species of hawk moth found across temperate regions of Eurasia.
+  look [colours=brown,black,orange]: The forewings are brown, with black wavy lines across them, while the hindwings are orange with a black edge.
+  look: The wingspan is 40–45 millimetres (1.6–1.8 in).
+  look: Its long proboscis (25–28 mm (1.0–1.1 in)) and its hovering behavior, accompanied by an audible humming noise, make it look remarkably like a hummingbird while feeding on flowers.
+
+Large white
+  scientific: Pieris brassicae
+  key: 1920506
+  peers: insects
+  also: Cabbage butterfly, cabbage white
+  habitats: grassland, farmland
+  article: Pieris brassicae @ 1390719662
+  open [kind=butterfly or moth]: Pieris brassicae, the large white, also called cabbage butterfly, cabbage white, cabbage moth (erroneously), or in India the large cabbage white, is a butterfly in the family Pieridae.
+  lives: The large white is common throughout Europe, north Africa, and Asia to the Himalayas often in agricultural areas, meadows and parkland.
+  look [colours=black,white]: For both males and females, the wings are white with black tips on the forewings.
+  look: The large white butterfly's wingspan reaches 5 to 6.5 cm on average.
+
+Marbled white
+  scientific: Melanargia galathea
+  key: 7854318
+  peers: insects
+  habitats: woodland, grassland
+  article: Melanargia galathea @ 1387351663
+  open [kind=butterfly or moth]: Melanargia galathea, the marbled white, is a medium-sized butterfly in the family Nymphalidae.
+  lives: It is found in forest clearings and edges, meadows and steppe where it occurs up to 1,500–1,700 metres (4,900–5,600 ft) above sea level.
+  look: Melanargia galathea has a wingspan of 46–56 millimetres (1.8–2.2 in).
+  look [colours=white,grey,black,brown]: In these medium-sized butterflies the upper side of the wings is decorated with white and gray-black or dark brown markings, but it is always gray-black or dark brown checkered in the basal and distal areas.
+
+Marmalade hoverfly
+  scientific: Episyrphus balteatus
+  key: 1536449
+  peers: insects
+  habitats: gardens
+  article: Episyrphus balteatus @ 1381071568
+  open: Episyrphus balteatus, sometimes called the marmalade hoverfly, is a relatively small hoverfly (9–12 mm) of the Syrphidae family, widespread throughout the Palaearctic region, which covers Europe, North Asia, and North Africa.
+  lives: Episyrphus balteatus can be found throughout the year in various habitats, including urban gardens, visiting flowers for pollen and nectar.
+  look [colours=black,orange]: The upper side of the abdomen is patterned with orange and black bands.
+  look [colours=black,grey]: Two further identifying characteristics are secondary black bands on the third and fourth dorsal plates and faint greyish longitudinal stripes on the thorax.
+
+Meadow brown
+  scientific: Maniola jurtina
+  key: 5135513
+  peers: insects
+  habitats: grassland, woodland
+  article: Meadow brown @ 1374343621
+  open [kind=butterfly or moth]: The meadow brown (Maniola jurtina) is a butterfly found in the Palearctic realm.
+  lives: Because of the vast distribution habitats are hard to define but broadly are forest edge, forest-steppe and meadow steppe habitats up to 2,000 m above sea level, cultivated lands (meadow, forest plantations, parks and orchards).
+  look [colours=brown,black,white,orange]: The upperside of the male is uniformly light brown with a black ocellus centered white at the apex of the forewing, while the female has a tawny patch more or less extended around this ocella.
+
+Painted lady
+  scientific: Vanessa cardui
+  key: 4299368
+  peers: insects
+  article: Vanessa cardui @ 1387353485
+  open [kind=butterfly or moth]: Vanessa cardui is the most widespread of all butterfly species.
+  open: It is commonly called the painted lady, or formerly in North America the cosmopolitan butterfly.
+  open: It migrates from North Africa and the Mediterranean to Britain and Europe in May and June, occasionally reaching Iceland, and from the Red Sea basin, via Israel and Cyprus, to Turkey in March and April.
+  look [colours=red,white]: Forewing brighter reddish-ochreous, the apical area and outer margin much paler, the apex being olivescent ochreous-brown; discal irregular band as above, subapical white streak, row of spots and marginal lunules distinct; base of wing and interspace before end of cell white.
+
+Red-tailed bumblebee
+  scientific: Bombus lapidarius
+  key: 1340301
+  peers: insects
+  article: Bombus lapidarius @ 1387506423
+  open [kind=bee or wasp]: Commonly known as the red-tailed bumblebee, B. lapidarius can be found throughout much of Central Europe.
+  open: Red-tailed bumblebees appear in the summer months of June, July, and August.
+  look [colours=black,red]: The red-tailed bumblebee is typically distinguished by its black body with red markings around the abdomen.
+  look [colours=black,red,yellow]: Males typically have the red and black coloration with a yellow band around the abdomen and yellow markings on the face.
+
+Ringlet
+  scientific: Aphantopus hyperantus
+  key: 1896841
+  peers: insects
+  habitats: woodland, grassland
+  article: Ringlet @ 1390967647
+  open [kind=butterfly or moth]: The ringlet (Aphantopus hyperantus) is a butterfly in the family Nymphalidae.
+  lives: They live in grassy, moist or dry forest clearings with bushes but not in open places.
+  look: Aphantopus hyperantus is a medium-sized butterfly with a wingspan of up to 35 to 42 millimeters.
+  look [colours=brown,yellow]: The wing upper and lower sides are solid brown with small, yellowish-rimmed eyespots.
+  look [colours=black,white]: The newly emerged ringlet has a velvety appearance and is almost black with a white fringe to the wings.
+
+Rose chafer
+  scientific: Cetonia aurata
+  key: 1077829
+  peers: insects
+  also: Green rose chafer
+  article: Cetonia aurata @ 1387266807
+  open [kind=beetle;colours=green]: Cetonia aurata, called the rose chafer or the green rose chafer, is a beetle, 20 millimetres (3⁄4 in) long, that has a metallic structurally coloured green and a distinct V-shaped scutellum.
+  open: They feed on pollen, nectar, and flowers, especially roses.
+  open: They can be found among roses on warm sunny days from May until June or July, and occasionally as late as September.
+  look [colours=black,grey,blue,purple]: The underside of the beetle has a coppery colour, and its upper side is sometimes bronze, copper, violet, blue/black, or grey.
+  look [colours=white]: A lot of specimens have white speckles while some have very few or none at all.
+
+Six-spot burnet
+  scientific: Zygaena filipendulae
+  key: 5107219
+  peers: insects
+  habitats: grassland, woodland, coast
+  article: Six-spot burnet @ 1389880836
+  open [kind=butterfly or moth]: The six-spot burnet (Zygaena filipendulae) is a day-flying moth of the family Zygaenidae.
+  lives: This species can be found in meadows, woodland clearings, sea-cliffs and areas rich in grasses and flowers, up to 2,000 metres (6,600 ft) in altitude.
+  look: Zygaena filipendulae has a wingspan of 30–40 mm (1.2–1.6 in).
+  look [colours=green,red]: The fore wings are dark metallic green with six vivid red spots (sometimes the spots are merged, causing possible confusion with other species such as the five-spot burnet).
+  look [colours=black,red]: The hind wings are red with a blackish fringe.
+
+Small copper
+  scientific: Lycaena phlaeas
+  key: 1929697
+  peers: insects
+  also: American copper, common copper
+  habitats: grassland, heath, woodland
+  article: Lycaena phlaeas @ 1387351614
+  open [kind=butterfly or moth]: Lycaena phlaeas, the small copper, American copper, or common copper, is a butterfly of the Lycaenids or gossamer-winged butterfly family.
+  lives: It is found in a wide variety range of habitats from chalk downlands, heathland, and woodland clearings, to churchyards and waste ground in cities.
+  look [colours=black,orange]: The upperside forewings are a bright orange with a dark outside edge border and with eight or nine black spots.
+  look [colours=orange]: The hindwings are dark with an orange border.
+  look [colours=brown,grey,black,orange]: The hindwings are the same brown/grey colour with small black dots and a narrow orange border.
+
+Southern hawker
+  scientific: Aeshna cyanea
+  key: 1425240
+  peers: insects
+  also: Blue hawker
+  habitats: fresh water, gardens, woodland
+  article: Southern hawker @ 1378932502
+  open: The southern hawker or blue hawker (Aeshna cyanea) is a species of hawker dragonfly.
+  lives: These dragonflies mainly inhabit well-vegetated, small ponds and garden ponds, but they wander widely, and they are often seen in gardens and open woodland.
+  look [colours=brown,green]: The thorax is brown, with two ante-humeral wide green longitudinal stripes.
+  look [colours=black,green,blue]: Males have a dark abdomen with bright apple green markings, except for the last segments S8-10 of the abdomen, where the markings are pale blue and joined.
+  look [colours=brown,green]: In the females, the abdomen is brownish with bright green markings.
+
+Speckled wood
+  scientific: Pararge aegeria
+  key: 8049830
+  peers: insects
+  habitats: woodland, gardens
+  article: Speckled wood (butterfly) @ 1388620829
+  open [kind=butterfly or moth]: The speckled wood (Pararge aegeria) is a butterfly found in and on the borders of woodland areas throughout much of the Palearctic realm.
+  lives: It can also be found in urban areas alongside hedges, in wooded urban parks, and occasionally in gardens.
+  lives: It is generally found in woodland areas throughout much of the Palearctic realm.
+  look [colours=brown,orange,yellow,white]: The background of the wings ranges from brown to orange, and the spots are either pale yellow, white, cream, or a tawny orange.
+  look [colours=brown,yellow]: The subspecies P. a. tircis is brown with pale yellow or cream spots and darker upperwing eyespots.
+
+Wasp spider
+  scientific: Argiope bruennichi
+  key: 5170994
+  peers: arachnids
+  habitats: grassland
+  article: Argiope bruennichi @ 1369636000
+  open [kind=spider]: Argiope bruennichi, commonly known as the wasp spider, is a species of orb-weaver spider found across Central and Northern Europe, several regions of Asia and Africa and the Azores.
+  lives: The spider builds a spiral orb web at dawn or dusk, most often in long grass just above ground level.
+  look [colours=black,white,yellow]: Like many other members of the same genus Argiope, this species has distinctive yellow, white and black markings on its abdomen.
+  look: The adult males average a length of approximately 4.5 mm while the adult females reach a body length of 14 - 20 mm.
+
+Zebra spider
+  scientific: Salticus scenicus
+  key: 2172595
+  peers: arachnids
+  also: Zebra jumping spider
+  habitats: gardens
+  article: Zebra spider @ 1393035240
+  open [kind=spider]: The zebra spider (Salticus scenicus), zebra jumping spider or just zebra jumper is a common jumping spider of the Northern Hemisphere.
+  lives: Due to their preference for open, vertical habitats they are often found living in proximity to humans in urban habitat such as on garden fences and the walls of buildings.
+  look: Female zebra spiders are 5–9 mm long, while males are 5–6 mm.
+  look [colours=brown,black,white]: These small spiders are dark brown to black with white hairs that form stripes, often with a chevron-like shape.

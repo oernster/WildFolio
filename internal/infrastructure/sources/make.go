@@ -69,7 +69,7 @@ func (m Maker) Species(ctx context.Context, e Entry) (Made, error) {
 }
 
 func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
-	key, err := m.GBIF.Key(ctx, Taxon{Rank: species, Name: e.Scientific})
+	key, err := m.GBIF.Key(ctx, Taxon{Rank: species, Name: e.asked()})
 	if err != nil {
 		return Made{}, err
 	}

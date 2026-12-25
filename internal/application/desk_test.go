@@ -146,6 +146,9 @@ func TestTheWordsOfASpeciesPage(t *testing.T) {
 	if got := k.Page(testkit.Newt).Borrowed.Short; got != "Too few records in Wales from Feb to Nov: these are for the whole United Kingdom." {
 		t.Errorf("the newt's page says %q", got)
 	}
+	if got := k.Page(testkit.Newt).Borrowed.Least; got != "Too few records in Wales in some months: these are for the whole United Kingdom." {
+		t.Errorf("the newt's page says at least %q", got)
+	}
 	if got := k.Page(testkit.Robin).Places; got != "Woodland and gardens" {
 		t.Errorf("a robin lives in %q", got)
 	}

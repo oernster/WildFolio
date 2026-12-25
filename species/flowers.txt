@@ -70,3 +70,459 @@ Foxglove
   look [flower=bell or tube]: The flowers are arranged in a showy, terminal, elongated cluster, and each flower is tubular and pendent.
   look [colours=purple,pink,yellow,white]: The flowers are typically purple, but some plants, especially those under cultivation, may be pink, rose, yellow, or white.
   look: The inside surface of the flower tube is heavily spotted.
+
+Lesser celandine
+  scientific: Ficaria verna
+  key: 9094061
+  peers: plants
+  also: Pilewort
+  article: Ficaria verna @ 1385977725
+  open: Ficaria verna (formerly Ranunculus ficaria L.), commonly known as lesser celandine or pilewort, is a low-growing, hairless perennial flowering plant in the buttercup family Ranunculaceae.
+  look [flower=open petals;colours=yellow]: It has fleshy dark green, heart-shaped leaves and distinctive flowers with bright yellow, glossy petals.
+  look: The leaves are cordate, 1–4 cm (0.39–1.57 in) across, dark-green above with a distinctive variegated or mottled pattern, and pale green below.
+
+Cowslip
+  scientific: Primula veris
+  key: 8377689
+  peers: plants
+  also: Common cowslip
+  habitats: grassland, coast
+  article: Primula veris @ 1390350753
+  open: The deep yellow flowers are produced in spring, in clusters of 10–30 blooms together on a single stem.
+  lives: The cowslip is frequently found on more open ground than the primrose, including open fields, meadows, coastal dunes, and clifftops.
+  look [colours=yellow]: The deep yellow flowers are produced in spring, in clusters of 10–30 blooms together on a single stem.
+  look: Primula veris is a variable evergreen or semi-evergreen perennial plant growing to 25 cm (10 in) tall and broad, with a rosette of leaves 5–15 cm long and 2–6 cm broad.
+
+Red campion
+  scientific: Silene dioica
+  key: 5384795
+  peers: plants
+  also: Red catchfly
+  habitats: woodland
+  article: Silene dioica @ 1360274713
+  open: It is a biennial or perennial plant, which grows to 30–90 centimetres (12–35 inches) tall, with branching stems.
+  lives: Red campion grows in roadsides, woodlands, and rocky slopes.
+  look [colours=pink,red]: Blooming from May to October, the unscented flowers are dark pink to red, each 1.8–2.5 cm (3⁄4–1 in) across.
+  look [flower=open petals]: There are five petals which are deeply notched at the end, narrowed at the base and all go into an urn-shaped calyx.
+
+Common dog violet
+  scientific: Viola riviniana
+  key: 7296321
+  peers: plants
+  also: Wood violet, dog violet
+  habitats: woodland, grassland, farmland
+  article: Viola riviniana @ 1376549802
+  open: Viola riviniana, the common dog-violet, is a species of flowering plant in the family Violaceae, native to Eurasia and Africa.
+  lives: It inhabits woodland edges, grassland and shady hedge banks.
+  look [colours=purple]: Growing to 10 cm (3.9 in) tall and 50 cm (20 in) broad, this prostrate perennial has dark green, heart-shaped leaves and produces multiple violet coloured flowers in May and June.
+
+Harebell
+  scientific: Campanula rotundifolia
+  key: 5410907
+  peers: plants
+  also: Common harebell, Scottish bluebell
+  habitats: grassland, heath
+  article: Campanula rotundifolia @ 1345265047
+  picture: Blaaklokke.JPG
+  open: Campanula rotundifolia, the harebell or common harebell, Scottish bluebell, or bluebell in Scotland, is a species of flowering plant in the bellflower family Campanulaceae.
+  lives: Harebells grow in dry, nutrient-poor grasslands and heaths.
+  look [flower=bell or tube;colours=purple,blue]: It produces its violet-blue, bell-shaped flowers in late summer and autumn.
+  look: The basal leaves are long-stalked, rounded to heart-shaped, usually slightly toothed, with prominent hydathodes, and often wither early.
+  look [colours=pink,white]: Plants with pale pink or white flowers may also occur.
+
+Bee orchid
+  scientific: Ophrys apifera
+  key: 2792998
+  peers: plants
+  habitats: grassland, coast, woodland
+  article: Ophrys apifera @ 1383563660
+  open: Ophrys apifera, known in Europe as the bee orchid, is a perennial herbaceous plant of the genus Ophrys, in the family of Orchidaceae.
+  lives: Ophrys apifera generally grows on semi-dry turf, in grassland, on limestone, calcareous dunes or in open areas in woodland.
+  look: Ophrys apifera grows to a height of 15–50 centimetres (6–20 in).
+  look [colours=purple]: Three large, purple sepals surround the base of the flower, which can easily be mistaken for petals.
+  look: The labellum is trilobed, with two pronounced humps on the hairy lateral lobes and a hairy median lobe having a pattern that mimics the abdomen of a bee.
+
+Bird's-foot trefoil
+  scientific: Lotus corniculatus
+  key: 5357013
+  peers: plants
+  also: Eggs and bacon
+  habitats: grassland
+  article: Lotus corniculatus @ 1379332042
+  open: Lotus corniculatus is a flowering plant in the pea family Fabaceae.
+  lives: Habitats include old fields, grassy places, and roadsides.
+  look: The height of the plant is variable, from 5 to 20 centimetres (2 to 8 inches), occasionally more where supported by other plants; the stems can reach up to 50 cm (20 in) long.
+  look [colours=yellow]: The 5 yellow petals form a shape typical of peas; the lower two are fused into a boat shape, the uppermost is erect and the remaining two are at the sides as wings.
+
+Common knapweed
+  scientific: Centaurea nigra
+  key: 3128225
+  peers: plants
+  also: Lesser knapweed, black knapweed
+  article: Centaurea nigra @ 1366977479
+  open: Centaurea nigra is a species of flowering plant in the family Asteraceae, and is also known as lesser knapweed, common knapweed, black knapweed and bell weed.
+  open: Centaurea nigra boasts high nectar and pollen production relative to other British perennial meadow flowers.
+  look: Centaurea nigra is an upright herbaceous perennial growing up to c. 1 m (3.3 ft) in height.
+  look [colours=purple,red]: The inflorescence is globe-shaped, 10–20 mm x 30–40 mm, and contains small purple to reddish flowers that are fringed by black or dark brown bracts.
+
+Cornflower
+  scientific: Centaurea cyanus
+  key: 3089561
+  peers: plants
+  also: Bachelor's button
+  article: Centaurea cyanus @ 1391372814
+  open: Centaurea cyanus, commonly known as cornflower or bachelor's button (among other names), is an annual flowering plant in the family Asteraceae native to Europe.
+  open: In the past, it often grew as a weed in cornfields (in the broad sense of "corn", referring to grains, such as wheat, barley, rye, or oats), hence its name.
+  look: Centaurea cyanus is an annual plant growing to 20–100 centimetres (8–39 in) tall, with grey-green branched stems.
+  look [colours=blue]: The flowers are most commonly an intense blue colour and arranged in flowerheads (capitula) of 1.5–3 cm diameter, with a ring of a few large, spreading ray florets surrounding a central cluster of disc florets.
+
+Cow parsley
+  scientific: Anthriscus sylvestris
+  key: 5371742
+  peers: plants
+  also: Queen Anne's lace, keck
+  habitats: grassland, woodland
+  article: Anthriscus sylvestris @ 1375096601
+  open: Anthriscus sylvestris, known as cow parsley, wild chervil, Queen Anne's lace or keck, is a herbaceous biennial or short-lived perennial plant in the family Apiaceae (Umbelliferae).
+  lives: Cow parsley grows in sunny to semi-shaded locations in meadows and at the edges of hedgerows and woodland.
+  look: Cow parsley is an upright herbaceous (non-woody) perennial, growing to 60–170 centimetres (24–67 inches) tall.
+  look [flower=open petals;colours=white]: Each flower has 5 white petals, 2 stamens and 2 styles with an enlarged base forming a swelling at the apex of the ovary (stylopodium).
+
+Creeping buttercup
+  scientific: Ranunculus repens
+  key: 3033339
+  peers: plants
+  habitats: farmland, gardens
+  article: Ranunculus repens @ 1392848594
+  picture: 20170512Ranunculus repens2.jpg
+  open: Ranunculus repens, the creeping buttercup, is a flowering plant in the buttercup family Ranunculaceae, native to Europe, Asia and northwestern Africa.
+  lives: It is a very common weed of agricultural land and gardens, spreading quickly by its rooting stolons and resisting removal with a deeply anchored filamentous root ball.
+  look: It is a herbaceous, stoloniferous perennial plant growing up to 50 cm (20 in) tall.
+  look [flower=open petals;colours=yellow]: The flowers are golden yellow, glossy, and 2–3 cm (3⁄4–1 1⁄4 in) diameter, usually with five petals, and the flower stem is finely grooved.
+
+Daisy
+  scientific: Bellis perennis
+  key: 3117424
+  peers: plants
+  also: Common daisy, lawn daisy
+  habitats: grassland
+  article: Bellis perennis @ 1375045201
+  open: To distinguish this species from other plants known as daisies, it is sometimes qualified or known as common daisy, lawn daisy or English daisy.
+  open: The plant blooms from March to September and exhibits the phenomenon of heliotropism, in which the flowers follow the position of the sun in the sky.
+  lives: It prefers field-like habitats.
+  look: Bellis perennis is a perennial herbaceous plant growing to 20 centimetres (8 inches) in height.
+  look [colours=white,yellow]: The flower heads are composite, about 2 to 3 cm (3⁄4–1 1⁄4 in) in diameter, in the form of a pseudanthium, consisting of many sessile flowers with white ray florets (often tipped red) and yellow disc florets.
+
+Dandelion
+  scientific: Taraxacum officinale
+  key: 5394163
+  peers: plants
+  also: Common dandelion
+  article: Taraxacum officinale @ 1371025491
+  picture: 05.2010 löwenzahn 018be wp.jpg
+  open: Taraxacum officinale, the dandelion or common dandelion, is a herbaceous perennial flowering plant in the daisy family, Asteraceae.
+  open: The plant grows in temperate regions of the world in lawns, on roadsides, disturbed banks, shores of waterways, and other areas with moist soils.
+  look [colours=yellow]: The common dandelion is well-known for its yellow flower heads that turn into round balls of many silver-tufted fruit, which disperse in the wind.
+  look [colours=yellow]: The yellow flower heads lack receptacle bracts, and all the flowers, which are called florets, are ligulate and bisexual.
+
+Field forget-me-not
+  scientific: Myosotis arvensis
+  key: 5341170
+  peers: plants
+  article: Myosotis arvensis @ 1306451118
+  open: Myosotis arvensis or field forget-me-not is a herbaceous annual to short lived perennial flowering plant in the family Boraginaceae.
+  look: The plant is annual to perennial, erect, to 40 centimetres (16 in) and patent-hairy (hairs more-or-less at right-angles to the stem).
+  look [flower=open petals;colours=blue,grey]: The flowers are grey-blue, 3–5 millimetres (1⁄8–13⁄64 in) across, saucer shaped in profile, the sepal tube with hooked hairs.
+
+Greater stitchwort
+  scientific: Rabelera holostea
+  key: 11071158
+  peers: plants
+  habitats: woodland, grassland
+  article: Rabelera holostea @ 1374254485
+  open: Rabelera holostea, known as greater stitchwort, greater starwort, and addersmeat, is a perennial herbaceous flowering plant in the family Caryophyllaceae.
+  lives: Greater stichwort can be found in woodlands, edges, and open fields and is sometimes grown in gardens.
+  look: The long, narrow (lanceolate) leaves are greyish green, hairless, sessile, opposite, and decussate (the successive pairs borne at right angles to each other).
+  look [flower=open petals;colours=white]: The flowers are white, 2–3 cm (0.79–1.18 in) across, with five petals split to about halfway the length of the petal.
+  look: The sepals are much shorter than the petals.
+
+Herb Robert
+  scientific: Geranium robertianum
+  key: 2890668
+  peers: plants
+  habitats: woodland, gardens, coast
+  article: Geranium robertianum @ 1371145379
+  open: Geranium robertianum, commonly known as herb-robert or, in North America, as Robert's geranium, is a species of cranesbill that is widespread throughout the northern hemisphere and introduced to some countries in the southern.
+  lives: It is common in woods, hedges, gardens, and on waste ground, and can also be found on shingle beaches and limestone pavements.
+  look [flower=open petals;colours=pink,purple,white]: The petals are from 8 to 14 mm long, purplish-pink with white stripes, and with the claw (stalk-like basal part) slightly shorter than the limb.
+
+Lords-and-ladies
+  scientific: Arum maculatum
+  key: 5330580
+  peers: plants
+  also: Cuckoopint, jack-in-the-pulpit
+  habitats: woodland
+  article: Arum maculatum @ 1392691597
+  open: Arum maculatum, commonly known as cuckoopint, jack-in-the-pulpit and other names (see common names), is a woodland flowering plant species in the family Araceae.
+  lives: It grows in woodland areas and riversides.
+  look: There may be purple patches on the dark green leaves.
+  look [colours=purple,yellow]: The spadix may also be yellow, but purple is the more common.
+  look: In autumn, the lower ring of (female) flowers forms a cluster of bright red, berries up to 5 cm long which remain after the spathe and other leaves have withered away.
+
+Marsh marigold
+  scientific: Caltha palustris
+  key: 5371685
+  peers: plants
+  also: Kingcup
+  habitats: fresh water, woodland
+  article: Caltha palustris @ 1390446625
+  open: It flowers between April and August, dependent on altitude and latitude, but occasional flowers may occur at other times.
+  lives: Around the edge of lakes and rivers it grows between reeds, and it can be found in black alder coppices and other regularly flooded and always moist forests.
+  look [colours=yellow,white]: There are four to nine (mostly five) petal-like, brightly colored (yolk yellow, white or magenta), inverted egg-shaped sepals, each about 1.75 cm (3⁄4 in) but ranging from 1–2.5 cm (1⁄2–1 in) long, and about 1.33 cm (1⁄2 in), ranging from 0.75–1.75 cm (1⁄4–3⁄4 in) wide; they have a blunt or sometimes acute tip.
+
+Meadow buttercup
+  scientific: Ranunculus acris
+  key: 3033363
+  peers: plants
+  also: Common buttercup
+  article: Ranunculus acris @ 1377890752
+  picture: 20130501Ranunculus acris1.jpg
+  open: Ranunculus acris is a species of flowering plant in the family Ranunculaceae, and is one of the more common buttercups across Europe and temperate Eurasia.
+  open: However, it may be a welcome feature of wildflower meadows.
+  look [colours=yellow]: Ranunculus acris is a herbaceous perennial plant that grows to a height of 30–100 cm (12–39 in), with ungrooved flowing stems bearing glossy yellow flowers about 25 mm across.
+  look [flower=open petals;colours=yellow]: There are five overlapping petals borne above five green sepals held upwards against the petals, that turn yellow as the flower matures.
+
+Meadowsweet
+  scientific: Filipendula ulmaria
+  key: 2987999
+  peers: plants
+  also: Queen of the meadow
+  habitats: grassland, fresh water, woodland
+  article: Filipendula ulmaria @ 1391376572
+  open: It is native throughout most of Europe and Western Asia (Near East and Middle East).
+  lives: Filipendula ulmaria, commonly known as meadowsweet or mead wort, is a perennial herbaceous plant in the family Rosaceae that grows in damp meadows.
+  lives: Meadowsweet is common throughout the British Isles in damp areas and is dominant in fens and wet woods.
+  look: The stems, growing to 1–2 metres (3 1⁄2–6 1⁄2 ft) tall, erect and furrowed, reddish to sometimes purple.
+  look: The leaves are dark-green on the upper side and whitish and downy underneath, much divided, interruptedly pinnate, having a few large serrate leaflets and small intermediate ones.
+
+Purple loosestrife
+  scientific: Lythrum salicaria
+  key: 3188736
+  peers: plants
+  habitats: fresh water, grassland
+  article: Lythrum salicaria @ 1381472306
+  open: Lythrum salicaria or purple loosestrife is a flowering plant belonging to the family Lythraceae.
+  lives: Found in ditches, wet meadows and marshes and along sides of lakes.
+  look: The stems are reddish-purple and square in cross-section.
+  look [flower=open petals;colours=purple,red]: The flowers are reddish purple, 10–20 millimetres (1⁄2–3⁄4 in) in diameter, with six petals (occasionally five) and 12 stamens, and are clustered tightly in verticillasters in the axils of bracts or leaves.
+
+Ragged robin
+  scientific: Silene flos-cuculi
+  key: 5384738
+  peers: plants
+  habitats: grassland
+  article: Silene flos-cuculi @ 1356892953
+  open: Lychnis flos-cuculi), the ragged-robin, is a perennial herbaceous plant in the family Caryophyllaceae.
+  open: In Britain it has declined in numbers because of modern farming techniques and draining of wet-lands and is no longer common.
+  lives: The species is native to Europe and Asia, where it is found along roads and in wet meadows and pastures.
+  look [colours=pink]: Blooming from May to August (and occasionally later), the pink flowers are 3 to 4 cm (1.2 to 1.6 in) wide.
+  look: They have five narrow petals deeply divided into four lobes giving the flower an untidy, ragged appearance, hence its common name.
+
+Ragwort
+  scientific: Jacobaea vulgaris
+  key: 5388602
+  peers: plants
+  also: Common ragwort
+  habitats: grassland, coast
+  article: Jacobaea vulgaris @ 1388823002
+  picture: 20190605Jacobaea vulgaris1.jpg
+  open: Common names include ragwort, common ragwort, stinking willie, tansy ragwort, benweed, cushag, St.
+  lives: Ragwort is common in disturbed soil such as in waste land, waysides and grazing pastures.
+  lives: Its natural habitat is sand dunes, but it is commonly found along road sides, railways and in light, low fertility soil.
+  look: The leaves are pinnately lobed and the end lobe is blunt.
+  look [colours=yellow]: The hermaphrodite flower heads are 1.5–2.5 centimetres (0.6–1.0 in) diameter, and are borne in dense, flat-topped clusters; the florets are bright yellow.
+
+Ramsons
+  scientific: Allium ursinum
+  key: 2857601
+  peers: plants
+  also: Wild garlic
+  habitats: woodland
+  article: Allium ursinum @ 1375036004
+  open: It is native to Eurasia, where it grows in moist woodland.
+  lives: It grows in deciduous woodlands with moist soils, preferring slightly acidic conditions.
+  lives: In the British Isles, colonies are frequently associated with bluebells (Hyacinthoides non-scripta), especially in ancient woodland.
+  look [flower=open petals;colours=white]: The flowers are star-like with six white tepals, about 16–20 mm (5⁄8–13⁄16 in) in diameter, with stamens shorter than the perianth.
+  look: The flower stem is triangular in cross-section and the leaves are broadly lanceolate, similar to those of the toxic lily of the valley (Convallaria majalis).
+
+Red clover
+  scientific: Trifolium pratense
+  key: 8324121
+  peers: plants
+  article: Trifolium pratense @ 1371055360
+  open: It is native to the Old World, but planted and naturalised in many other regions.
+  look: The red clover is a herbaceous, short-lived perennial plant, which is generally variable in size, growing to 20–80 cm (8–31 in) tall.
+  look [colours=pink]: The flowers are dark pink with a paler base, 12–15 mm (1⁄2–5⁄8 in) long, produced in a dense inflorescence.
+
+Rosebay willowherb
+  scientific: Chamaenerion angustifolium
+  key: 6428353
+  peers: plants
+  also: Fireweed
+  article: Chamaenerion angustifolium @ 1385503330
+  open: It is known in North America as fireweed and in the British Isles as both fireweed and rosebay willowherb.
+  open: It is a pioneer species that quickly colonizes open areas with little competition, such as the sites of volcanos, forest fires and forest clearings.
+  look: The reddish stems of this herbaceous perennial are usually simple, erect, smooth, 0.5–2 metres (1 1⁄2–6 1⁄2 feet) high with scattered alternate leaves.
+  look [flower=open petals;colours=pink]: The flowers are 2 to 3 centimetres (3⁄4 to 1 1⁄4 inches) in diameter, slightly asymmetrical, with four magenta to pink petals and four narrower pink sepals behind.
+
+Scarlet pimpernel
+  scientific: Lysimachia arvensis
+  key: 8184903
+  peers: plants
+  article: Lysimachia arvensis @ 1390167895
+  open: The native range of the species is Europe and Western Asia and North Africa.
+  open: The flower serves as the emblem of the fictional hero the Scarlet Pimpernel.
+  look: It has weak sprawling stems with square cross-section growing to about 5–30 centimetres (2–12 in) long.
+  look [colours=orange,red,blue]: The orange, red or blue, radially symmetric flowers, about 10–15 millimetres (0.4–0.6 in) in diameter, are produced singly in the leaf axils from spring to autumn.
+
+Sea holly
+  scientific: Eryngium maritimum
+  key: 3034391
+  peers: plants
+  habitats: coast
+  article: Eryngium maritimum @ 1386525636
+  open: Eryngium maritimum, also called the sea holly, sea eryngo, or sea eryngium, is a perennial species of flowering plant in the carrot family Apiaceae, native to the coasts of most of Europe and the Mediterranean.
+  lives: The species is found along the coasts of most of Europe and the Mediterranean.
+  look: Its prickly holly-like leaves and compact flower heads give it the appearance of a thistle.
+  look [colours=blue,white]: The flowers are bluish white, 8 mm across, in 1.5–2.5 cm heads The whorl of leaves under the heads (bracts) are spiny and leaf-like, and the small bracteoles among the flowers are 3-spined.
+
+Selfheal
+  scientific: Prunella vulgaris
+  key: 5341297
+  peers: plants
+  also: Common self-heal, heal-all
+  habitats: gardens, woodland
+  article: Prunella vulgaris @ 1380124722
+  open: Prunella vulgaris, the common self-heal, heal-all, woundwort, heart-of-the-earth, carpenter's herb, brownwort or blue curls, is an herbaceous flowering plant in the mint family (Lamiaceae).
+  lives: It grows on roadsides, gardens, waste-places, and woodland edges, and usually in basic and neutral soils.
+  look: Prunella vulgaris grows 5–30 cm (2.0–11.8 in) high, with creeping, square-ish, reddish stems branching at the leaf axils.
+  look [flower=bell or tube;colours=purple,white]: The purple (sometimes white) corollas are two-lipped and tubular.
+
+Spear thistle
+  scientific: Cirsium vulgare
+  key: 3112801
+  peers: plants
+  also: Bull thistle, common thistle
+  article: Cirsium vulgare @ 1388486874
+  picture: 20150722Cirsium vulgare1.jpg
+  open: It is the national flower of Scotland.
+  open: The flowers are a rich nectar source used by numerous pollinating insects, including honey bees, wool-carder bees, and many butterflies.
+  look: It can grow up to 1.8 metres (5 ft 11 in) tall.
+  look [colours=pink,purple]: The inflorescence is 2.5–5 centimetres (1–2 in) diameter, pink-purple, with all the florets of similar form (no division into disc and ray florets).
+
+Teasel
+  scientific: Dipsacus fullonum
+  key: 8435025
+  peers: plants
+  also: Wild teasel
+  article: Dipsacus fullonum @ 1375022541
+  picture: 20160722Dipsacus fullonum1.jpg
+  open: It is native to Eurasia and North Africa, but it is known in the Americas, southern Africa, Australia and New Zealand as an introduced species.
+  open: Teasels are often grown in gardens and encouraged on some nature reserves to attract them.
+  look [colours=purple]: The inflorescence is a cylindrical array of lavender flowers which dries to a cone of spine-tipped hard bracts.
+  look [colours=purple,pink]: Teasels are easily identified with their prickly stem and leaves, and the inflorescence of purple, dark pink or lavender flowers that form a head on the end of the stem(s).
+
+Thrift
+  scientific: Armeria maritima
+  key: 8930531
+  peers: plants
+  also: Sea thrift, sea pink
+  habitats: coast, grassland
+  article: Armeria maritima @ 1370463649
+  open: Armeria maritima, the thrift, sea thrift or sea pink, is a species of flowering plant in the family Plumbaginaceae.
+  lives: It can grow in dry, sandy, saline conditions such as coastal cliffs, grassland and salt marshes, salted roadsides and inland on mountain rocks.
+  lives: It is common in British salt marshes, where it flowers April to October.
+  look [colours=pink]: It is a compact evergreen perennial which grows in low clumps and sends up long stems that support globes of bright pink flowers.
+  look [colours=white,red,purple]: In some cases purple, white or red flowers also occur.
+
+Viper's bugloss
+  scientific: Echium vulgare
+  key: 2925892
+  peers: plants
+  also: Blueweed
+  habitats: grassland, heath, coast
+  article: Echium vulgare @ 1379352003
+  open: Echium vulgare, known as viper's bugloss and blueweed, is a species of flowering plant in the borage family Boraginaceae.
+  lives: It is found in dry, calcareous grassland and heaths, bare and waste places, along railways and roadsides and on coastal cliffs, sand dunes and shingle.
+  look: It is a biennial or monocarpic perennial plant growing to 30–80 cm (12–31 in) tall, with rough, hairy, oblanceolate leaves.
+  look [colours=blue,pink]: The flowers start pink and turn vivid blue, and are 15–20 mm (0.59–0.79 in) in a branched spike, with all the stamens protruding.
+
+White clover
+  scientific: Trifolium repens
+  key: 5358748
+  peers: plants
+  article: Trifolium repens @ 1376551191
+  open: Trifolium repens, the white clover, is a herbaceous perennial plant in the bean family, Fabaceae (also known as Leguminosae).
+  look: Almost always, a white clover will be trifoliolate (have three leaflets).
+  look [colours=white,pink]: It produces flowering heads of whitish florets, often with a tinge of pink or cream that may come on with the aging of the plant.
+
+White water lily
+  scientific: Nymphaea alba
+  key: 2882437
+  peers: plants
+  habitats: fresh water
+  article: Nymphaea alba @ 1383612328
+  open: It is native to North Africa, temperate Asia, Europe, and tropical Asia (Jammu and Kashmir).
+  lives: Nymphaea alba grows in ponds, ditches, lakes, or canals with still or slow-moving water.
+  look [colours=white]: Nymphaea alba has a round dark green leaves up to 35 cm (14 in) in length and white flowers which usually bloom during the daytime in summer.
+  look: Both leaves and flowers float on the water's surface.
+  look [colours=yellow]: The flower's petals are arranged in a row, pointing up surrounding many yellow stamens.
+
+Wild daffodil
+  scientific: Narcissus pseudonarcissus
+  key: 2858244
+  peers: plants
+  also: Lent lily
+  habitats: woodland, grassland
+  article: Narcissus pseudonarcissus @ 1380188363
+  picture: 2014-03-10 12-26-45 jonquille.jpg
+  open: Narcissus pseudonarcissus, commonly named the wild daffodil or Lent lily (Welsh: Cennin Pedr), is a perennial flowering plant.
+  lives: Wild plants grow in woods, grassland and on rocky ground.
+  look [flower=bell or tube;colours=yellow]: This species has pale yellow tepals, with a darker central trumpet.
+  look: The long, narrow leaves are slightly greyish green in colour and rise from the base of the stem.
+
+Wood anemone
+  scientific: Anemone nemorosa
+  key: 3033263
+  peers: plants
+  also: Windflower
+  habitats: woodland
+  article: Anemonoides nemorosa @ 1392378049
+  open: It is a perennial herbaceous plant growing 5–15 cm (2–6 in) tall.
+  lives: A. nemorosa is typically found in shady woods.
+  look: The flowers are 2 centimetres (0.8 in) diameter, with six or seven (rarely up to 12) tepals (petal-like segments) with many stamens.
+  look [colours=white,pink,purple,blue]: In the wild the flowers are usually white but may be pinkish, lilac or blue, and often have a darker tint on the backs of the tepals.
+
+Wood sorrel
+  scientific: Oxalis acetosella
+  key: 8211958
+  peers: plants
+  also: Common wood-sorrel
+  habitats: woodland
+  article: Oxalis acetosella @ 1382106436
+  open: Oxalis acetosella, also known as wood-sorrel or common wood-sorrel, is a herbaceous rhizomatous flowering plant in the family Oxalidaceae.
+  lives: It grows in woods and shady places across most of Europe and northern and central Asia.
+  look [flower=open petals;colours=white,pink,red]: The flowers are produced singly on thin, wiry stems from spring to midsummer; they are small, open-faced, with five petals 8–15 mm long, which are white with pink or reddish venation.
+  look: During the night or when it rains, the flowers close and the leaves fold.
+
+Yellow flag
+  scientific: Iris pseudacorus
+  key: 5298231
+  peers: plants
+  also: Yellow iris, water flag
+  habitats: fresh water
+  article: Iris pseudacorus @ 1373941843
+  open: Iris pseudacorus, the yellow flag, yellow iris, or water flag, is a species of flowering plant in the family Iridaceae.
+  lives: I. pseudacorus grows best in very wet conditions, and is common in wetlands, where it tolerates submersion, low pH, and anoxic soils.
+  look: This herbaceous flowering perennial plant grows to 100–150 cm (39–59 in), or a rare 2 m (6 ft 7 in) tall, with erect leaves up to 90 cm (35 in) long and 3 cm (1.2 in) broad.
+  look [colours=yellow]: The flowers are bright yellow, 7–10 cm (2.8–3.9 in) across, with the typical iris form.

@@ -1,9 +1,11 @@
 package paint
 
 import (
+	"bytes"
 	"errors"
 	"image"
 	"image/color"
+	"image/draw"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -150,6 +152,33 @@ func TestWordsThatDoNotFitAreTold(t *testing.T) {
 			if d := p.Species(pg, ""); len(d.Cut) == 0 {
 				t.Errorf("%s: a long %s is cut without a word", g.Layout, name)
 			}
+		}
+	}
+}
+
+// FR-005: however long the leading species is told of, its article's opening
+// stays above the rule under it.
+func TestTheLeadStaysAboveItsRule(t *testing.T) {
+	t.Parallel()
+	const many = 60
+	for _, g := range both {
+		p := painterIn(t, g, NewAlbum(noPicture, &commonkit.Log{}))
+		front := desk().Front(domain.Month(time.December - time.January))
+		why := strings.TrimSpace(strings.Repeat("December ", g.Front.Lead.WhyLines*2))
+		front.Items[0].Why = application.Said{Full: why, Short: why}
+		drawn := func(opening string) *image.RGBA {
+			front.Items[0].Opening = opening
+			frame := image.NewRGBA(p.Front(front).Frame.Bounds())
+			draw.Draw(frame, frame.Bounds(), p.Front(front).Frame, image.Point{}, draw.Src)
+			return frame
+		}
+		end := g.Front.Lead.Tap.Max.Y
+		long, none := drawn(strings.Repeat("jumpy ", many)), drawn("")
+		if bytes.Equal(long.Pix, none.Pix) {
+			t.Errorf("%s: no opening is drawn", g.Layout)
+		}
+		if from := long.PixOffset(0, end); !bytes.Equal(long.Pix[from:], none.Pix[from:]) {
+			t.Errorf("%s: the opening runs over the rule at %d", g.Layout, end)
 		}
 	}
 }

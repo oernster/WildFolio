@@ -8,4 +8,4 @@ insects = class Insecta
 arachnids = class Arachnida
 plants = phylum Tracheophyta
 fungi = phylum Basidiomycota
-shore life = phylum Cnidaria, phylum Echinodermata, order Decapoda, family Patellidae, family Littorinidae
+shore life = phylum Cnidaria, phylum Echinodermata, order Decapoda, family Patellidae, family Littorinidae, family Calliostomatidae, family Muricidae, family Buccinidae, family Mytilidae, family Cardiidae, family Pectinidae, family Archaeobalanidae, family Lepadidae

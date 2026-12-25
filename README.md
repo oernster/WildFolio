@@ -1,6 +1,6 @@
 # WildFolio
 
-![The front page for December in landscape: a waxwing leading, seven more species with why each is shown and the eight groups along the foot](cmd/screenshot/testdata/wildfolio-front-landscape.png)
+![The front page for December in landscape: one species leading, seven more with why each is shown and the eight groups along the foot](cmd/screenshot/testdata/wildfolio-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/wildfolio-front-portrait.png).
@@ -58,7 +58,7 @@ likes to know what is about at this time of year.
 ## What it does not claim
 
 - The bars of a year show when people record a species, not how many there are.
-- It holds 40 species across eight groups: birds, mammals, reptiles and
+- It holds 325 species across eight groups: birds, mammals, reptiles and
   amphibians, invertebrates, flowers, trees and shrubs, fungi and the seashore.
 - It never says where a species has been found: no place finer than a nation is
   in the app or in this repository.

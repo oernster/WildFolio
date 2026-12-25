@@ -91,16 +91,19 @@ func (s *sheet) lead(at layout.Lead, it application.Item) {
 	why := s.whole(it.Why, room, at.WhyLines, layout.ReadPx, canvas.SansBold)
 	next = s.block(why, image.Pt(x, next+at.Gap), room, layout.Step, at.WhyLines, layout.ReadPx, canvas.SansBold)
 	open := image.Pt(at.Opening.Min.X, at.Opening.Min.Y+layout.ReadPx-at.Gap)
+	lines := at.OpeningLines
 	if at.OpeningAfter {
 		open = image.Pt(x, next+at.Gap)
+		lines = min(lines, (at.Words.Max.Y-open.Y)/layout.Step+1) // above the rule
 	} else {
 		room = at.Opening.Dx()
 	}
-	s.start(it.Opening, open, room, layout.Step, at.OpeningLines, layout.ReadPx, canvas.Sans)
+	s.start(it.Opening, open, room, layout.Step, lines, layout.ReadPx, canvas.Sans)
 	s.spot(at.Tap, Species, it.At)
 }
 
-// card draws a species in a card, whose picture gives way to a long name.
+// card draws a species in a card, whose picture gives way to a long name; so
+// does a line of the reason to a longer one.
 func (s *sheet) card(at layout.Card, it application.Item) {
 	px, lines := layout.HeadPx, 1
 	if s.StyledWidth(it.Name, px, canvas.SerifBold) > at.NameRoom {
@@ -109,6 +112,11 @@ func (s *sheet) card(at layout.Card, it application.Item) {
 			at.Sign = at.Sign.Sub(image.Pt(0, layout.Step))
 			at.Name.Y -= layout.Step
 			lines = 2
+			if len(s.wrapped(it.Name, at.NameRoom, lines+1, px, canvas.SerifBold)) > lines {
+				lines++
+				at.Why.Y += layout.Step
+				at.WhyLines--
+			}
 		} else {
 			at.Picture.Min.Y += layout.Step
 			at.NameRoom = at.Tap.Max.X - at.Name.X

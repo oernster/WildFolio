@@ -60,3 +60,172 @@ Slow worm
   look [legs=no legs]: Slow worms have an elongated body with a circular cross-section without limbs and reach a maximum length of up to 57.5cm.
   look: The skin of slow worms is smooth, with scales that do not overlap.
   look: There is no visible neck.
+
+Common toad
+  scientific: Bufo bufo
+  key: 5217160
+  peers: amphibians
+  also: European toad
+  habitats: woodland, grassland, gardens, farmland
+  article: Common toad @ 1392462308
+  picture: Amplexus Bufo bufo 2010-03-29.jpg
+  open: It becomes active at dusk, hunting the invertebrates on which it feeds at night.
+  open: The toad is an inconspicuous animal, usually lying hidden during the day.
+  lives: It is largely found in forested areas with coniferous, deciduous and mixed woodland, especially in wet locations.
+  lives: It also inhabits open countryside, fields, copses, parks and gardens, and is often found in dry areas far from standing water.
+  look [colours=grey,brown]: It moves with a slow, ungainly walk or by jumping short distances, and has greyish-brown skin covered with wart-like lumps.
+  look [colours=yellow]: The bulbous, protruding eyes have yellow or copper-coloured irises and horizontal, slit-shaped pupils.
+  look [colours=white,grey,black]: The underside is a dirty white speckled with grey and black patches.
+  look [legs=with legs]: Its hind legs are shorter than those of other frogs and its hind feet have long, unwebbed toes.
+
+Adder
+  scientific: Vipera berus
+  key: 5960862
+  peers: reptiles
+  also: Common European viper
+  habitats: woodland, grassland, heath, moor, coast, farmland
+  article: Adder @ 1387338593
+  open [legs=no legs]: Vipera berus, commonly known as the common European adder and the common European viper, is a species of venomous snake in the family Viperidae.
+  open: Known by a host of common names including common adder and common viper, the adder has been the subject of much folklore in Britain and other European countries.
+  lives: It is found in a variety of habitats, including: chalky downs, rocky hillsides, moors, sandy heaths, meadows, rough commons, woodland edges, sunny glades and clearings, scrubby slopes and hedgerows, rubbish tips, coastal dunes, and stone quarries.
+  look [colours=brown,grey,black]: Females are typically brown with dark brown markings, whereas males are a uniform grey with black markings.
+  look: Relatively thick-bodied, adults usually grow to 60 cm (24 in) in total length (including tail), with an average of 55 cm (22 in).
+
+Common lizard
+  scientific: Zootoca vivipara
+  key: 9702100
+  peers: reptiles
+  also: Viviparous lizard
+  habitats: woodland, grassland, heath, moor
+  article: Viviparous lizard @ 1378459902
+  open: The viviparous lizard or common lizard (Zootoca vivipara) is a Eurasian lizard.
+  open: It lives farther north than any other non-marine, non-avian reptile species, and is named for the fact that it is viviparous, meaning it gives birth to live young (although they will sometimes lay eggs normally).
+  lives: Their typical habitats include heathland, moorland, woodland and grassland.
+  look [colours=brown,red,grey,green,black]: They exhibit no particular colour, but can be brown, red, grey, green, or black.
+  look: Zootoca vivipara is a small lizard, with an average length between 50 and 77 mm (2–3 in) and an average mass of 2 to 5 g (0.1–0.2 oz).
+
+Great crested newt
+  scientific: Triturus cristatus
+  key: 2431885
+  peers: amphibians
+  also: Northern crested newt, warty newt
+  habitats: woodland, fresh water
+  article: Northern crested newt @ 1360588870
+  open: It is a large newt, with females growing up to 16 cm (6.3 in) long.
+  lives: The northern crested newt spends most of the year on land, primarily in wooded areas of the lowlands.
+  lives: In spring, it moves to aquatic breeding sites, mainly larger fish-free ponds.
+  look [colours=brown,yellow,orange]: Its back and sides are dark brown, while the belly is yellow to orange with dark blotches.
+  look: During the breeding season, males develop a conspicuous jagged crest on their back and tail.
+  look [colours=black,white]: They have black spots and heavy white stippling on their flanks.
+  look [legs=with legs]: As with all salamanders and newts, the forelimbs develop first, followed later by the back legs.
+
+Palmate newt
+  scientific: Lissotriton helveticus
+  key: 5218410
+  peers: amphibians
+  habitats: woodland, grassland, fresh water, gardens, farmland
+  article: Palmate newt @ 1334445192
+  open: The palmate newt (Lissotriton helveticus) is a species of newt found in Western Europe, from Great Britain to the northern Iberian Peninsula.
+  lives: Habitats include forests, marshes, pastures or gardens.
+  look [colours=green,brown]: It is 5–9.5 cm (2.0–3.7 in) long and olive or brown with some dark spots.
+  look [colours=yellow,orange]: The underside is yellow to orange, and the throat, unlike in the similar smooth newt, always unspotted.
+  look [legs=with legs]: Breeding males develop a distinct filament on the end of their tail, strongly webbed hind feet, and a low, smooth crest on their back.
+  look: A dark stripe runs along the head and through the eyes.
+
+Alpine newt
+  scientific: Ichthyosaura alpestris
+  key: 2431783
+  peers: amphibians
+  habitats: woodland
+  article: Alpine newt @ 1392992620
+  open: The alpine newts (Ichthyosaura; it is debated whether the genus name Mesotriton applies instead) are a genus of newts native to continental Europe and introduced to Great Britain and New Zealand.
+  lives: Living mainly in forested land habitats for most of the year, the adults migrate to puddles, ponds, lakes or similar water bodies for breeding.
+  look [colours=grey,blue,orange]: Adults measure 7–12 cm (2.8–4.7 in) and are usually dark grey to blue on the back and sides, with an orange belly and throat.
+  look [colours=grey,blue]: The characteristic dark grey to bright blue of the back and sides is strongest during breeding season.
+
+Marsh frog
+  scientific: Pelophylax ridibundus
+  key: 2426661
+  peers: amphibians
+  habitats: fresh water
+  article: Marsh frog @ 1386315568
+  open: The marsh frog (Pelophylax ridibundus) is a species of frog in the family Ranidae.
+  lives: The marsh frog typically inhabits large bodies of water such as deep ponds and active rivers, but is highly adaptable and can occur in a wide range of environments.
+  look [colours=green,black,brown,grey]: There is a large variation in colour and pattern, ranging from dark green or even black to lighter green, brown or grey, often with a bright green line running down the back.
+  look [legs=with legs;colours=brown,white]: The arms and legs can be partly brown, while the thighs and underside are usually white or cream, but may also be yellow or green.
+
+Midwife toad
+  scientific: Alytes obstetricans
+  key: 2426612
+  peers: amphibians
+  also: Common midwife toad
+  habitats: farmland, gardens
+  article: Common midwife toad @ 1386425936
+  open: The common midwife toad (Alytes obstetricans) is a species of midwife frog in the family Alytidae (formerly Discoglossidae).
+  lives: These include hilly areas, cultivated land, quarries, rocky slopes, gravel pits, woods, parks and gardens.
+  look [legs=with legs]: Like other members of its genus (Alytes), the male toad carries the eggs around entwined on his back and thighs until they are ready to hatch.
+  look: The common midwife toad can grow to a length of 5.5 centimetres (2.2 in) but is usually rather smaller than this, the females generally being larger than the males.
+  look [colours=grey,green,brown]: The colour is quite variable, often being grey, olive or brown, sometimes speckled with small greenish or brown spots.
+
+Natterjack toad
+  scientific: Epidalea calamita
+  key: 2422507
+  peers: amphibians
+  habitats: heath, coast
+  article: Natterjack toad @ 1380825456
+  picture: Bufo calamita 2006-08-15.jpg
+  open: They move considerable distances each night, enabling the species to colonize new habitats shut up.
+  lives: The natterjack toad (Epidalea calamita) is a toad native to sandy and heathland areas of Europe.
+  lives: In England, the toad's sand dune habitat is protected by a number of national nature reserves.
+  look [colours=yellow]: Adults are 60–70 mm (2.4–2.8 in) in length, and are distinguished from common toads by a yellow line down the middle of the back and parallel paratoid glands.
+  look [legs=with legs]: They have relatively short legs, which gives them a distinctive gait, contrasting with the hopping movement of many other toad species.
+
+Pool frog
+  scientific: Pelophylax lessonae
+  key: 2426654
+  peers: amphibians
+  habitats: fresh water
+  article: Pool frog @ 1388921469
+  picture: StaraOdraŻabaJeziorkowa.JPG
+  open: The pool frog (Pelophylax lessonae) is a species of frog in the family Ranidae.
+  lives: It is found in and around shallow, stagnant bodies of water across much of Europe, from France in the west to Russia in the east.
+  look: The pool frog is a medium-sized frog which typically grows 4–7 cm (1.6–2.8 in) long.
+  look [colours=brown,green]: The colouration of these frogs is highly variable, often a shade of light or dark green, though some females and juveniles are mostly brown.
+  look [legs=with legs;colours=yellow]: The legs often have yellowish and dark barred patterning, and the head and upper body may become bright yellow, especially in males during the breeding season.
+
+Sand lizard
+  scientific: Lacerta agilis
+  key: 6159223
+  peers: reptiles
+  habitats: heath, coast
+  article: Sand lizard @ 1392638533
+  open: The sand lizard (Lacerta agilis) is a lacertid lizard.
+  lives: They prefer dry habitats, such as outcrops, fields, hills, beaches, heathland, sand dunes, and rock gardens.
+  look [colours=green]: Males have finer markings than females, and their flanks turn bright green during the spring mating season, fading again in the late summer.
+  look [colours=grey,brown]: Females are more of a grey to brown color and can be seen with large bulging bellies full of eggs, from May to August.
+  look [legs=with legs]: Males raise themselves up on all four limbs and turn over to intimidate their opponents, one may back down at this stage but if not, the two can begin fighting actual combat.
+
+Smooth snake
+  scientific: Coronella austriaca
+  author: Laurenti, 1768
+  key: 5959617
+  peers: reptiles
+  habitats: heath
+  article: Smooth snake @ 1384332542
+  picture: CoronellaAustriaca2.jpg
+  open [legs=no legs]: The smooth snake (Coronella austriaca) is a species of small snakes in the family Colubridae.
+  lives: In Britain it is restricted to heathland habitats.
+  look: Both sexes of C. austriaca grow to an average total length (including tail) of about 60 cm (24 in) to 75 cm (30 in).
+  look [colours=brown,grey,red]: The colour pattern consists of a brown, grey or reddish ground colour with two rows of small, rather indistinct dark spots running down the back towards the tail.
+
+Wall lizard
+  scientific: Podarcis muralis
+  key: 2469188
+  peers: reptiles
+  also: Common wall lizard
+  article: Podarcis muralis @ 1368887679
+  open: The common wall lizard (Podarcis muralis) is a species of lizard with a large distribution in Europe and well-established introduced populations in North America, where it is also called the European wall lizard.
+  open: The common wall lizard prefers rocky environments, including urban settings, where it can scurry between rock, rubble, debris and buildings.
+  look: It can grow to about 20 cm (7.9 in) in total length.
+  look [colours=brown,grey,green]: Its coloration is generally brownish or greyish, and may occasionally be tinged with green.
+  look [colours=red,pink,orange]: The belly region has six rows of larger rectangular scales that are generally reddish, pink, or orangish.

@@ -67,3 +67,451 @@ Moon jellyfish
   lives: They can be found in estuaries, bays, fjords, and polluted waters, among other habitats.
   look: Like other species in the genus, the jellyfish is almost entirely translucent, usually about 25–40 cm (10–16 in) in diameter, and can be recognized by its four horseshoe-shaped gonads, easily seen through the top of the bell.
   look [body=tentacles]: It feeds by collecting medusae, plankton, copepods, mollusks, and fish eggs with its short, fine tentacles, and bringing them into its body for digestion.
+
+Brown crab
+  scientific: Cancer pagurus
+  key: 2222085
+  peers: shore life
+  habitats: coast
+  article: Cancer pagurus @ 1392671703
+  open: C. pagurus is a nocturnal predator, targeting a range of molluscs and crustaceans.
+  lives: C. pagurus is abundant throughout the northeast Atlantic as far as Norway in the north and North Africa in the south, on mixed coarse grounds, mud, and sand from the shallow sublittoral to depths around 100 m (300 ft; 50 fathoms).
+  look [colours=red,brown,black]: It is a robust crab of a reddish-brown colour, having an oval carapace with a characteristic "pie crust" edge and black tips to the claws.
+  look [body=legs and claws;colours=black]: The first pereiopod is modified into a strong cheliped (claw-bearing leg); the claw's fingers, the dactylus and propodus, are black at the tips.
+
+Common periwinkle
+  scientific: Littorina littorea
+  key: 2301117
+  peers: shore life
+  also: Winkle
+  habitats: coast
+  article: Common periwinkle @ 1387321289
+  picture: Littorina littorea 001.jpg
+  open: The common periwinkle or winkle (Littorina littorea) is a small intertidal snail species.
+  lives: The common periwinkle is mainly found on rocky shores in the higher and middle intertidal zone.
+  look [body=shell]: This is a robust intertidal species with a dark and sometimes banded shell.
+  look [colours=grey,brown]: The color varies from grayish to gray-brown, often with dark spiral bands.
+  look: The width of the shell ranges from 10 to 12 millimetres (3⁄8 to 1⁄2 in) at maturity, with an average length of 16 to 38 mm (5⁄8 to 1 1⁄2 in).
+
+Common hermit crab
+  scientific: Pagurus bernhardus
+  key: 2224231
+  peers: shore life
+  also: Soldier crab
+  habitats: coast
+  article: Pagurus bernhardus @ 1387643227
+  open: Pagurus bernhardus is the common marine hermit crab of Europe's Atlantic coasts.
+  open: Hermit crabs fight one another for gastropod shells and have a preference for shells of certain species.
+  lives: It can be found in pools on the upper shore and at the mean tide level down to a depth of approximately 140 metres (460 ft), with smaller specimens generally found in rock pools around the middle shore and lower shore regions, with larger individuals at depth.
+  look [body=shell]: Pagurus bernhardus uses shells of a number of gastropod species for protection, including Littorina littorea, Littorina obtusata, Nassarius reticulatus, Gibbula umbilicalis, Nucella lapillus and Buccinum.
+  look: Its carapace reaches 3.5 centimetres (1.4 in) long, and is found in both rocky and sandy areas, from the Arctic waters of Iceland, Svalbard and Russia as far south as southern Portugal, its range extends as far as the Mediterranean Sea.
+
+Snakelocks anemone
+  scientific: Anemonia viridis
+  key: 2256644
+  peers: shore life
+  habitats: coast
+  article: Snakelocks anemone @ 1393010668
+  picture: Anemone de mer P1010222.JPG
+  open: The snakelocks anemone (Anemonia viridis) is a sea anemone found in the eastern Atlantic Ocean and the Mediterranean Sea.
+  lives: The algae need light to flourish, so snakelock anemones will be found in the sunniest pools.
+  look [body=tentacles;colours=green,purple]: The tentacles are usually a deep green color with purple tips.
+  look [colours=grey]: When the numbers of algae diminish the anemone may appear dull grey.
+  look: On average the snakelocks anemone is 8 cm wide.
+
+Compass jellyfish
+  scientific: Chrysaora hysoscella
+  key: 5185425
+  peers: shore life
+  habitats: coast
+  article: Chrysaora hysoscella @ 1392819138
+  picture: Chrysaora Hysoscella Malahide beach ROI.jpg
+  open: Chrysaora hysoscella, the compass jellyfish, is a common species of jellyfish that inhabits coastal waters in temperate regions of the northeastern Atlantic Ocean, including the North Sea and Mediterranean Sea.
+  lives: The compass jellyfish is found in coastal waters of the northeast Atlantic, including the Celtic, Irish, North and Mediterranean Seas.
+  look [colours=brown,yellow,white]: It usually has 16 brown elongated V-shaped markings on the translucent yellow-white bell.
+  look [body=tentacles]: Its 24 tentacles are arranged in eight groups of three.
+
+Common sea urchin
+  scientific: Echinus esculentus
+  key: 5188139
+  peers: shore life
+  habitats: coast
+  article: Echinus esculentus @ 1368144817
+  open: E. esculentus is approximately spherical but slightly flattened at both poles.
+  lives: It is found in coastal areas of western Europe down to a depth of 1,200 m (3,900 ft).
+  look [colours=red,purple,white]: It is reddish or purplish with white tubercles and grows to about ten centimetres in diameter.
+  look [colours=white,purple]: The spines are blunt ended and usually white with purplish tips.
+
+Acorn barnacle
+  scientific: Semibalanus balanoides
+  key: 2115784
+  peers: shore life
+  also: Common barnacle
+  habitats: coast
+  article: Semibalanus balanoides @ 1388593176
+  picture: Semibalanus balanoides upernavik 2007-07-05.jpg
+  open: Semibalanus balanoides (common barnacle, common rock barnacle, or northern rock barnacle) is a common and widespread boreo-arctic species of acorn barnacle.
+  lives: It is common on rocks and other substrates in the intertidal zone of north-western Europe and both coasts of North America.
+  look: Adult S. balanoides grow up to 15 millimetres (0.6 in) in diameter, and are sessile, living attached to rocks and other solid substrates.
+  look [body=shell;colours=grey]: They have six greyish wall plates surrounding a diamond-shaped operculum.
+
+Black brittle star
+  scientific: Ophiocomina nigra
+  key: 2275361
+  peers: shore life
+  also: Black serpent star
+  article: Ophiocomina nigra @ 1379751475
+  open: Ophiocomina nigra, commonly known as the black brittle star or black serpent star, is a species of marine invertebrate in the order Ophiurida.
+  open: It occurs in the north-eastern Atlantic Ocean, the North Sea, and the Mediterranean Sea.
+  look [body=arms]: O. nigra is a large brittle star with five narrow arms up to 125mm long and a quite distinct central disc which is up to 25mm wide.
+  look [colours=black,brown]: The general colour is black or varying shades of brown, but pale coloured specimens occasionally occur.
+  look: There is a comb-like arrangement of spines down either side of the arms giving them a bristly appearance.
+
+Blue jellyfish
+  scientific: Cyanea lamarckii
+  key: 5720764
+  peers: shore life
+  also: Bluefire jellyfish
+  article: Blue jellyfish @ 1375113194
+  open: The blue jellyfish (Cyanea lamarckii), also known as the bluefire jellyfish, is a species of jellyfish in the family Cyaneidae.
+  open: This species is found in the pelagic zone off the west coast of Scotland, the North Sea, the English Channel, and the Irish Sea, sometimes with the more common lion's mane jellyfish (Cyanea capillata).
+  look [colours=purple,blue,yellow]: They tend to be pale in appearance when young, but mature to have a brightly purple-blue (some yellow) coloured bell.
+  look: Although it is similar to the lion's mane jellyfish, the blue jellyfish is not as large, and has a translucent bell.
+  look [body=tentacles]: This jellyfish has many stinging tentacles.
+
+Blue mussel
+  scientific: Mytilus edulis
+  key: 8288896
+  peers: shore life
+  also: Common mussel
+  habitats: coast
+  article: Blue mussel @ 1387319907
+  open: A species with a large range, the blue mussel leaves empty shells that are commonly found on beaches around the world.
+  lives: Blue mussels are boreo-temperate invertebrates that live in intertidal areas attached to rocks and other hard substrates by strong (and somewhat elastic) thread-like structures called byssal threads, secreted by byssal glands located in the foot of the mussel.
+  look [body=shell;colours=purple,blue,brown]: The shells of this species are purple, blue or sometimes brown in color, occasionally with radial stripes.
+
+Blue-rayed limpet
+  scientific: Patella pellucida
+  key: 5728509
+  peers: shore life
+  habitats: coast
+  article: Patella pellucida @ 1387326036
+  open: Patella pellucida, common name the blue-rayed limpet, is a species of small saltwater limpet, a marine gastropod mollusc in the family Patellidae, the true limpets.
+  open: The seaweed is often washed ashore, with the blue-rayed limpets still in place.
+  lives: The blue-rayed limpet lives primarily on Laminaria (kelp) in strong flowing water but also on Fucus serratus on the lower shore, down to about 30 m.
+  look [body=shell;colours=blue,orange]: Up to 15 mm long when fully grown, this species is easily identified by its translucent amber shell with brilliant blue spots running in lines across the top of the shell.
+
+Broad-clawed porcelain crab
+  scientific: Porcellana platycheles
+  key: 5178358
+  peers: shore life
+  habitats: coast
+  article: Porcellana platycheles @ 1354945045
+  picture: Muséum d'histoire naturelle de Bordeaux 59.jpg
+  open: Porcellana platycheles, the broad-clawed porcelain crab, is a species of porcelain crab from the family Porcellanidae.
+  lives: Porcellana platycheles are found beneath rocks and boulders on rocky coasts.
+  look: Porcellana platycheles may attain a length of 15 millimetres (0.59 in).
+  look [body=legs and claws]: This species has wide, flattened front claws and two long antennae.
+  look [colours=green,brown,white]: It is greenish-brown on its back while the belly is off white.
+
+Brown shrimp
+  scientific: Crangon crangon
+  key: 2222188
+  peers: shore life
+  also: Common shrimp, sand shrimp
+  habitats: coast
+  article: Crangon crangon @ 1392547498
+  open: Crangon crangon is a species of caridean shrimp found across the northeastern Atlantic Ocean.
+  lives: Adults live epibenthically (on or near the sea floor) especially in the shallow waters of estuaries or near the coast.
+  look: Adults are typically 30–50 mm (1.2–2.0 in) long, although individuals up to 90 mm (3.5 in) have been recorded.
+  look [colours=brown]: The animals have cryptic colouration, being a sandy brown colour, which can be changed to match the environment.
+
+By-the-wind sailor
+  scientific: Velella velella
+  key: 2265793
+  peers: shore life
+  article: Velella @ 1392251924
+  open: Its only known species is Velella velella, a widely-distributed free-floating colonial animal that lives on the surface of the open ocean.
+  open: Mass strandings have been reported also on the west coast of Ireland, and in Hayle, on the west coast of Cornwall in England.
+  look: Each apparent individual is a hydroid colony, and most are less than about 7 cm (2.8 in) long.
+  look [colours=blue]: They are usually deep blue in colour, with a small stiff sail that catches the wind and propels them over the surface of the sea.
+  look [body=tentacles]: They catch their prey, generally plankton, by means of tentacles that hang down in the water and bear stinging nematocysts (also called cnidocysts).
+
+Common brittle star
+  scientific: Ophiothrix fragilis
+  key: 5187835
+  peers: shore life
+  habitats: coast
+  article: Ophiothrix fragilis @ 1381251060
+  open: Ophiothrix fragilis is a species of brittle star in the order Ophiurida.
+  lives: This species is common around the coasts of Britain and Ireland and in the North Sea.
+  lives: Higher up the shore it normally lives a solitary existence under seaweed or pebbles or in crevices.
+  look [colours=purple,red,yellow,grey]: The common brittle star is extremely variable in colouration, ranging from violet, purple or red to yellowish or pale grey, often spotted with red.
+  look [body=arms;colours=white,grey,pink]: The arms are usually white or grey with pink bands.
+  look: The arms are extremely fragile and easily shed, coming away either whole or in pieces.
+
+Common cockle
+  scientific: Cerastoderma edule
+  key: 2286583
+  peers: shore life
+  habitats: coast
+  article: Common cockle @ 1387321251
+  open: It is found in waters off Europe, from Iceland in the north, south into waters off western Africa as far south as Senegal.
+  lives: The common cockle is one of the most abundant species of molluscs in tidal flats located in the bays and estuaries of Europe.
+  look [body=shell;colours=white,yellow,brown]: The ribbed oval shells can reach 6 centimetres (2.4 in) across and are white, yellowish or brown in colour.
+  look: The shell is oval, and covered by ribs, which are flattened in the middle part of the shell.
+
+Common prawn
+  scientific: Palaemon serratus
+  key: 2224987
+  peers: shore life
+  article: Palaemon serratus @ 1318331862
+  open: Palaemon serratus, also called the common prawn, is a species of shrimp found in the Atlantic Ocean from Denmark to Mauritania, and in the Mediterranean Sea and Black Sea.
+  open: Individuals live for 3–5 years in groups in rocky crevices at depths of up to 40 metres (130 ft).
+  look [colours=pink,brown,red]: P. serratus is pinkish brown, with reddish patterns, and is typically 100 millimetres (3.9 in) long, making it the largest of the native shrimp and prawns around the British Isles.
+
+Common sunstar
+  scientific: Crossaster papposus
+  key: 2270981
+  peers: shore life
+  article: Common sunstar @ 1337567125
+  open: The common sunstar (Crossaster papposus) is a species of sea star (aka starfish) belonging to the family Solasteridae.
+  open: The common sunstar is commonly found on rocky bottoms, coarse sand and gravel in the bathyal, infralittoral and circalittoral zone (from low-tide line up to depths of 300 m).
+  look [colours=red,white,pink,yellow]: It is reddish on top with concentric bands of white, pink, yellow, or dark red, and it is white on the underside.
+  look: It is covered on top with brushlike spines, with the marginal spines somewhat larger.
+  look [body=arms]: It has relatively short arms which usually number eight to fourteen.
+
+Common whelk
+  scientific: Buccinum undatum
+  key: 2305073
+  peers: shore life
+  also: Waved buccinum
+  habitats: coast
+  article: Buccinum undatum @ 1387320077
+  open: This species is a familiar part of the marine fauna of the Northern Atlantic and is found on the shores of the United Kingdom, Ireland, France, Norway, Iceland, various other northwest European countries, some Arctic islands, and North America as far south as New Jersey.
+  lives: This species is mainly found on soft bottoms in the sublittoral zone, and occasionally on the littoral fringe, where it is sometimes found alive at low tide.
+  look [body=shell;colours=white,yellow,red]: This species' solid, ovate-conical, ventricose shell is very pale, white, yellowish or reddish.
+  look [colours=yellow,brown]: In life, the shell is covered in a bright, yellowish-brown periostracum.
+
+Dahlia anemone
+  scientific: Urticina felina
+  key: 2256780
+  peers: shore life
+  habitats: coast
+  article: Dahlia anemone @ 1306379007
+  open: The dahlia anemone (Urticina felina) is a sea anemone found in the north Atlantic Ocean, the North Sea and the Baltic Sea.
+  lives: Dahlia anemones are found on rocks and boulders from the lower shore down to depths of 100 metres.
+  look [colours=red,brown,purple,green]: Its colour is variable, from deep red to brown or purplish, with green spots and darker tentacles.
+  look: The base is up to 120 mm across and firmly adherent to the rock.
+  look [body=tentacles]: The disc is not broader than the parapet and has up to 160 short tentacles arranged in multiples of ten.
+
+Dead man's fingers
+  scientific: Alcyonium digitatum
+  key: 5185175
+  peers: shore life
+  article: Alcyonium digitatum @ 1382633378
+  open: Alcyonium digitatum or dead man's fingers is a species of soft coral in the family Alcyoniidae.
+  open: It is found around the coasts of the northern Atlantic Ocean and other temperate waters such as the South Pacific.
+  look [colours=yellow,white]: Dead man's fingers is a colonial coral forming clumps of yellow, white or cream-coloured fleshy masses of finger-like lobes.
+  look [colours=white]: The individual polyps are white and translucent, and project from the leathery surface when feeding, giving the colony a furry appearance.
+  look [body=tentacles]: The polyps feed at various times of the day with their tentacles extended.
+
+Dog whelk
+  scientific: Nucella lapillus
+  key: 5193449
+  peers: shore life
+  also: Atlantic dogwinkle
+  habitats: coast
+  article: Dog whelk @ 1387322237
+  open: The dog whelk, dogwhelk, or Atlantic dogwinkle (Nucella lapillus) is a species of predatory sea snail, a carnivorous marine gastropod in the family Muricidae, the rock snails.
+  lives: The dog whelk lives on rocky shores, and in estuarine conditions.
+  look [body=shell]: The dog whelk shell is small and rounded with a pointed spire and a short, straight siphonal canal (a groove on the underside of the shell) and a deep anal canal.
+  look [colours=black,white,grey,brown,orange,yellow]: The external shell colour is usually a whitish grey, but can be a wide variety of orange, yellow, brown, black, or banded with any combination of these colours.
+
+European lobster
+  scientific: Homarus gammarus
+  key: 5972003
+  peers: shore life
+  also: Common lobster
+  article: Homarus gammarus @ 1391547812
+  open: Homarus gammarus, known as the European lobster or common lobster, is a species of clawed lobster from the eastern Atlantic Ocean, Mediterranean Sea and parts of the Black Sea.
+  look [body=legs and claws]: It may grow to a length of 60 cm (24 in) and a mass of 6 kilograms (13 lb), and bears a conspicuous pair of claws.
+  look [colours=blue,yellow]: The exoskeleton is generally blue above, with spots that coalesce, and yellow below.
+
+Flat periwinkle
+  scientific: Littorina obtusata
+  key: 2301066
+  peers: shore life
+  habitats: coast
+  article: Littorina obtusata @ 1387324345
+  open: Littorina obtusata, common name the flat periwinkle, is a species of sea snail, a marine gastropod mollusk in the family Littorinidae, the winkles or periwinkles.
+  open: This marine species occurs wherever brown seaweeds grow.
+  lives: This species can be found in the littoral and sublittoral zone on rocky shores and piers, usually on brown algae of the genus Fucus.
+  look: They grow to 1.5 cm in height.
+  look [body=shell]: The maximum recorded shell length is 13.5 mm.
+  look [colours=yellow,brown,orange,green]: On sheltered shores it has a lighter and uniform color (yellow, brown, orange or olive green).
+
+Goose barnacle
+  scientific: Lepas anatifera
+  key: 5166339
+  peers: shore life
+  also: Smooth gooseneck barnacle
+  article: Lepas anatifera @ 1387641755
+  open: Lepas anatifera, commonly known as the pelagic gooseneck barnacle or smooth gooseneck barnacle, is a species of barnacle in the family Lepadidae.
+  open: These barnacles are found, often in large numbers, attached by their flexible stalks to floating timber, the hulls of ships, piers, pilings, seaweed, and various sorts of flotsam.
+  look: The body or capitulum of Lepas anatifera is supported by a long, flexible stalk or peduncle.
+  look: There are five smooth, translucent plates, edged with scarlet and separated by narrow gaps.
+  look [colours=purple,brown]: The peduncle is tough and a purplish-brown colour.
+
+Great scallop
+  scientific: Pecten maximus
+  key: 2285980
+  peers: shore life
+  also: King scallop
+  article: Pecten maximus @ 1387326153
+  open: Pecten maximus occurs in the eastern Atlantic along the European coast from northern Norway, south to the Iberian Peninsula, it has also been reported off West Africa, off the Macaronesian Islands.
+  look [body=shell]: The shell of Pecten maximus is quite robust and is characterised by having "ears" of equal size on either side of the apex.
+  look [colours=brown,red,white,pink,yellow]: The left valve is normally reddish-brown whilst the right valve varies from white through cream to shades of pale brown contrasting with pink, red or pale yellow tints; either valve may show zigzag patterns and may also show bands and spots of red, pink or bright yellow.
+
+Green sea urchin
+  scientific: Psammechinus miliaris
+  key: 9808074
+  peers: shore life
+  also: Shore sea urchin
+  article: Psammechinus miliaris @ 1355041983
+  open: It is sometimes known as the green sea urchin or shore sea urchin.
+  open: It is often found on or under Saccharina latissima, a large brown seaweed with which it shares its range.
+  look: Psammechinus miliaris can reach a diameter of 5.75 cm (2.26 in).
+  look: It is covered in short, equi-length robust spines.
+  look [colours=purple,brown,green]: The test and spines of shallow water specimens are purplish-brown but specimens from deeper water have a greenish test and pale coloured spines with purple tips.
+
+Jewel anemone
+  scientific: Corynactis viridis
+  key: 2260700
+  peers: shore life
+  habitats: coast
+  article: Corynactis viridis @ 1373712440
+  picture: Anémona joya (Corynactis viridis), Parque natural de la Arrábida, Portugal, 2022-07-20, DD 67.jpg
+  open: Corynactis viridis, the jewel anemone, is a brightly coloured anthozoan similar in body form to a sea anemone or a scleractinian coral polyp, but in the order Corallimorpharia.
+  lives: Its depth range extends from the lower shore to the sublittoral zone, to depths of about 80 m (260 ft).
+  look [body=tentacles]: The tentacles are short to medium length, with tapering shafts and knobbed tips, and are in two whorls; the outer tentacles are the longer and the inner ones more numerous.
+  look [colours=white,pink,orange,red,green]: The colour of this anemone is very variable; the column, tentacles and knobbed tips may be contrasting hues of white, pink, orange, red and green, while the oral disc is usually translucent, either plain or splashed with white.
+
+Lion's mane jellyfish
+  scientific: Cyanea capillata
+  key: 2264478
+  peers: shore life
+  article: Lion's mane jellyfish @ 1391469123
+  open: The lion's mane jellyfish (Cyanea capillata) is one of the largest known species of jellyfish.
+  open: It is common in the English Channel, Irish Sea, North Sea, and in western Scandinavian waters south to Kattegat and Øresund.
+  open: The jellyfish are most often spotted during the late summer and autumn, when they have grown to a large size and the currents begin to sweep them to shore.
+  look [colours=orange,red,purple]: Juveniles are lighter orange or tan, but start to darken to red and purple as they age.
+  look: While most jellyfish have a circular bell, the bell of the Lion's Mane is divided into eight lobes, giving it the look of an eight-point star.
+  look [body=tentacles]: Each lobe contains about 70 to 150 tentacles, arranged in four fairly distinct rows.
+
+Long-clawed squat lobster
+  scientific: Munida rugosa
+  key: 2222603
+  peers: shore life
+  article: Munida rugosa @ 1267700327
+  open: Munida rugosa, commonly known as the rugose squat lobster or plated lobster, is a species of decapod crustacean found in the north east Atlantic Ocean and the Mediterranean Sea.
+  look [colours=orange]: Munida rugosa is orange with transverse bands of darker colour on the carapace and abdomen.
+  look: It is up to 10 centimetres (3.9 in) long but like other members of the genus, it folds its abdomen beneath its cephalothorax.
+  look [body=legs and claws;colours=white]: The thread-like antennae are slightly shorter than the first pair of appendages which are tipped by long narrow white pincers.
+
+Mauve stinger
+  scientific: Pelagia noctiluca
+  key: 2264423
+  peers: shore life
+  also: Purple stinger
+  article: Pelagia noctiluca @ 1392808766
+  open: Pelagia noctiluca is a jellyfish in the family Pelagiidae and the only currently recognized species in the genus Pelagia.
+  look: Pelagia noctiluca are fairly small jellyfish with adults having a bell diameter of 3–12 cm (1.2–4.7 in).
+  look [colours=purple,pink,brown,yellow]: Their colour is variable, ranging from mauve, purple, pink, light brown to yellow.
+  look [body=tentacles]: Each P. noctiluca medusa has eight long tentacles that emerge from the umbrella margin.
+
+Painted top shell
+  scientific: Calliostoma zizyphinum
+  key: 2293333
+  peers: shore life
+  also: European painted top shell
+  article: Calliostoma zizyphinum @ 1389808795
+  open: Calliostoma zizyphinum, common name the European painted top shell, is a species of sea snail, a marine gastropod mollusk in the family Calliostomatidae.
+  look [body=shell]: The solid, regularly conical shell is straight-sided and imperforate.
+  look [colours=yellow,brown,pink,purple,red]: The ground color is yellowish brown, pale pink, or violet with streaks and blotches of brown, red or purple on the periphery.
+  look [colours=white,purple]: Pure white or violet specimens are occasionally found.
+
+Plumose anemone
+  scientific: Metridium senile
+  key: 5183974
+  peers: shore life
+  habitats: coast
+  article: Metridium senile @ 1355042131
+  open: Metridium senile, the Plumose, Fluffy, or Frilled anemone, is a species of sea anemone in the family Metridiidae.
+  lives: It is found on the lower shore and the neritic zone at depths down to about 100 m (328 ft).
+  look [colours=white,grey,brown,red,orange,green,pink]: Colours include, white, cream, pink, orange, red, grey, brown and olive-green.
+  look [body=tentacles]: It has over 1000 tentacles and exhibits a feathery appearance.
+
+Portuguese man o' war
+  scientific: Physalia physalis
+  key: 2264734
+  peers: shore life
+  also: Bluebottle
+  article: Portuguese man o' war @ 1390659013
+  open: Although it superficially resembles a jellyfish, the Portuguese man o' war is in fact a siphonophore.
+  open: Like all siphonophores, it is a colonial organism, made up of many smaller units called zooids.
+  look: It is filled with gas produced by a gas gland, and can reach over 12 inches (30 cm) long, 5 inches (13 cm) wide, and 5.9 inches (15 cm) tall.
+  look [body=tentacles]: The tentacles are typically about 10 m (30 ft) in length but can reach over 30 m (100 ft).
+
+Rough periwinkle
+  scientific: Littorina saxatilis
+  key: 8116657
+  peers: shore life
+  habitats: coast
+  article: Littorina saxatilis @ 1373648688
+  open: Littorina saxatilis, common name the rough periwinkle, is a species of small sea snail, a marine gastropod mollusc in the family Littorinidae, the winkles or periwinkles.
+  lives: This species frequently lives in salt marshes. it can also be found in crevices of intertidal bedrock, in empty barnacle shells, and under rocks.
+  look [body=shell;colours=green,white,red,brown]: The shell in life often appears green with algae, but the shell itself can be white, red, or brown, sometimes with checkered lines.
+  look: Maximum recorded shell length is 19 mm.
+
+Sea potato
+  scientific: Echinocardium cordatum
+  key: 2278938
+  peers: shore life
+  also: Common heart urchin
+  article: Echinocardium cordatum @ 1390174934
+  open: Echinocardium cordatum, also known as the common heart urchin or the sea potato, is a sea urchin in the family Loveniidae.
+  open: It lives buried in the sandy sea floor.
+  look [colours=yellow]: The sea potato is a heart-shaped urchin clothed in a dense mat of furrowed yellowish spines which grow from tubercles and mostly point backwards.
+  look [colours=white,brown]: This urchin is a fawn colour but the tests that are found on the strandline have often lost their spines and are white.
+
+Spiny starfish
+  scientific: Marthasterias glacialis
+  key: 2274204
+  peers: shore life
+  article: Marthasterias @ 1353030338
+  open: Both species in the genus are commonly known as the spiny starfish.
+  look [body=arms]: Marthasterias glacialis is a fairly large starfish with a small central disc and five slender, tapering arms.
+  look [colours=white,purple]: Each arm has three longitudinal rows of conical, whitish spines, usually with purple tips, each surrounded by a wreath of pedicellariae.
+  look [colours=brown,green,grey,yellow,red,purple]: The background colour is variable and may be brownish or greenish-grey, tinged with yellow or red and sometimes with purple at the tips of the arms.
+
+Strawberry anemone
+  scientific: Actinia fragacea
+  key: 2256565
+  peers: shore life
+  habitats: coast
+  article: Actinia fragacea @ 1346559538
+  open: Actinia fragacea is similar in form to the beadlet anemone (Actinia equina) and was at one time considered to be a variant of that species, however, it is typically larger, measuring up to 100 millimetres (3.9 in) across the base.
+  lives: It is generally found on rocks of the lower shoreline and depths up to 8–10 metres (26–33 ft).
+  look [colours=red,green]: The strawberry anemone has a smooth column which is typically red or dark red, with many greenish spots.
+  look [body=tentacles;colours=red,purple]: The tentacles are usually red or purplish.
+
+Velvet swimming crab
+  scientific: Necora puber
+  key: 9736038
+  peers: shore life
+  also: Velvet crab, devil crab
+  article: Velvet crab @ 1387643716
+  open: The velvet crab (Necora puber), also known as the velvet swimming crab or devil crab, is a species of crab from the North-East Atlantic and the Mediterranean.
+  look [body=legs and claws;colours=red]: Necora puber is commonly known as the "velvet crab", the "velvet swimming crab", and the "devil crab", the latter due to its aggressive behaviour and bright red eyes.
+  look [colours=black,brown]: Velvet crabs have a dark, flattened carapace which ranges from black to brown in colour and is usually around 6.5 cm long and up to 10 cm across, weighing up to 250 grams.

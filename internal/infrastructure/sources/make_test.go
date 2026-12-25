@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -124,6 +125,28 @@ func maker(t *testing.T, g *gbif) (Maker, *wiki) {
 	w.Parts = []article.Part{{Text: "It is small. It lives in gardens and woods."}, {Text: "It is red: and brown."}}
 	w.Main = article.Picture{Name: "A.jpg", Link: "https://example.com/a.jpg", Author: "Someone", Licence: "CC BY 4.0"}
 	return Maker{GBIF: g.serve(t), Articles: w, Images: w, Within: wide, Plants: map[string]PlantMonths{"Erithacus rubecula": {Leaf: domain.Span(1, 2)}}}, w
+}
+
+// GBIF refuses to be asked about too many species at once; what it says of each
+// part is added up.
+func TestDatasetsOfManySpecies(t *testing.T) {
+	t.Parallel()
+	g := newGBIF()
+	titles, err := g.serve(t).Datasets(t.Context(), make([]int, 2*together+1))
+	if err != nil || !slices.Equal(titles, []string{"Counted one", "Counted two"}) {
+		t.Errorf("credited %q: %v", titles, err)
+	}
+	parts := 0
+	for _, q := range g.asked {
+		if n := len(q["taxonKey"]); n > together {
+			t.Errorf("asked about %d species at once", n)
+		} else if n > 0 {
+			parts++
+		}
+	}
+	if parts != 3 {
+		t.Errorf("asked in %d parts", parts)
+	}
 }
 
 func TestASpeciesIsMade(t *testing.T) {

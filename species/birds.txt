@@ -80,3 +80,485 @@ Grey heron
   look [colours=white,black]: They have a white head and neck with a broad black stripe that extends from the eye to the black crest.
   look [colours=grey,white,black]: The body and wings are grey above and the underparts are greyish-white, with some black on the flanks.
   look [size=bigger]: The grey heron is a large bird, standing up to 100 cm (40 in) tall and measuring 84–102 cm (33–40 in) long with a 155–195 cm (61–77 in) wingspan.
+
+Blackbird
+  scientific: Turdus merula
+  key: 2490719
+  peers: birds
+  also: Common blackbird, Eurasian blackbird
+  habitats: woodland, gardens, farmland
+  article: Common blackbird @ 1392757819
+  open: The common blackbird (Turdus merula) is a species of true thrush.
+  open: The adult male of the common blackbird (Turdus merula merula, the nominate subspecies), which is found throughout most of Europe, is all black except for a yellow eye-ring and bill and has a rich, melodious song.
+  lives: The common blackbird also lives in parks, gardens and hedgerows.
+  lives: This species is common over most of its range in woodland and has a preference for deciduous trees with dense undergrowth.
+  look [colours=black,yellow,orange]: The adult male has glossy black plumage, blackish-brown legs, a yellow eye-ring and an orange-yellow bill.
+  look [colours=brown,white]: The adult female is sooty-brown with a dull yellowish-brownish bill, a brownish-white throat and some weak mottling on the breast.
+  look [size=blackbird]: The common blackbird of the nominate subspecies T. m. merula is 23.5–29 cm (9.3–11.4 in) in length, has a long tail, and weighs 80–125 g (2.8–4.4 oz).
+
+Goldfinch
+  scientific: Carduelis carduelis
+  key: 2494686
+  peers: birds
+  also: European goldfinch
+  article: European goldfinch @ 1391125097
+  open: The European goldfinch, or simply goldfinch (Carduelis carduelis), is a small passerine bird in the finch family that is native to the Palearctic zone in Europe, northern Africa, and western Asia.
+  open [colours=red,black,white]: The breeding male has a red face with black markings around the eyes, and a black-and-white head.
+  look [colours=brown]: Its back and flanks are buff or chestnut brown.
+  look [colours=black,yellow]: Its black wings feature a broad yellow bar.
+  look [colours=black,white]: Its tail is black and its rump is white.
+  look [size=robin]: The average European goldfinch is 12–13 cm (4.7–5.1 in) long, has a wingspan of 21–25 cm (8.3–9.8 in) and weighs 14 to 19 g (0.49 to 0.67 oz).
+
+Great tit
+  scientific: Parus major
+  key: 9705453
+  peers: birds
+  habitats: woodland, gardens
+  article: Great tit @ 1391122728
+  open: The great tit (Parus major) is a small passerine bird in the tit family Paridae.
+  open: Most great tits do not migrate, except in extremely harsh winters.
+  lives: It is most commonly found in open deciduous woodland, mixed forests, forest edges and gardens.
+  lives: The great tit has adapted well to human-induced environmental changes and is a common and familiar bird in urban parks and gardens.
+  look [colours=black,white,green,yellow]: The great tit is a distinctive bird with a black head and neck, prominent white cheeks, olive-coloured upperparts and yellow underparts.
+  look [colours=yellow,black]: The breast is bright lemon-yellow and there is a broad black mid-line stripe running from the bib to vent.
+
+Kingfisher
+  scientific: Alcedo atthis
+  key: 2475532
+  peers: birds
+  also: Common kingfisher, Eurasian kingfisher
+  habitats: fresh water
+  article: Common kingfisher @ 1386474299
+  open: The common kingfisher (Alcedo atthis), also known as the Eurasian kingfisher and river kingfisher, is a small kingfisher with seven subspecies recognized within its wide distribution across Eurasia and North Africa.
+  open: It feeds mainly on fish, caught by diving, and has special visual adaptations to enable it to see prey under water.
+  lives: In temperate regions, this kingfisher inhabits clear, slow-flowing streams and rivers, and lakes with well-vegetated banks.
+  look [colours=blue,orange]: This sparrow-sized bird has the typical short-tailed, large-headed kingfisher profile; it has blue upperparts, orange underparts and a long bill.
+  look [size=robin]: It is about 16 cm (6 1⁄2 in) long with a wingspan of 25 cm (10 in), and weighs 34–46 g (1 3⁄16–1 5⁄8 oz).
+
+Fieldfare
+  scientific: Turdus pilaris
+  key: 2490737
+  peers: birds
+  habitats: woodland, farmland
+  article: Fieldfare @ 1387515697
+  open: The fieldfare (Turdus pilaris) is a member of the thrush family Turdidae.
+  open: It is a very rare breeder in the British Isles, but winters in large numbers in the United Kingdom, Southern Europe, North Africa and the Middle East.
+  lives: In the winter, groups of fieldfares are chiefly found in open country, agricultural land, orchards and open woodland.
+  look [colours=grey,brown,black]: The fieldfare is easily recognisable with its slate-grey head, nape and rump, dark brown back, blackish tail and boldly speckled breast.
+  look [colours=red,white]: The breast has a reddish wash and the rest of the underparts are white.
+  look [size=blackbird]: The fieldfare is 25 cm (10 in) long, with a grey crown, neck and rump, a plain brown back, dark wings and tail and white underwings.
+
+Mallard
+  scientific: Anas platyrhynchos
+  key: 9761484
+  peers: birds
+  also: Wild duck
+  habitats: fresh water
+  article: Mallard @ 1392523180
+  open: Belonging to the subfamily Anatinae of the waterfowl family Anatidae, mallards live in wetlands, eat water plants and small animals, and are social animals preferring to congregate in groups or flocks of varying sizes.
+  lives: Belonging to the subfamily Anatinae of the waterfowl family Anatidae, mallards live in wetlands, eat water plants and small animals, and are social animals preferring to congregate in groups or flocks of varying sizes.
+  look [colours=green,brown]: Males (drakes) have green heads, while the females (ducks) have mainly brown-speckled plumage.
+  look [colours=green,white,brown,grey]: The breeding male mallard is unmistakable, with a glossy bottle-green head and a white collar that demarcates the head and neck from the purple-tinged brown breast, grey-brown wings, and a pale grey belly.
+  look [size=crow,bigger]: The mallard is 50–65 cm (20–26 in) long, of which the body makes up around two-thirds the length.
+
+Barn owl
+  scientific: Tyto alba
+  key: 2497921
+  peers: birds
+  also: Western barn owl
+  habitats: grassland, heath, farmland
+  article: Western barn owl @ 1389864382
+  open: The western barn owl (Tyto alba) is a species of barn owl native to Europe, southwestern Asia, and Africa.
+  lives: The western barn owl inhabits open wetlands and grasslands, savannas, heathlands and deciduous shrublands up to an elevation of 4,000 m (13,000 ft), but also agricultural landscapes and peri-urban areas.
+  lives: Due to a declining number of suitable hollow trees, it uses the cavities that human-made structures provide such as farm sheds and church towers.
+  look [colours=white]: The facial disc is characteristically large and heart-shaped, with white plumage in most subspecies.
+  look [colours=grey,brown,white]: The plumage on the head and back is a mottled shade of grey or brown; that on the underparts varies from white to brown and is sometimes speckled with dark markings.
+  look [size=crow]: There is some size variation across the subspecies, with a typical specimen measuring about 33 to 35 cm (13 to 14 in) in overall length, with a wingspan of 80 to 95 cm (31 to 37 in).
+
+Puffin
+  scientific: Fratercula arctica
+  key: 2481353
+  peers: birds
+  also: Atlantic puffin, common puffin
+  habitats: coast
+  article: Atlantic puffin @ 1391768583
+  open: The Atlantic puffin (Fratercula arctica), also known as the common puffin, is a species of seabird in the auk family.
+  open: It nests in clifftop colonies, digging a burrow in which a single white egg is laid.
+  lives: Spending the autumn and winter in the open ocean of the cold northern seas, the Atlantic puffin returns to coastal areas at the start of the breeding season in spring.
+  look [colours=black,grey,white,orange,red,yellow]: In breeding plumage, the Atlantic puffin has a black crown and back, pale grey cheek patches, white underparts, a broad orange-red and grey beak with yellow markings, and orange legs.
+  look [colours=orange,black]: Both legs and large webbed feet are bright orange, contrasting with the sharp, black claws.
+  look [size=blackbird]: It is 28 to 30 cm (11 to 12 in) in length from the tip of its stout bill to its blunt-ended tail.
+
+Magpie
+  scientific: Pica pica
+  key: 5229490
+  peers: birds
+  also: Eurasian magpie, common magpie
+  habitats: gardens
+  article: Eurasian magpie @ 1391613790
+  open: The Eurasian magpie or common magpie (Pica pica) is a resident breeding bird throughout the northern part of the Eurasian continent.
+  open: They sometimes breed at high densities in suburban areas such as parks and gardens.
+  lives: They sometimes breed at high densities in suburban areas such as parks and gardens.
+  look [colours=black,white,green,purple]: The head, neck, breast and vent are glossy black with a metallic green and violet sheen; the belly and scapulars (shoulder feathers) are pure white; the wings are black glossed with green or purple, and the primaries have white inner webs, conspicuous when the wing is open.
+  look [colours=black]: The legs and bill are black; the iris is dark brown.
+  look [size=crow]: The adult male of the nominate subspecies, P. p. pica, is 44–46 cm (17–18 in) in length, more than half of which is the tail.
+
+Cuckoo
+  scientific: Cuculus canorus
+  key: 5231918
+  peers: birds
+  also: Common cuckoo, European cuckoo
+  article: Common cuckoo @ 1389889431
+  open: This species is a widespread summer migrant to Europe and Asia, and winters in Africa.
+  open: It is a brood parasite, which means it lays eggs in the nests of other bird species, particularly of dunnocks, meadow pipits, and reed warblers.
+  look [colours=grey]: It has a greyish, slender body and long tail, similar to a sparrowhawk in flight, where the wingbeats are regular.
+  look [colours=red,brown,grey,black]: Rufous morph adult females have reddish-brown upperparts with dark grey or black bars.
+  look [size=crow]: The common cuckoo is 32–34 centimetres (13–13 in) long from bill to tail, with a tail of 13–15 centimetres (5.1–5.9 in) and a wingspan of 55–60 centimetres (22–24 in).
+
+Bullfinch
+  scientific: Pyrrhula pyrrhula
+  key: 2494543
+  peers: birds
+  also: Eurasian bullfinch
+  habitats: woodland, gardens
+  article: Eurasian bullfinch @ 1391124247
+  open: The Eurasian bullfinch or common bullfinch (Pyrrhula pyrrhula) is a small passerine bird in the finch family, Fringillidae.
+  lives: Mixed woodland with some conifers is favored for breeding, including parkland and gardens.
+  look [colours=black,white,grey]: The upper parts of its body are grey; the flight feathers and has a short stocky bill are black; as are the cap and face in adults (they are greyish-brown in juveniles), and the white rump and wing bars are striking in flight.
+  look [colours=red,grey]: The adult male has a distinctive rich red chest and underparts, but females and young birds have grey-buff feathers instead.
+
+Buzzard
+  scientific: Buteo buteo
+  key: 2480537
+  peers: birds
+  also: Common buzzard
+  habitats: woodland, grassland, farmland
+  article: Common buzzard @ 1392431052
+  open: The common buzzard (Buteo buteo) is a medium-sized bird of prey with a large range.
+  lives: The common buzzard generally inhabits the interface of woodlands and open grounds; most typically the species lives in forest edge, small woods or shelterbelts with adjacent grassland, arables or other farmland.
+  look [size=crow,bigger]: The common buzzard measures between 40 and 58 cm (1 ft 4 in and 1 ft 11 in) in length with a 109–140 cm (3 ft 7 in – 4 ft 7 in) wingspan.
+  look [colours=brown,black,white]: Beyond the typical mid-range brownish buzzard, birds in Europe can range from almost uniform black-brown above to mainly white.
+
+Carrion crow
+  scientific: Corvus corone
+  key: 9409796
+  peers: birds
+  article: Carrion crow @ 1386473563
+  open: The carrion crow (Corvus corone) is a passerine bird of the family Corvidae, native to western Europe and the eastern Palearctic.
+  look [colours=black]: The plumage of the carrion crow is black with a green or purple sheen, much greener than the gloss of the rook (Corvus frugilegus).
+  look [colours=black]: The bill, legs, and feet are also black.
+  look [size=crow]: It can be distinguished from the common raven by its size, around 48–52 cm (19–20 in) in length, as compared to an average of 63 cm (25 in) for ravens, and from the hooded crow by its black plumage.
+
+Chaffinch
+  scientific: Fringilla coelebs
+  key: 2494422
+  peers: birds
+  also: Common chaffinch
+  article: Eurasian chaffinch @ 1389931778
+  open: The Eurasian chaffinch, common chaffinch, or simply the chaffinch (Fringilla coelebs) is a common and widespread small passerine bird in the finch family.
+  look [colours=blue,grey,red]: The male is brightly coloured with a blue-grey cap and rust-red underparts.
+  look [colours=white]: The female is more subdued in colouring, but both sexes have two contrasting white wing bars and white sides to the tail.
+  look [size=robin]: The Eurasian chaffinch is about 14.5 cm (5.7 in) long, with a wingspan of 24.5–28.5 cm (9.6–11.2 in) and a weight of 18–29 g (0.63–1.02 oz).
+
+Collared dove
+  scientific: Streptopelia decaocto
+  key: 2495696
+  peers: birds
+  also: Eurasian collared dove
+  habitats: farmland
+  article: Eurasian collared dove @ 1389580406
+  open: The Eurasian collared dove (Streptopelia decaocto), often called the collared dove, is a dove species from the genus Streptopelia.
+  lives: The Eurasian collared dove often feeds close to human habitation, including at bird feeders; the largest populations typically occur around farms where spilt grain is frequent around grain stores or where livestock is fed.
+  look [colours=grey,pink,black]: It is grey-buff to pinkish-grey, and has a black half-collar edged with white on its nape, alluding to the name.
+  look [size=crow]: It is a medium-sized dove, with an average length of 32 cm (13 in) from tip of beak to tip of tail, a wingspan of 47–55 cm (19–22 in) and a weight of 125–240 g (4.4–8.5 oz).
+  look [colours=black,red]: The short legs are red, and the bill is black.
+
+Curlew
+  scientific: Numenius arquata
+  key: 2481792
+  peers: birds
+  also: Eurasian curlew, whaup
+  habitats: grassland, moor
+  article: Eurasian curlew @ 1390590858
+  open: The Eurasian curlew or common curlew (Numenius arquata) is a very large wader in the family Scolopacidae.
+  lives: The reclamation and drainage of marshy fields and moorland, as well as the afforestation of the latter, has led to local decreases.
+  lives: The nest is a bare scrape in a meadow or similar habitat.
+  look [size=crow,bigger]: It is 50–60 cm (20–24 in) long, has a wingspan of 89–106 cm (35–42 in) wingspan and weighs 410–1,360 g (0.90–3.00 lb).
+  look [colours=brown,grey,white,blue]: It is mainly greyish brown, with a white back, greyish-blue legs and a very long curved bill.
+
+Goldcrest
+  scientific: Regulus regulus
+  key: 2484596
+  peers: birds
+  habitats: woodland, gardens
+  article: Goldcrest @ 1391122941
+  open: The goldcrest (Regulus regulus) is a very small passerine bird in the kinglet family.
+  lives: The goldcrest breeds in coniferous woodland and gardens, building its compact, three-layered nest on a tree branch.
+  look [size=robin]: The goldcrest is the smallest European bird, 8.5–9.5 cm (3.3–3.7 in) in length, with a 13.5–15.5 cm (5.3–6.1 in) wingspan and a weight of 4.5–7.0 g (0.16–0.25 oz).
+  look [colours=green,white,black]: It is similar in appearance to a warbler, with olive-green upper-parts, buff-white underparts, two white wing bars, and a plain face with conspicuous black irises.
+
+Great spotted woodpecker
+  scientific: Dendrocopos major
+  key: 2477968
+  peers: birds
+  habitats: woodland, gardens
+  article: Great spotted woodpecker @ 1392533757
+  open: The great spotted woodpecker (Dendrocopos major) is a medium-sized woodpecker with pied black and white plumage and a red patch on the lower belly.
+  lives: It is found in a wide variety of woodlands, broadleaf, coniferous or mixed, and in modified habitats like parks, gardens and olive groves.
+  look [colours=red,black,white]: Males and young birds also have red markings on the neck or head.
+  look [size=blackbird]: An adult great spotted woodpecker is 20–24 cm (7.9–9.4 in) long, weighs 70–98 g (2.5–3.5 oz) and has a 34–39 cm (13–15 in) wingspan.
+  look [colours=white,red]: The underparts are white other than a scarlet lower belly and undertail.
+
+Green woodpecker
+  scientific: Picus viridis
+  key: 2478523
+  peers: birds
+  also: yaffle
+  habitats: woodland, grassland, heath, gardens
+  article: Eurasian green woodpecker @ 1386476165
+  open: The Eurasian green woodpecker (Picus viridis), also known as the yaffle and sometimes called a nickle, is a large green woodpecker with a bright red crown and a black moustache.
+  lives: This is usually found in semi-open landscapes with small woodlands, hedges, scattered old trees, edges of forests and floodplain forests.
+  lives: Suitable habitats for foraging include grassland, heaths, plantations, orchards and lawns.
+  look [size=crow]: The Eurasian green woodpecker measures 30–36 cm (12–14 in) in length with a 45–51 cm (18–20 in) wingspan.
+  look [colours=green,yellow,red]: Both sexes are green above and pale yellowish green below, with yellow rump and red crown and nape; the moustachial stripe has a red centre in the male but is solid black in the female.
+
+Herring gull
+  scientific: Larus argentatus
+  key: 2481139
+  peers: birds
+  also: European herring gull
+  habitats: coast
+  article: European herring gull @ 1380665053
+  open: The European herring gull or simply herring gull (Larus argentatus) is a large gull, up to 66 cm (26 in) long.
+  lives: It breeds throughout the northern and western coasts of Europe.
+  look [colours=white,grey]: Adults in breeding plumage have a light grey back and upper wings and white head and underparts.
+  look [colours=yellow,red]: The bill is yellow with a red spot and a ring of bare yellow skin is seen around the pale eye.
+  look [colours=black,white]: The wingtips are black with white spots known as "mirrors".
+
+House sparrow
+  scientific: Passer domesticus
+  key: 5231190
+  peers: birds
+  article: House sparrow @ 1388096376
+  open: The house sparrow (Passer domesticus) is a bird of the sparrow family Passeridae, found in most parts of the world.
+  look [size=robin]: The house sparrow is typically about 16 cm (6.3 in) long, ranging from 14 to 18 cm (5.5 to 7.1 in).
+  look [colours=black,white,grey,brown]: Females and young birds are coloured pale brown and grey, and males have brighter black, white, and brown markings.
+  look [colours=grey,brown]: The male has a dark grey crown from the top of its bill to its back, and chestnut brown flanking its crown on the sides of its head.
+
+Jackdaw
+  scientific: Coloeus monedula
+  key: 6100954
+  peers: birds
+  also: Western jackdaw, Eurasian jackdaw
+  habitats: farmland, woodland, coast
+  article: Western jackdaw @ 1391450165
+  open: The western jackdaw (Coloeus monedula), also known as the Eurasian jackdaw, the European jackdaw, or simply the jackdaw, is a passerine bird in the crow family.
+  lives: It is gregarious and vocal, living in small groups with a complex social structure in farmland, open woodland, on coastal cliffs, and in urban settings.
+  look [size=crow;colours=black,grey]: Measuring 34–39 centimetres (13–15 in) in length, the western jackdaw is a black-plumaged bird with a grey nape and distinctive pale iris.
+  look: Western jackdaws are monogamous and build simple nests of sticks in cavities in trees, cliffs, or buildings.
+
+Jay
+  scientific: Garrulus glandarius
+  key: 5229493
+  peers: birds
+  also: Eurasian jay
+  habitats: woodland
+  article: Eurasian jay @ 1386476233
+  open: The Eurasian jay (Garrulus glandarius) is a species of passerine bird in the family Corvidae.
+  lives: A member of the widespread jay group, it inhabits mixed woodland, particularly with oaks, and is a habitual acorn hoarder.
+  look [colours=brown,pink,black,white,blue]: It has pinkish brown plumage with a black stripe on each side of a whitish throat, a bright blue panel on the upper wing and a black tail.
+  look [size=crow]: The Eurasian jay is a relatively small corvid, similar in size to a western jackdaw (Coloeus monedula) with a length of 34–35 cm (13–14 in) and a wingspan of 52–58 cm (20–23 in).
+
+Kestrel
+  scientific: Falco tinnunculus
+  key: 9616058
+  peers: birds
+  also: Common kestrel
+  habitats: heath, farmland
+  article: Common kestrel @ 1392743766
+  open: The common kestrel (Falco tinnunculus), also known as the European kestrel, Eurasian kestrel, Old World kestrel, is a species of predatory bird belonging to the kestrel group of the falcon family Falconidae.
+  lives: It is a diurnal animal of the lowlands and prefers open habitat such as fields, heaths, shrubland and marshland.
+  look [colours=brown,black]: The plumage is mainly light chestnut brown with blackish spots on the upperside and buff with narrow blackish streaks on the underside; the remiges are also blackish.
+  look [colours=blue,grey]: Unlike most raptors, they display sexual colour dimorphism with the male having fewer black spots and streaks, as well as a blue-grey cap and tail.
+
+Lapwing
+  scientific: Vanellus vanellus
+  key: 2480242
+  peers: birds
+  also: Northern lapwing, peewit, green plover
+  habitats: farmland
+  article: Northern lapwing @ 1386481694
+  open: The northern lapwing (Vanellus vanellus), also known as the peewit or pewit, tuit or tewit, green plover, or (in Ireland and Great Britain) pyewipe or just lapwing, is a bird in the lapwing subfamily.
+  lives: In winter, it forms huge flocks on open land, particularly arable land and mud-flats.
+  look [size=blackbird,crow]: The northern lapwing is a 28–33 cm (11–13 in) long bird with a 67–87 cm (26–34 in) wingspan and a body mass of 128–330 g (4.5–11.6 oz).
+  look [colours=black,white,green]: Its plumage is mainly black and white, but its back is tinted green.
+  look [colours=black,white]: The male has a long crest and a black crown, throat and breast, which contrast with an otherwise white face.
+
+Moorhen
+  scientific: Gallinula chloropus
+  key: 5228199
+  peers: birds
+  also: Common moorhen, waterhen
+  habitats: fresh water
+  article: Common moorhen @ 1386474402
+  open: The common moorhen (Gallinula chloropus), also known as the waterhen, is a bird species in the rail family (Rallidae).
+  lives: It lives around well-vegetated marshes, ponds, canals and other wetlands.
+  look [colours=black,brown,white,yellow,red]: The moorhen is a distinctive species, with predominantly black and brown plumage, with the exception of a white under-tail, white streaks on the flanks, yellow legs and a red frontal shield.
+  look [colours=red,yellow]: The bill is red with a yellow tip.
+  look [size=crow]: A midsized to large rail, it can range from 30 to 38 cm (12 to 15 in) in length and span 50 to 62 cm (20 to 24 in) across the wings.
+
+Mute swan
+  scientific: Cygnus olor
+  key: 2498343
+  peers: birds
+  habitats: fresh water
+  article: Mute swan @ 1390676687
+  open: The mute swan (Cygnus olor) is a species of swan and a member of the family Anatidae within the waterfowl order.
+  lives: Mute swans generally inhabit various freshwater areas, including lagoons, lakes, and slow-flowing rivers, with a preference for medium to larger sized bodies of water.
+  look [size=bigger;colours=white,orange,black]: Typically measuring 140 to 160 cm (55 to 63 in) in length, this large swan is wholly white in plumage, with an orange beak bordered with black.
+  look [colours=white,grey]: The plumage is white, while the legs are dark grey.
+  look [colours=grey]: Young birds, called cygnets, are not the bright white of mature adults, and their bill is dull greyish-black, not orange, for the first year.
+
+Oystercatcher
+  scientific: Haematopus ostralegus
+  key: 7788295
+  peers: birds
+  also: Eurasian oystercatcher
+  habitats: coast
+  article: Eurasian oystercatcher @ 1386476350
+  open: The Eurasian oystercatcher or European oystercatcher (Haematopus ostralegus), also known as the common pied oystercatcher, or (in Europe) just oystercatcher, is a wader in the oystercatcher bird family Haematopodidae.
+  lives: The nest is a bare scrape on pebbles, on the coast or on inland gravelly islands.
+  look [colours=black,white,orange,red,pink]: It has striking black and white plumage, a long straight orange-red bill, red eyes and relatively short dull pink legs.
+  look [size=crow]: It is 40–45 cm (16–18 in) long, the bill accounting for 8–9 cm (3–3 1⁄2 in), and has a wingspan of 80–85 cm (31–33 in).
+  look [colours=black,white]: This oystercatcher is unmistakable in flight, with white patches on the wings and tail, otherwise black upperparts, and white underparts.
+
+Pheasant
+  scientific: Phasianus colchicus
+  key: 9752149
+  peers: birds
+  also: Common pheasant, ring-necked pheasant
+  habitats: woodland, farmland
+  article: Common pheasant @ 1391487068
+  open: The common pheasant (Phasianus colchicus), ring-necked pheasant, or blue-headed pheasant, is a bird in the pheasant family (Phasianidae).
+  lives: These birds are found in woodland, farmland, scrub, and wetlands.
+  look [size=bigger;colours=brown,black]: The adult male common pheasant of the nominate subspecies Phasianus colchicus colchicus is 60–89 cm (23 1⁄2–35 in) in length with a long brown streaked black tail, accounting for almost 50 cm (20 in) of the total length.
+  look [colours=green,blue,purple,red]: The head is an iridescent bottle green with blue/purple hues & a small crest and distinctive red wattle.
+
+Pied wagtail
+  scientific: Motacilla alba
+  key: 9687165
+  peers: birds
+  also: White wagtail
+  article: White wagtail @ 1392244467
+  open: The white wagtail (Motacilla alba) is a small passerine bird in the family Motacillidae, which also includes pipits and longclaws.
+  open: The white wagtail is an insectivorous bird of open country, often near habitation and water.
+  look [size=robin,blackbird]: The white wagtail is a slender bird, 16.5 to 19 cm (6.5 to 7.5 in) in length; the East Asian subspecies are slightly longer, measuring up to 21 cm (8.3 in).
+  look [colours=black,grey]: The pied wagtail, named after the naturalist William Yarrell, exchanges the pale grey colour of the nominate subspecies with black in males, and dark grey in females and juveniles, but is otherwise identical in its behaviour.
+
+Red kite
+  scientific: Milvus milvus
+  key: 5229168
+  peers: birds
+  habitats: woodland, farmland
+  article: Red kite @ 1392857004
+  open: The red kite (Milvus milvus) is a bird of prey in the family Accipitridae, which also includes many other diurnal raptors such as eagles, buzzards, and harriers.
+  lives: Red kites inhabit broadleaf woodlands, pastures, mixed farmland, valleys and wetland edges, up to at least 1,600 metres (5,200 ft) elevation.
+  look [size=bigger]: Red kites are 60 to 70 cm (24 to 28 in) long with a 175–195 cm (69–77 in) wingspan; males weigh 800–1,200 g (28–42 oz), and females 1,000–1,300 g (35–46 oz).
+  look [colours=red]: The body, upper tail and wing coverts are rufous.
+  look [colours=white,black]: The white primary flight feathers contrast with the black wing tips and dark secondaries.
+
+Skylark
+  scientific: Alauda arvensis
+  key: 8077224
+  peers: birds
+  also: Eurasian skylark
+  habitats: farmland, heath
+  article: Eurasian skylark @ 1393247816
+  open: The Eurasian skylark (Alauda arvensis), commonly referred to in Europe as the lark, is a passerine bird in the lark family, Alaudidae.
+  lives: It is a bird of open farmland and heath, known for the song of the male, which is delivered in hovering flight from heights of 50 to 100 metres (160 to 330 ft).
+  look [colours=brown,grey,white]: It is streaked greyish-brown above and on the breast and has a buff-white belly.
+  look [size=blackbird]: The Eurasian skylark is 18–19 cm (7.1–7.5 in) in length.
+  look: It has a short blunt crest on the head, which can be raised and lowered.
+
+Song thrush
+  scientific: Turdus philomelos
+  key: 7901064
+  peers: birds
+  habitats: gardens, woodland
+  article: Song thrush @ 1392976888
+  open: The song thrush (Turdus philomelos) is a thrush that breeds across the West Palearctic.
+  open: Its distinctive song, which features repeated musical phrases, has frequently been referenced in poetry.
+  lives: Such areas include parks, gardens, coniferous and deciduous woodland and hedgerows.
+  look [size=blackbird]: The song thrush (as represented by the nominate subspecies T. p. philomelos) is 20 to 23.5 centimetres (7 3⁄4 to 9 1⁄4 inches) in length and weighs 50 to 107 grams (1 3⁄4 to 3 3⁄4 ounces).
+  look [colours=brown,black,yellow]: The sexes are similar, with plain brown backs and neatly black-spotted cream or yellow-buff underparts, becoming paler on the belly.
+
+Starling
+  scientific: Sturnus vulgaris
+  key: 9809229
+  peers: birds
+  also: Common starling
+  article: Common starling @ 1392062821
+  open: The common starling (Sturnus vulgaris), also known simply as the starling in Great Britain and Ireland, and as the European starling in North America, is a medium-sized passerine bird in the starling family, Sturnidae.
+  look [size=blackbird;colours=black,white]: It is about 20 cm (8 in) long and has glossy black plumage with a metallic sheen, which is speckled with white at some times of the year.
+  look [colours=black,brown,yellow,pink]: The legs are pink and the bill is black in winter and yellow in summer; young birds have browner plumage than the adults.
+
+Swift
+  scientific: Apus apus
+  key: 5228676
+  peers: birds
+  also: Common swift
+  article: Common swift @ 1386475065
+  open: The common swift (Apus apus) is a medium-sized bird, superficially similar to the barn swallow or house martin but somewhat larger, though not stemming from those passerine species, being in the order Apodiformes.
+  open: Swifts usually nest in buildings but they can also be found nesting in holes in trees, cliffs and crevices, and even in nestboxes.
+  look [size=robin;colours=brown,black]: Common swifts are 16–17 cm (6.3–6.7 in) long with a wingspan of 38–40 cm (15–16 in) and entirely blackish-brown except for a small white or pale grey patch on their chins which is not visible from a distance.
+
+Tawny owl
+  scientific: Strix aluco
+  key: 9282206
+  peers: birds
+  also: Brown owl
+  habitats: woodland
+  article: Tawny owl @ 1390230137
+  open: The tawny owl (Strix aluco), also called the brown owl, is a stocky, medium-sized owl in the family Strigidae.
+  lives: It is commonly found in woodlands across Europe, as well as western Siberia, and has seven recognized subspecies.
+  look [colours=brown,grey]: The tawny owl's underparts are pale with dark streaks, whilst its upper body may be either brown or grey (in several subspecies, individuals may be of both colours).
+  look [size=crow]: The tawny owl is a robust bird, 37–46 cm (15–18 in) in length, with an 81–105 cm (32–41 in) wingspan.
+  look [colours=brown]: Its large rounded head lacks ear tufts, and the facial disc surrounding the dark brown eyes is usually rather plain.
+
+Woodpigeon
+  scientific: Columba palumbus
+  key: 2495455
+  peers: birds
+  also: Common wood pigeon
+  habitats: woodland, gardens
+  article: Common wood pigeon @ 1393267041
+  open: The common wood pigeon (Columba palumbus), also known simply as the wood pigeon, is a large pigeon (Columbidae) native to the Western Palaearctic.
+  lives: It breeds in trees in woodlands, parks and gardens, laying two white eggs in a simple stick nest.
+  look [size=crow;colours=white]: The three Western European Columba pigeons, common wood pigeon, stock dove and rock dove, though superficially alike, have very distinctive characteristics; the common wood pigeon may be identified at once by its larger size at 38–44.5 cm (15–17 1⁄2 in) and weight 300–615 g (10 5⁄8–21 3⁄4 oz), and the white plumage on its neck and wing.
+  look [colours=grey,pink]: It is otherwise a basically grey bird, with a pinkish breast.
+
+Wren
+  scientific: Troglodytes troglodytes
+  key: 5231438
+  peers: birds
+  also: Eurasian wren
+  habitats: woodland, gardens
+  article: Eurasian wren @ 1386476741
+  open: The Eurasian wren (Nannus troglodytes) is a very small insectivorous bird and the only member of the wren family found in the Old World, specifically in Eurasia and Africa (Maghreb).
+  lives: It occupies a great variety of habitats, typically any kind of cultivated or uncultivated area with bushes and low ground cover; gardens, hedgerows, thickets, plantations, woodland and reed beds.
+  look: It has a very short tail which is often held erect, a short neck and a relatively long thin bill.
+  look [colours=brown]: It is russet brown above, paler buff-brown below, overall finely barred darker, and has a cream buff supercilium.
+  look [size=robin]: It is 9 to 10 cm (3.5 to 3.9 in) in length and has a wingspan of 13–17 cm (5.1–6.7 in).
+
+Dunnock
+  scientific: Prunella modularis
+  key: 5231763
+  peers: birds
+  also: Hedge accentor, hedge sparrow
+  habitats: woodland, gardens
+  article: Dunnock @ 1386475654
+  open: The dunnock (Prunella modularis) is a small passerine, or perching bird, found throughout temperate Europe and into Asian Russia.
+  lives: Favoured habitats include woodlands, shrubs, gardens, and hedgerows where they typically feed on the ground, often seeking out detritivores as food, though it will take seeds, especially in Winter.
+  look [size=robin]: A robin-sized bird, the dunnock typically measures 13–14.5 cm (5.1–5.7 in) in length.
+  look [colours=brown,black]: It has a brown back streaked blackish, somewhat resembling a small house sparrow.
+  look [colours=grey]: Adults have a dull grey head, and both sexes are similarly coloured; juveniles are browner on the head, looser, 'fluffy' feathering, and more obviously streaked overall.

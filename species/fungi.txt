@@ -65,3 +65,464 @@ Common puffball
   lives: Typical habitats include woods, grassy areas, and along roads.
   look [colours=white]: It is off-white with a top covered in short spiny bumps or "jewels", which are easily rubbed off to leave a netlike pattern on the surface.
   look [colours=brown]: When mature it becomes brown and a hole in the top opens to release spores in a burst when the body is compressed by touch or falling raindrops.
+
+Shaggy ink cap
+  scientific: Coprinus comatus
+  key: 7987658
+  peers: fungi
+  also: Lawyer's wig, shaggy mane
+  habitats: grassland
+  article: Coprinus comatus @ 1388618918
+  open: Coprinus comatus, commonly known as the shaggy ink cap, lawyer's wig, or shaggy mane, is a species of fungus.
+  lives: It grows in groups in grasslands and meadows in North America and Europe, from June through to November in the United Kingdom.
+  look [shape=cap on a stem;colours=white]: The young fruit bodies first appear as white cylinders emerging from the ground, then the bell-shaped caps open out.
+  look [colours=white,brown]: It is mostly white with shaggy scales, which are slightly curling away from the cap and more pale brown at the apex.
+
+Sulphur tuft
+  scientific: Hypholoma fasciculare
+  key: 3293632
+  peers: fungi
+  also: Clustered woodlover
+  habitats: woodland
+  article: Hypholoma fasciculare @ 1367301003
+  open: Hypholoma fasciculare, commonly known as the sulphur tuft or clustered woodlover, is a common woodland mushroom, often in evidence when hardly any other mushrooms are to be found.
+  lives: Hypholoma fasciculare, commonly known as the sulphur tuft or clustered woodlover, is a common woodland mushroom, often in evidence when hardly any other mushrooms are to be found.
+  look [colours=yellow,orange,brown]: It is smooth and sulphur yellow with an orange-brown centre and whitish margin.
+  look [shape=cap on a stem;colours=yellow,orange,brown]: The stipe is 3–12 cm (1 1⁄8–4 3⁄4 in) tall and 3–10 mm wide, light yellow, orange-brown below, often with an indistinct ring zone coloured dark by the spores.
+
+Birch polypore
+  scientific: Fomitopsis betulina
+  key: 9819973
+  peers: fungi
+  also: Birch bracket, razor strop
+  article: Fomitopsis betulina @ 1363216870
+  open: Fomitopsis betulina (previously Piptoporus betulinus), commonly known as the birch polypore, birch bracket, or razor strop, is a common bracket fungus and, as the name suggests, grows almost exclusively on birch trees.
+  open: The brackets burst out from the bark of the tree, and these fruit bodies can last for more than a year.
+  look [shape=bracket;colours=grey,brown,white]: The fruit bodies (basidiocarps) are pale, with a smooth greyish-brown top surface, while the creamy white underside has hundreds of pores that contain the spores.
+
+Amethyst deceiver
+  scientific: Laccaria amethystina
+  key: 2530983
+  peers: fungi
+  also: Amethyst laccaria
+  habitats: woodland
+  article: Laccaria amethystina @ 1378268679
+  open: Laccaria amethystina, commonly known as the amethyst deceiver, or amethyst laccaria, is a small brightly colored mushroom.
+  lives: It is found mainly in Northern temperate zones, in deciduous and coniferous forests, though it is reported to occur in tropical Central and South America as well.
+  look [colours=purple]: When moist it is a deep purplish lilac, which fades upon drying out.
+  look: Because its bright amethyst coloration fades with age and weathering, it becomes difficult to identify, hence the common name "deceiver".
+
+Giant puffball
+  scientific: Calvatia gigantea
+  key: 2536058
+  peers: fungi
+  habitats: woodland, grassland, farmland
+  article: Calvatia gigantea @ 1387520250
+  open [shape=ball]: Calvatia gigantea, commonly known in English as the giant puffball, is a puffball mushroom found in meadows, fields, and deciduous forests in late summer and autumn.
+  lives: The giant puffball is commonly found in meadows, fields, and deciduous forests in late summer and autumn.
+  look [colours=white,green,brown]: The interior of an immature puffball is white, while that of a mature specimen is greenish brown.
+  look: Calvatia gigantea grows up to 10–50 centimetres (4–19 1⁄2 in) wide and high.
+
+Parasol mushroom
+  scientific: Macrolepiota procera
+  key: 8914748
+  peers: fungi
+  habitats: grassland, woodland
+  article: Macrolepiota procera @ 1390160003
+  open: Macrolepiota procera, the parasol mushroom, is a basidiomycete fungus with a large, prominent fruiting body resembling a parasol.
+  lives: It is found solitary or in groups and fairy rings in pastures and occasionally in woodland.
+  look [shape=cap on a stem]: The stipe is relatively thin, growing up to 12–40 cm (4 1⁄2–15 1⁄2 in) long and 1.5 cm thick, reaching its full height before the cap expands.
+  look: Below the ring, the stem has scaly growths, creating the appearance of snakeskin.
+  look [colours=white,pink]: The gills are crowded, free, and white or pale pink in age.
+
+Artist's bracket
+  scientific: Ganoderma applanatum
+  key: 2549834
+  peers: fungi
+  also: Artist's conk
+  article: Ganoderma applanatum @ 1370027557
+  open [shape=bracket]: Ganoderma applanatum (the artist's bracket, artist's conk, artist's fungus or bear bread) is a bracket fungus with a cosmopolitan distribution.
+  open: As its common names suggest, it can be used as a drawing medium.
+  look: It forms fruiting bodies that are 3–30 centimetres (1–12 inches) wide, 5–50 cm (2–19 1⁄2 in) long and 1–10 cm (1⁄2–4 in) thick; exceptionally it may grow up to 75 centimetres (30 in) across.
+  look [colours=brown,red]: The upper surface of the fruiting body appears brown, covered with reddish-brown.
+  look [colours=white,brown]: The underside is white but stains brown.
+
+Bay bolete
+  scientific: Imleria badia
+  key: 7832732
+  peers: fungi
+  habitats: woodland
+  article: Imleria badia @ 1371311738
+  open: Imleria badia, commonly known as the bay bolete, is a species of pored mushroom.
+  lives: The bay bolete is common in coniferous and less commonly mixed woodlands in Europe, from the British Isles, where it is abundant throughout from August to November, east to the Black Sea Region in Turkey.
+  look [colours=yellow,blue,grey]: On the cap underside are small yellowish pores that turn dull blue-grey when bruised.
+  look: The smooth, cylindrical stipe, measuring 4–9 cm (1 1⁄2–3 1⁄2 in) long by 1–2 cm (1⁄2–3⁄4 in) thick, is coloured like the cap, but paler.
+
+Beefsteak fungus
+  scientific: Fistulina hepatica
+  key: 2531012
+  peers: fungi
+  also: Ox tongue
+  article: Fistulina hepatica @ 1389566907
+  open [shape=bracket]: Fistulina hepatica, commonly known as the beefsteak fungus, beefsteak polypore, poor man's steak, ox tongue, or tongue mushroom, is a bracket fungus classified in the Agaricales.
+  open: It is fairly common, and can often be found on oaks and sweet chestnut, from August to the end of autumn, on either living or dead wood.
+  look: The cap is 7–30 centimetres (3–12 in) wide and 2–6 cm (3⁄4–2 1⁄4 in) thick.
+  look [colours=pink,red,brown]: It is pinkish-red when young, darkening to reddish-brown with age.
+  look: The flesh bleeds a dull red juice when cut, which can cause stains.
+
+Blackening waxcap
+  scientific: Hygrocybe conica
+  key: 2538524
+  peers: fungi
+  habitats: grassland, coast
+  article: Hygrocybe conica @ 1354929334
+  open: In the UK it has been given the recommended English name of blackening waxcap, since all parts of the basidiocarp (fruit body) blacken with age.
+  lives: In Europe, it is typical of waxcap grasslands, a declining habitat due to changing agricultural practices.
+  lives: It is one of the commonest waxcaps, however, and is also found in dunes, road verges, and other habitats.
+  look [shape=cap on a stem]: Basidiocarps are agaricoid, the cap narrowly conical at first becoming umbonate and often lobed, up to 10 centimetres (4 in) across.
+  look [colours=red,orange,yellow]: The cap surface is smooth and finely fibrillose, moist or viscid at first, variously yellow to orange or scarlet.
+  look [colours=grey,black]: All parts become duller and grey with age, finally becoming entirely black.
+
+Blusher
+  scientific: Amanita rubescens
+  key: 7496350
+  peers: fungi
+  habitats: woodland
+  article: Blusher @ 1385753485
+  open: A. rubescens (the blushing amanita) is found in Eurasia, North America, Australia, and Africa.
+  lives: It grows on poor soils as well as in deciduous and coniferous woodlands, appearing from June through to November in the United Kingdom.
+  look [shape=cap on a stem;colours=red,brown,white]: A. rubescens has a reddish-brown convex pileus (cap), which is 5–15 centimetres (2–6 inches) across, and strewn with small white-to-mahogany warts.
+  look [colours=white]: The stipe (stem) is white with flushes of the cap colour, and grows to 5–15 cm.
+  look [colours=white,red]: The gills are white and free of the stem, and display red spots when damaged.
+
+Chanterelle
+  scientific: Cantharellus cibarius
+  key: 5249504
+  peers: fungi
+  also: Girolle
+  habitats: woodland
+  article: Cantharellus cibarius @ 1384679005
+  picture: 2007-07-14 Cantharellus cibarius cropped.jpg
+  open: It is also known as girolle (or girole).
+  lives: The species grows in Europe from Scandinavia to the Mediterranean Basin, mainly in deciduous and coniferous forests and typically from June to December.
+  look: The body is 3–15 centimetres (1–6 inches) wide and 5–10 cm (2–4 in) tall.
+  look [colours=yellow]: The color varies from yellow to dark yellow.
+  look: Red spots will appear on the cap of the mushroom if it is damaged.
+
+Chicken of the woods
+  scientific: Laetiporus sulphureus
+  key: 9072021
+  peers: fungi
+  also: Sulphur polypore
+  article: Laetiporus sulphureus @ 1301102598
+  open [shape=bracket]: Laetiporus sulphureus is a species of bracket fungus (fungi that grow on trees).
+  look [colours=yellow]: Its fruit bodies grow as striking golden-yellow shelf-like structures on tree trunks and branches.
+  look [colours=yellow,orange]: It is sulphur-yellow to bright orange in color and has a suedelike texture.
+  look: Each shelf may be anywhere from 5 to 60 centimetres (2 to 23 1⁄2 inches) across and up to 4–12 cm (1 1⁄2–4 1⁄2 in) thick.
+
+Collared earthstar
+  scientific: Geastrum triplex
+  key: 2554367
+  peers: fungi
+  habitats: woodland
+  article: Geastrum triplex @ 1386421389
+  open: It is the largest member of the genus Geastrum (or earthstar fungi) and expanded mature specimens can reach up to 11.5 centimeters (4 1⁄2 in) across.
+  lives: Found in the detritus and leaf litter of hardwood forests, the species is widespread and can be found in Eurasia, Australasia, and the Americas.
+  look [shape=ball]: Immature fruit bodies are spherical—somewhat resembling puffballs with pointed beaks—and are partially or completely buried in the ground.
+  look [colours=grey,brown,yellow]: The endoperidium typically lacks any sort of stem (being sessile); it is grayish brown to "wood brown" when young but light yellow-brown in dried, unopened specimens.
+
+Common earthball
+  scientific: Scleroderma citrinum
+  key: 5239982
+  peers: fungi
+  habitats: woodland, heath, grassland
+  article: Scleroderma citrinum @ 1347136139
+  open: Scleroderma citrinum, commonly known as the common earthball, pigskin poison puffball, or common earth ball, is a species of earthball fungus.
+  lives: Found in Europe and in North America, it is the most common species of earthball fungus in the United Kingdom and occurs widely in woods, heathland and in short grass from autumn to winter.
+  look [colours=yellow]: The fruit bodies grow to 10 centimetres (4 in) broad and 6 cm high with a yellowish peridium, or outer skin.
+  look [shape=ball;colours=yellow]: The peridium is thick and firm, usually ochre yellow externally with irregular warts.
+
+Common ink cap
+  scientific: Coprinopsis atramentaria
+  key: 5242740
+  peers: fungi
+  also: Inky cap
+  habitats: grassland
+  article: Coprinopsis atramentaria @ 1373248877
+  open: Coprinopsis atramentaria, commonly known as the alcohol inky cap, common ink cap, tippler's bane, or inky cap, is a species of fungus.
+  lives: It is commonly associated with buried wood and is found in grassland, meadows, disturbed ground, and open terrain from late spring to autumn.
+  look [shape=cap on a stem;colours=grey,brown]: Measuring 3–10 centimetres (1 1⁄4–4 in) in diameter, the greyish or brownish-grey cap is furrowed, initially bell-shaped, and later more convex, splitting at the margin.
+  look [colours=white,grey,black]: The very crowded gills are free; they are white at first, then grey or pinkish and turn black and deliquesce.
+
+Common stinkhorn
+  scientific: Phallus impudicus
+  key: 3314876
+  peers: fungi
+  habitats: woodland, gardens, grassland
+  article: Phallus impudicus @ 1385466875
+  open: Phallus impudicus, known colloquially as the common stinkhorn, is a widespread species of fungus in the Phallaceae (stinkhorn) family.
+  lives: The fungus is associated with rotting wood, and as such it is most commonly encountered in deciduous woods where it fruits from summer to late autumn, though it may also be found in conifer woods or even grassy areas such as parks and gardens.
+  look [shape=cap on a stem;colours=white,green]: The fruiting structure is tall and white with a slimy, dark olive colored conical head.
+  look: Sometimes called the witch's egg, the immature stinkhorn is whitish or pinkish, egg-shaped, and typically 4 to 6 cm (1 1⁄2 to 2 1⁄4 in) by 3 to 5 cm (1 1⁄4 to 2 in).
+
+Death cap
+  scientific: Amanita phalloides
+  key: 5240325
+  peers: fungi
+  article: Amanita phalloides @ 1389960934
+  open: Amanita phalloides (/ˌæməˈnaɪtə fəˈlɔɪdiːz/ AM-ə-NY-tə fə-LOY-deez), commonly known as the death cap, is a deadly poisonous basidiomycete fungus and mushroom, one of many in the genus Amanita.
+  look [shape=cap on a stem;colours=green,white]: The large fruiting bodies appear in summer and autumn; the caps are generally greenish in colour with a white stipe and gills.
+  look [colours=green,white]: The color of the cap can be pale-green, yellowish-green, olive-green, bronze, or (in one form) white; it is often paler toward the margins, which can have darker streaks; it is also often paler after rain.
+
+Destroying angel
+  scientific: Amanita virosa
+  key: 5240323
+  peers: fungi
+  also: European destroying angel
+  habitats: woodland
+  article: Amanita virosa @ 1389968466
+  open: In the UK, it has the recommended English name of destroying angel and is known internationally as the European destroying angel.
+  lives: Amanita virosa is found in woodland in late summer and autumn, especially in association with beech and chestnut, but also with pine, spruce, and fir.
+  look [colours=white]: Basidiocarps (fruit bodies) are agaricoid (mushroom-shaped) and pure white with a ring on the stipe and a sack-like volva at the base.
+  look [shape=cap on a stem]: The thin stipe is up to 15 cm (5.9 in) tall, with a hanging, grooved ring.
+
+Dryad's saddle
+  scientific: Cerioporus squamosus
+  key: 2547092
+  peers: fungi
+  also: Pheasant's back mushroom
+  article: Cerioporus squamosus @ 1363059883
+  open [shape=bracket]: Cerioporus squamosus, synonym Polyporus squamosus, is a basidiomycete bracket fungus, with common names including dryad's saddle and pheasant's back mushroom.
+  open: Other tree hosts include ash, beech, horse-chestnut, Persian walnut, lime, maple, plane, poplar, magnolia, and willow.
+  look [colours=yellow,brown]: The body can be yellow to brown and has "squamules" or scales on its upper side.
+  look: The stalk is 3–12 cm (1–4 1⁄2 in) long and 1.5–3.5 cm (1⁄2–1 1⁄2 in) thick.
+
+Fairy ring champignon
+  scientific: Marasmius oreades
+  key: 2537250
+  peers: fungi
+  also: Scotch bonnet
+  habitats: grassland, coast
+  article: Marasmius oreades @ 1389485885
+  open: Marasmius oreades, also known as the fairy ring mushroom, fairy ring champignon or Scotch bonnet, is a mushroom native to North America and Europe.
+  lives: It appears in grassy areas such as lawns, meadows, and even dunes in coastal areas.
+  look [colours=brown,red]: It usually retains a slight central bump and is dry, smooth, pale tan or buff (occasionally white), or reddish tan; it usually changes color markedly as it dries out; the margin is sometimes faintly lined.
+  look [shape=cap on a stem]: The bare, pallid, and tough stem grows up to about 2–6 cm (1–2 1⁄2 in) tall and 2–6 mm (1⁄16–1⁄4 in) in diameter.
+
+False chanterelle
+  scientific: Hygrophoropsis aurantiaca
+  key: 2525710
+  peers: fungi
+  habitats: woodland, heath
+  article: Hygrophoropsis aurantiaca @ 1331257800
+  open: Hygrophoropsis aurantiaca, commonly known as the false chanterelle, is a species of fungus in the family Hygrophoropsidaceae.
+  lives: In Europe and North America, it is found in both hardwood and conifer forests, as well as heathland, in summer and autumn.
+  look [colours=yellow,orange]: The fruit bodies (mushrooms) are yellow–orange, with a funnel-shaped cap up to 8 cm (3 in) across that has a felt-like surface.
+  look [shape=cap on a stem;colours=orange]: The orange stipe is 1.5–8 cm (5⁄8–3 1⁄8 in) tall and 0.5–1 cm (1⁄4–3⁄8 in) thick, and lacks a ring.
+
+Field mushroom
+  scientific: Agaricus campestris
+  key: 5243458
+  peers: fungi
+  also: Meadow mushroom
+  habitats: grassland
+  article: Agaricus campestris @ 1389331611
+  picture: 2010-08-07 Agaricus campestris.jpg
+  open: A. campestris is commonly known as the field mushroom or, in North America, meadow mushroom.
+  lives: A. campestris is found in fields and grassy areas after rain from late summer onwards worldwide.
+  look [colours=pink,brown]: The gills are initially pink, then red-brown and finally a dark brown, as is the spore print.
+  look [shape=cap on a stem;colours=white]: The stipe is 3 to 10 cm (1 1⁄4 to 4 in) tall, 1–2 cm wide, predominantly white and bears a single thin ring.
+
+Glistening ink cap
+  scientific: Coprinellus micaceus
+  key: 2534578
+  peers: fungi
+  also: Mica cap, shiny cap
+  article: Coprinellus micaceus @ 1385001580
+  open: Coprinellus micaceus, commonly known as the mica cap, glistening inky cap, or shiny cap, is a common species of mushroom-forming fungus in the family Psathyrellaceae.
+  look [shape=cap on a stem]: The caps, marked with fine radial or linear grooves that extend nearly to the center, rest atop whitish stipes up to 10 cm (4 in) long.
+  look: When young, the cap surface is covered with white or whitish shiny particles, remnants of the universal veil that covers immature specimens.
+
+Hairy curtain crust
+  scientific: Stereum hirsutum
+  key: 2553128
+  peers: fungi
+  also: False turkey tail
+  article: Stereum hirsutum @ 1375200603
+  open: Stereum hirsutum, commonly known as the false turkey tail, hairy stereum, or hairy curtain crust, is a species of fungus and a plant pathogen that infects coniferous and deciduous trees.
+  look [shape=bracket;colours=orange]: The fuzzy orangish fruiting bodies typically form in multiple overlapping brackets on dead wood.
+  look: The cap is 1–5 centimetres (3⁄8–2 in) wide, sometimes fused to form wider shelves.
+
+Honey fungus
+  scientific: Armillaria mellea
+  key: 2536891
+  peers: fungi
+  habitats: gardens
+  article: Armillaria mellea @ 1389444175
+  open: It typically grows on hardwoods but may be found around and on living and dead wood or in open areas.
+  lives: It is found in many kinds of landscapes, including gardens, parks, vineyards, tree production areas, and natural landscapes.
+  look [shape=cap on a stem]: The stipe is 5–20 cm (2–8 in) long and 0.5–3.5 cm (1⁄4–1 1⁄2 in) in diameter.
+  look [colours=white,brown,yellow]: It is whitish at the upper end and brownish-yellow below, often with a very dark-coloured base.
+
+Horse mushroom
+  scientific: Agaricus arvensis
+  key: 5243403
+  peers: fungi
+  habitats: grassland
+  article: Agaricus arvensis @ 1388733531
+  open: Agaricus arvensis, commonly known as the horse mushroom, is a mushroom-forming fungus of the genus Agaricus.
+  lives: Frequently found near stables, as well as in meadows and lawns, it may form fairy rings.
+  look [colours=white,yellow]: The cap is 7–20 cm (3–8 in) across, whitish, smooth, and dry; it stains yellow, particularly when young.
+  look [colours=pink,white,brown]: The gills are pale pink to white at first, later passing through grey and brown to become dull chocolate.
+  look: A large, spreading ring has white above, but sometimes with yellowish scales underneath.
+  look [shape=cap on a stem]: The stalk is 5–12 cm (2–4 1⁄2 in) long and 1–3 cm wide.
+
+Oyster mushroom
+  scientific: Pleurotus ostreatus
+  key: 2526530
+  peers: fungi
+  article: Pleurotus ostreatus @ 1366763686
+  open: The Latin pleurotus (side-ear) refers to the sideways growth of the stem with respect to the cap, while the Latin ostreatus (and the English common name, oyster) refers to the shape of the cap which resembles the bivalve of the same name.
+  open: As the tree dies of other causes, P. ostreatus grows on the rapidly increasing mass of dead and dying wood.
+  look: The cap is broad, fan or oyster-shaped, and 2–30 centimetres (1–12 inches) wide.
+  look [colours=white,grey,brown]: In the wild, it ranges from white to gray or brown; the margin is inrolled when young, smooth and often somewhat lobed or wavy.
+  look [colours=white,yellow]: The gills are whitish, sometimes becoming yellowish, and decurrent if a stalk is present.
+
+Panther cap
+  scientific: Amanita pantherina
+  key: 8961574
+  peers: fungi
+  habitats: woodland, grassland
+  article: Amanita pantherina @ 1389959536
+  open: Amanita pantherina is a species of fungus found in Eurasia, Africa, North America, and South America with poisonous and psychoactive properties.
+  lives: The panther cap is an uncommon mushroom, found in both deciduous, especially beech and, less frequently, coniferous woodland and rarely meadows throughout Europe, western Asia in late summer and autumn.
+  look [colours=white,grey]: The volva is white, becoming grey with age, forming one or sometimes two narrow hoop-like rings just above the bulbous base.
+  look [colours=brown,white]: Other than the brownish cap with white warts, distinguishing features of A. pantherina include the collar-like roll of volval tissue at the top of the basal bulb, and the elliptical, inamyloid spores.
+
+Parrot waxcap
+  scientific: Gliophorus psittacinus
+  key: 3345400
+  peers: fungi
+  also: Parrot toadstool
+  habitats: grassland
+  article: Gliophorus psittacinus @ 1383336257
+  open: Gliophorus psittacinus, commonly known as the parrot mushroom, parrot toadstool or parrot waxcap, is a colourful mushroom that is a member of the genus Gliophorus.
+  lives: Gliophorus psittacinus is widely distributed in grasslands in western Europe, United Kingdom, Iceland, Greenland, North America, Americas, South Africa, Japan, being found in late summer and autumn.
+  look [colours=green,yellow,pink]: The parrot toadstool is a small mushroom, with a convex to umbonate cap up to 4 centimetres (1.6 in) in diameter, which is green when young and later yellowish or even pinkish tinged.
+  look [shape=cap on a stem;colours=green,yellow]: The stipe, measuring 2–8 cm (0.8–3.1 in) in length and 3–5 mm in width, is green to greenish yellow.
+
+Penny bun
+  scientific: Boletus edulis
+  key: 5954958
+  peers: fungi
+  article: Boletus edulis @ 1392555446
+  open: The fungus produces spore-bearing fruit bodies above ground in summer and autumn.
+  look [colours=white,yellow,green]: The pore surface of the fruit body is whitish when young, aging to a greenish-yellow.
+  look [shape=cap on a stem;colours=white,yellow]: The stout stipe (or stem) is white or yellowish, up to 25 cm (10 in) tall and 7 cm (3 in) thick, and partially covered with a raised network pattern (reticulations).
+  look: The cap of this mushroom grows up to 8–30 cm (3–12 in) wide, sometimes more.
+
+Porcelain fungus
+  scientific: Mucidula mucida
+  key: 2537081
+  peers: fungi
+  habitats: woodland
+  article: Oudemansiella mucida @ 1310816318
+  open: Oudemansiella mucida, commonly known as porcelain fungus, is a basidiomycete fungus of the family Physalacriaceae and native to Europe.
+  lives: Porcelain fungus is native to Europe, and specific to beech wood, where it appears in autumn on dead tree trunks and fallen branches, occasionally on dead branches high up in living trees.
+  look [colours=white]: O. mucida is a white, slimy wood-rot fungus and is strongly tied to rotting beech, where it grows in clusters.
+  look [shape=cap on a stem;colours=white,grey]: The slender stems are 30–100 mm tall and 3–10 mm wide, white striate above a substantial membranous ring and slightly scaly and greyish below.
+
+Saffron milk cap
+  scientific: Lactarius deliciosus
+  key: 5248629
+  peers: fungi
+  also: Red pine mushroom
+  habitats: woodland
+  article: Lactarius deliciosus @ 1379422902
+  picture: 2009-09-28 Lactarius deliciosus.jpg
+  open: It is native to Europe, but has been accidentally introduced to other regions along with pine trees, with which the fungus is symbiotic.
+  lives: Pine plantations and Siberian pine forests are favourable habitats for this species.
+  look [colours=orange]: Lactarius deliciosus has a carrot-orange cap that is convex to vase shaped, inrolled when young, 3 to 20 centimetres (1 to 8 inches) across, often with darker orange lines in the form of concentric circles.
+  look [shape=cap on a stem;colours=orange]: It has crowded decurrent gills and a squat orange stipe that is often hollow, 2 to 8 cm (1 to 3 in) long and 1 to 2.5 cm (1⁄2 to 1 in) thick.
+
+Scarlet waxcap
+  scientific: Hygrocybe coccinea
+  key: 2538445
+  peers: fungi
+  also: Scarlet hood
+  habitats: grassland, woodland
+  article: Hygrocybe coccinea @ 1383532373
+  open: Hygrocybe coccinea, sometimes called the scarlet waxy cap, scarlet hood, scarlet waxcap or righteous red waxy cap, is a colourful fungus of the genus Hygrocybe, forming a small red (but indistinct) mushroom.
+  lives: It is found across the Northern Hemisphere, being a familiar sight in unimproved grasslands of Europe in late summer and autumn, and in woodlands of North America in winter.
+  look [colours=red]: A small waxcap with an initially bell-shaped, and later flattening, cap 2–5 centimetres (3⁄4–2 in) across, scarlet in colour and slimy in texture.
+  look [colours=yellow,red]: The adnate gills are thick and widely spaced, yellow red in colour.
+  look [shape=cap on a stem;colours=red,yellow]: The ringless stipe is 2–5 cm tall and 0.3–1 cm (1⁄8–3⁄8 in) wide, red with a yellowish base.
+
+The sickener
+  scientific: Russula emetica
+  key: 2551213
+  peers: fungi
+  habitats: woodland
+  article: Russula emetica @ 1380496585
+  open: Russula emetica, commonly known as the sickener, emetic russula, or vomiting russula, is a basidiomycete mushroom, and the type species of the genus Russula.
+  lives: The mushroom has a wide distribution in the Northern Hemisphere, where it grows on the ground in damp woodlands in a mycorrhizal association with conifers, especially pine.
+  look [colours=red]: It has a red, convex to flat cap up to 8.5 cm (3.3 in) in diameter, with a cuticle that can be peeled off almost to the centre.
+  look [shape=cap on a stem;colours=white]: A smooth white stem measures up to 10.5 cm (4.1 in) long and 2.4 cm (0.9 in) thick.
+
+Tinder fungus
+  scientific: Fomes fomentarius
+  key: 8068867
+  peers: fungi
+  also: Hoof fungus
+  article: Fomes fomentarius @ 1379609841
+  open: Fomes fomentarius (commonly known as the tinder fungus, false tinder fungus, hoof fungus, tinder conk, tinder polypore or ice man fungus) is a perennial wood-decay basidiomycete found in Europe, Asia, Africa and North America.
+  look [shape=bracket;colours=grey,black,brown]: The species produces large, hoof-shaped polypore fruit bodies which vary in colour from silvery grey to almost black, though they are normally brown.
+  look [colours=brown,grey]: The upper surface is tough, bumpy, hard and woody, varying in colour, usually a light brown or grey.
+
+Verdigris agaric
+  scientific: Stropharia aeruginosa
+  key: 2533359
+  peers: fungi
+  habitats: woodland, gardens
+  article: Stropharia aeruginosa @ 1386892255
+  open: Stropharia aeruginosa, commonly known as the blue-green stropharia, or verdigris agaric, is a medium-sized green, slimy woodland mushroom, found on lawns, mulch and woodland from spring to autumn.
+  lives: This mushroom is common in grassy woods, and on roadside verges in Europe including Britain, Asia (Iran) and parts of North America, growing on rotting wood.
+  lives: It particularly favours wood-chip mulches in gardens, and parks.
+  look [colours=blue,green,white]: At first it is a vivid blue/green, and very glutinous (slimy), with a sprinkling of white veil remnants around the edge.
+  look [shape=cap on a stem;colours=white]: The white stem is quite long and of uniform thickness.
+  look [colours=white,brown]: The gills are initially white, then clay-brown, and sometimes have a white edge.
+
+Wood blewit
+  scientific: Lepista nuda
+  key: 5242048
+  peers: fungi
+  habitats: woodland
+  article: Collybia nuda @ 1345817657
+  picture: Blaveta (lepista nuda).jpg
+  open: The French mycologist Pierre Bulliard described the wood blewit in his work Herbier de la France in 1790 as Agaricus nudus, reporting that it was common in the woods all year.
+  lives: It is found in both coniferous and deciduous woodlands.
+  look [colours=purple,pink]: This mushroom can range from lilac to purple-pink.
+  look: Younger specimens are lighter with more convex caps, while mature specimens have a darker color and flatter cap, ranging from 4–15 cm (1 1⁄2–6 in) in diameter.
+  look [shape=cap on a stem]: The gills are attached to the short, stout stem, which is about 2–6 cm (3⁄4–2 3⁄8 in) long and 1–2.5 cm wide, sometimes larger at the base.
+
+Yellow brain
+  scientific: Tremella mesenterica
+  key: 11945016
+  peers: fungi
+  also: Golden jelly fungus, witches' butter
+  habitats: woodland
+  article: Tremella mesenterica @ 1392089300
+  open: Tremella mesenterica (common names include yellow brain, golden jelly fungus, yellow trembler, and witches' butter) is a common jelly fungus in the family Tremellaceae of the Agaricomycotina.
+  lives: This fungus occurs widely in deciduous and mixed forests and is widely distributed in temperate and tropical regions, including those of Eurasia, Africa, Australia, and the Americas.
+  look [colours=orange,yellow]: The gelatinous, orange-yellow fruit body of the fungus, which can grow up to 7.5 cm (3 in) diameter, has a convoluted or lobed surface that is greasy or slimy when damp.
+  look [colours=yellow,orange]: The surface is usually smooth, the lobes translucent, deep yellow or bright yellow-orange, fading to pale yellow, rarely unpigmented and white or colorless.
+
+Yellow stagshorn
+  scientific: Calocera viscosa
+  key: 9134585
+  peers: fungi
+  article: Calocera viscosa @ 1340794648
+  open: In the United Kingdom, it has the recommended English name of yellow stagshorn.
+  open: Calocera viscosa grows on logs and dead wood of conifers.
+  look [colours=yellow]: The basidiocarps (fruit bodies) are small, gelatinous, bright golden yellow, and branched.
+  look [colours=yellow,orange]: Calocera viscosa forms bright golden to orange-yellow (rarely white), firmly gelatinous fruit bodies up to 10 centimetres (4 in) tall, with a paler stem and coral-like branches.

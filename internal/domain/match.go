@@ -29,7 +29,7 @@ var first = map[Group]Question{
 	Herps:         {Key: "legs", Choices: []string{"with legs", "no legs"}},
 	Invertebrates: {Key: "kind", Choices: []string{"butterfly or moth", "beetle", "bee or wasp", "spider"}},
 	Flowers:       {Key: "flower", Choices: []string{"bell or tube", "open petals"}},
-	Trees:         {Key: "leaves", Choices: []string{"spiny", "lobed", "plain edged"}},
+	Trees:         {Key: "leaves", Choices: []string{"spiny", "lobed", "toothed", "plain edged"}},
 	Fungi:         {Key: "shape", Choices: []string{"cap on a stem", "cup or ear", "bracket", "ball"}},
 	Seashore:      {Key: "body", Choices: []string{"shell", "legs and claws", "arms", "tentacles"}},
 }

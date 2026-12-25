@@ -71,15 +71,25 @@ func (s *sheet) species(r image.Rectangle, it application.Item) {
 		barTop        = 24
 		barFoot       = 54
 	)
-	yearW := r.Dx() / 3
+	yearW := r.Dx() / 4 // the longest names need the rest
 	years := image.Rect(r.Max.X-yearW, r.Min.Y+barTop, r.Max.X, r.Max.Y-barFoot)
 	s.picture(it.Key, screens.Rect(r.Min.X, r.Min.Y+inset, pictureW, r.Dy()-inset-inset), false)
 	room := years.Min.X - r.Min.X - textX - inset
-	s.line(it.Name, r.Min.Add(image.Pt(textX, nameY)), room, layout.HeadPx, canvas.SerifBold)
+	s.name(it.Name, r.Min.Add(image.Pt(textX, nameY)), room, 1)
 	s.line(it.Scientific, r.Min.Add(image.Pt(textX, latinY)), room, layout.ReadPx, canvas.SerifItalic)
 	s.bars(years, it)
 	s.underline(r)
 	s.spot(r, Species, it.At)
+}
+
+// name draws a species' name in most lines of room, smaller when one line at
+// its full size is not enough; it answers the next baseline.
+func (s *sheet) name(words string, at image.Point, room, most int) int {
+	px := layout.HeadPx
+	if s.StyledWidth(words, px, canvas.SerifBold) > room {
+		px = layout.ReadPx
+	}
+	return s.block(words, at, room, layout.Step, most, px, canvas.SerifBold)
 }
 
 func (s *sheet) underline(r image.Rectangle) {

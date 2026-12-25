@@ -29,6 +29,7 @@ const (
 	inFlower   = "In flower"
 	mostSeen   = "Most recorded"
 	onAndOff   = mostSeen + " at times, %s to %s"
+	fewMonths  = "Too few records in %s in some months: these are for the whole United Kingdom."
 	fewRecords = "Too few records in %s %s: these are for the whole United Kingdom."
 	pictureBy  = "Picture: %s, %s"
 	lastSeen   = "Last seen %s"
@@ -113,9 +114,9 @@ func joined(words []string) string {
 	return strings.Join(words, ", ")
 }
 
-// Said is a line in full with a Short one for where that is too long. Months,
-// for where even that is, are the months alone; empty where they would not do.
-type Said struct{ Full, Short, Months string }
+// Said is a line in full with a Short one for where that is too long and a
+// Least for where even that is; empty where nothing less would do.
+type Said struct{ Full, Short, Least string }
 
 // when is what is said of some months: "November to February", else "in
 // December" or "in December and February to April".
@@ -156,8 +157,8 @@ func why(s domain.Species, year domain.Season, m domain.Month) Said {
 		switch runs := peaks.Runs(); len(runs) {
 		case 1:
 		case 2:
-			said.Months = strings.TrimPrefix(when(peaks).Short, "in ")
-			said.Short = mostSeen + " " + said.Months
+			said.Least = strings.TrimPrefix(when(peaks).Short, "in ")
+			said.Short = mostSeen + " " + said.Least
 		default:
 			said.Short = fmt.Sprintf(onAndOff, monthShort(runs[0].First), monthShort(runs[len(runs)-1].Last))
 		}
@@ -176,5 +177,8 @@ func borrowed(year domain.Season, r domain.Region) Said {
 	if !strings.HasPrefix(at.Full, "in ") {
 		at = at.after("from")
 	}
-	return Said{Full: fmt.Sprintf(fewRecords, regionNames[r], at.Full), Short: fmt.Sprintf(fewRecords, regionNames[r], at.Short)}
+	return Said{
+		Full: fmt.Sprintf(fewRecords, regionNames[r], at.Full), Short: fmt.Sprintf(fewRecords, regionNames[r], at.Short),
+		Least: fmt.Sprintf(fewMonths, regionNames[r]),
+	}
 }

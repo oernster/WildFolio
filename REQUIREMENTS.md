@@ -20,8 +20,9 @@ narrowing down a sighting by what was seen, comparing species, a private journal
 written in by hand
 and the Wikipedia article of a species, as an application launched from AppLoad.
 
-Version 1 holds about 250 species. Building starts with 40 across all eight groups
-and grows once those are right on the tablet.
+Version 1 holds about five upright pages of each group, over 300 species, save reptiles
+and amphibians, which have few kinds. Building starts with 40 across all eight groups
+and grows in batches, each looked at on the tablet before the next.
 
 Won't this time (later versions):
 
@@ -134,7 +135,7 @@ The sources, measured on 2026-12-22:
 | ID | Assumption | Checked by | Confirm by |
 |---|---|---|---|
 | A-1 | Photographs of species are clear enough on the panel to tell them apart | The user, on the tablet | The first build shown on the tablet |
-| A-2 | Most species have sentences on Wikipedia for at least a size, a colour and a habitat | The maintainer, on the first 40 species | Before the list grows past 40 |
+| A-2 | Most species have sentences on Wikipedia for at least a size, a colour and a habitat | The maintainer, on each batch of species | With each batch |
 | A-3 | An application holding its pictures starts within NFR-START-001 | A timing run on the tablet | The first build shown on the tablet |
 
 ## 3. Requirements
@@ -210,6 +211,7 @@ then WildFolio shall use the United Kingdom's figure for that month and say so o
 the species' page.
 Acceptance: the page says "Too few records in Wales in December: these are for the
 whole United Kingdom."
+Where naming the months would not fit, it says "in some months".
 
 #### Species
 
@@ -605,7 +607,8 @@ On the maintainer's computer, by the packing command:
   CC BY-SA or if its maker is not stated, then the packing command shall stop and name
   the species. Camera data, which may give a place, is taken out.
 - **DATA-004 Names:** if GBIF does not match a name exactly as an accepted species,
-  then the packing command shall stop and name it.
+  then the packing command shall stop and name it. Where GBIF knows two of a name, the
+  list gives its author too.
 - **DATA-005 Checked by eye:** each species' picture and sentences are looked at by a
   person before the species enters the list, since a sentence can be word for word
   and still be wrong.

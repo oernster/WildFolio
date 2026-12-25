@@ -88,7 +88,8 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		}
 		red := domain.Choice{Question: domain.ColourKey, Answer: "red"}
 		identify("identify", domain.Birds, []int{at[other], at[third]}, red)
-		identify("identify-none", domain.Fungi, nil, domain.Choice{Question: domain.ColourKey, Answer: "blue"})
+		green := domain.Choice{Question: domain.ColourKey, Answer: "green"}
+		identify("identify-none", domain.Fungi, nil, domain.Choice{Question: "shape", Answer: "bracket"}, green)
 		add("compare", p.Compare(application.CompareTitle, d.Compare([]int{at[bird], at[other]})))
 		add("compare-three", p.Compare(application.CompareTitle, d.Compare([]int{at[bird], at[other], at[third]})))
 

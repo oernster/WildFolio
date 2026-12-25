@@ -25,10 +25,12 @@ type Told struct {
 }
 
 // Entry is one species as the list has it: what the guide holds about it that
-// no source is asked for. Lives is the sentence its habitats come from;
+// no source is asked for. Author is who named it, given where GBIF knows two of
+// its scientific name; Lives is the sentence its habitats come from;
 // Picture names a file to use in place of the article's own.
 type Entry struct {
 	Name, Scientific string
+	Author           string
 	Key              int
 	Peers            string
 	Also             []string
@@ -52,6 +54,9 @@ func sentences(told []Told) []string {
 	}
 	return out
 }
+
+// asked is the name GBIF is asked to match.
+func (e Entry) asked() string { return strings.TrimSpace(e.Scientific + " " + e.Author) }
 
 // answered are the sentences that may answer a question.
 func (e Entry) answered() []Told { return slices.Concat(e.Opening, e.Looks) }
@@ -96,6 +101,8 @@ func (e *Entry) told(word, rest string) (err error) {
 	switch word {
 	case "scientific":
 		e.Scientific = rest
+	case "author":
+		e.Author = rest
 	case "key":
 		e.Key, err = strconv.Atoi(rest)
 	case "peers":

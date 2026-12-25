@@ -364,8 +364,8 @@ func (s *sheet) whole(said application.Said, room, most, px int, st canvas.Style
 	if holds(said.Full) {
 		return said.Full
 	}
-	if said.Months != "" && !holds(said.Short) {
-		return said.Months
+	if said.Least != "" && !holds(said.Short) {
+		return said.Least
 	}
 	return said.Short
 }
