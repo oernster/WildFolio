@@ -39,7 +39,7 @@ func (p *Painter) Identify(a Asked) Drawn {
 	at := s.g.Identify
 	other := s.g.HeadButton(layout.OtherWidth)
 	s.head(application.Asking(a.Group), a.Group, other.Min.X)
-	s.button(other, otherLabel, false, Go, layout.NavIdentify)
+	s.Button(other, otherLabel, false, Go, layout.NavIdentify)
 	end := s.questions(at.Questions, a.Questions)
 	matches := at.Matches
 	if at.Below {
@@ -60,7 +60,7 @@ func (s *sheet) questions(r image.Rectangle, asked []application.Asked) int {
 	const baseline = 46
 	y, n := r.Min.Y, 0
 	for _, q := range asked {
-		s.line(q.Heading, image.Pt(r.Min.X, y+baseline), r.Dx(), layout.HeadPx, canvas.SerifBold)
+		s.Words(q.Heading, image.Pt(r.Min.X, y+baseline), r.Dx(), layout.HeadPx, canvas.SerifBold)
 		y += layout.AskHead
 		x := r.Min.X
 		for _, o := range q.Options {
@@ -68,7 +68,7 @@ func (s *sheet) questions(r image.Rectangle, asked []application.Asked) int {
 			if x+w > r.Max.X {
 				x, y = r.Min.X, y+layout.ChipStep
 			}
-			s.button(screens.Rect(x, y, w, layout.ChipHeight), o.Label, o.On, Option, n)
+			s.Button(screens.Rect(x, y, w, layout.ChipHeight), o.Label, o.On, Option, n)
 			x += w + layout.ChipGap
 			n++
 		}
@@ -81,12 +81,12 @@ func (s *sheet) questions(r image.Rectangle, asked []application.Asked) int {
 func (s *sheet) matches(r image.Rectangle, a Asked) {
 	const baseline = 46
 	bar := s.g.Identify.Buttons
-	s.line(application.MatchesTitle, image.Pt(r.Min.X, r.Min.Y+baseline), r.Dx(), layout.HeadPx, canvas.SerifBold)
+	s.Words(application.MatchesTitle, image.Pt(r.Min.X, r.Min.Y+baseline), r.Dx(), layout.HeadPx, canvas.SerifBold)
 	r.Min.Y += layout.MatchHead
 	if len(a.Matches) == 0 {
-		y := s.block(application.NoMatch, image.Pt(r.Min.X, r.Min.Y+baseline), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.SansBold)
-		s.block(application.NotEvery, image.Pt(r.Min.X, y), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.Sans)
-		s.button(bar, application.ClearLast, true, ClearLast, 0)
+		y := s.Block(application.NoMatch, image.Pt(r.Min.X, r.Min.Y+baseline), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.SansBold)
+		s.Block(application.NotEvery, image.Pt(r.Min.X, y), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.Sans)
+		s.Button(bar, application.ClearLast, true, ClearLast, 0)
 		return
 	}
 	if len(a.Matches) > 1 {
@@ -105,20 +105,20 @@ func (s *sheet) matches(r image.Rectangle, a Asked) {
 	if pages > 1 {
 		for i, points := range []int{-1, 1} {
 			to := page + points
-			s.arrow(screens.Rect(x+i*(bar.Dy()+apart), bar.Min.Y, bar.Dy(), bar.Dy()), points, to >= 0 && to < pages, Turn, to)
+			s.Arrow(screens.Rect(x+i*(bar.Dy()+apart), bar.Min.Y, bar.Dy(), bar.Dy()), points, to >= 0 && to < pages, Turn, to)
 		}
 		x += 2 * (bar.Dy() + apart)
 	}
 	clearBox := image.Rect(bar.Max.X-clearW, bar.Min.Y, bar.Max.X, bar.Max.Y)
 	if a.Chosen || len(a.Marked) > 0 {
-		s.button(clearBox, clearLabel, false, Clear, 0)
+		s.Button(clearBox, clearLabel, false, Clear, 0)
 	}
 	if n := len(a.Marked); n > 1 {
 		label := twoLabel
 		if n == domain.MostCompared {
 			label = threeLabel
 		}
-		s.button(image.Rect(x, bar.Min.Y, clearBox.Min.X-apart, bar.Max.Y), label, true, Compare, 0)
+		s.Button(image.Rect(x, bar.Min.Y, clearBox.Min.X-apart, bar.Max.Y), label, true, Compare, 0)
 	}
 }
 
@@ -136,7 +136,7 @@ func (s *sheet) match(r image.Rectangle, m application.Match, marked, markable b
 	s.picture(m.Key, pic, false)
 	x := pic.Max.X + apart
 	s.name(m.Name, image.Pt(x, r.Min.Y+nameY), right-x, 1)
-	s.block(m.Reason, image.Pt(x, r.Min.Y+reasonY), right-x, layout.Close, 2, layout.ReadPx, canvas.Sans)
+	s.Block(m.Reason, image.Pt(x, r.Min.Y+reasonY), right-x, layout.Close, 2, layout.ReadPx, canvas.Sans)
 	if markable {
 		box := screens.Rect(r.Max.X-layout.MatchMark, r.Min.Y+boxTop, layout.MatchMark, layout.MatchMark)
 		if marked {
@@ -145,10 +145,10 @@ func (s *sheet) match(r image.Rectangle, m application.Match, marked, markable b
 		} else {
 			screens.Boxed(s.Canvas, box, screens.ButtonEdge)
 		}
-		s.spot(image.Rect(right, r.Min.Y, r.Max.X, r.Max.Y), Mark, m.At)
+		s.Spot(image.Rect(right, r.Min.Y, r.Max.X, r.Max.Y), Mark, m.At)
 	}
 	s.underline(r)
-	s.spot(image.Rect(r.Min.X, r.Min.Y, right, r.Max.Y), Species, m.At)
+	s.Spot(image.Rect(r.Min.X, r.Min.Y, right, r.Max.Y), Species, m.At)
 }
 
 // Compare draws two or three species side by side (FR-028), what is told of
@@ -164,7 +164,7 @@ func (p *Painter) Compare(title string, of []application.Compared) Drawn {
 	s := p.sheet()
 	group := of[0].Group
 	s.head(title, group, s.g.Back().Min.X)
-	s.button(s.g.Back(), screens.BackLabel, false, Back, 0)
+	s.Button(s.g.Back(), screens.BackLabel, false, Back, 0)
 	w := (s.g.Room() - (len(of)-1)*apart) / len(of)
 	tall := min(w*5/8, (s.g.NavRule-layout.BodyTop)/share)
 	x := func(i int) int { return layout.Margin + i*(w+apart) }
@@ -172,7 +172,7 @@ func (p *Painter) Compare(title string, of []application.Compared) Drawn {
 	told := func(step, px int, st canvas.Style, words func(c application.Compared) string) {
 		next := y
 		for i, c := range of {
-			next = max(next, s.block(words(c), image.Pt(x(i), y), w, step, most, px, st))
+			next = max(next, s.Block(words(c), image.Pt(x(i), y), w, step, most, px, st))
 		}
 		y = next
 	}
@@ -184,7 +184,7 @@ func (p *Painter) Compare(title string, of []application.Compared) Drawn {
 	told(layout.Close, layout.ReadPx, canvas.SerifItalic, func(c application.Compared) string { return c.Scientific })
 	y -= layout.ReadPx / 2
 	for i, c := range of {
-		s.spot(image.Rect(x(i), layout.BodyTop, x(i)+w, y), Species, c.At)
+		s.Spot(image.Rect(x(i), layout.BodyTop, x(i)+w, y), Species, c.At)
 		s.bars(screens.Rect(x(i), y, w, yearTall), c.Item)
 	}
 	y += yearTall + yearDrop - layout.ReadPx/2
@@ -199,7 +199,7 @@ func (p *Painter) Compare(title string, of []application.Compared) Drawn {
 		s.warn(application.NotFood, image.Pt(layout.Margin, s.g.Identify.WarnY), s.g.Room(), s.g.Identify.WarnLines)
 	}
 	if y-layout.Close-layout.AskGap > foot {
-		s.cut = append(s.cut, title)
+		s.Cut = append(s.Cut, title)
 	}
 	return s.done(layout.NavIdentify, application.GuessCredit)
 }

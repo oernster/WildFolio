@@ -91,7 +91,7 @@ func (s *sheet) choices(n *application.Notebook, l Look) image.Rectangle {
 		}
 		f := s.open(tall)
 		r := f.row(2 * layout.Step)
-		s.block(howToSelect, r.Min.Add(image.Pt(0, layout.ReadPx)), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.Sans)
+		s.Block(howToSelect, r.Min.Add(image.Pt(0, layout.ReadPx)), r.Dx(), layout.Step, 2, layout.ReadPx, canvas.Sans)
 		if n.Pastes() {
 			s.across(f.row(rowTall), choice{forgetLabel, false, Forget, 0})
 		}
@@ -148,7 +148,7 @@ func cells(r image.Rectangle, n int) []image.Rectangle {
 // across draws choices side by side, filling r.
 func (s *sheet) across(r image.Rectangle, of ...choice) {
 	for i, b := range cells(r, len(of)) {
-		s.button(b, of[i].label, of[i].on, of[i].act, of[i].at)
+		s.Button(b, of[i].label, of[i].on, of[i].act, of[i].at)
 	}
 }
 
@@ -156,7 +156,7 @@ func (s *sheet) across(r image.Rectangle, of ...choice) {
 // answers the colours to draw on it in.
 func (s *sheet) ground(r image.Rectangle, on bool, act Act, at int) (ink.Hue, canvas.Style) {
 	const edge = 2
-	s.spot(r, act, at)
+	s.Spot(r, act, at)
 	if on {
 		s.Fill(r, theme.Black)
 		return ink.White, canvas.SansBold
@@ -186,7 +186,7 @@ func (s *sheet) pens(f *filling, t application.Tools) {
 			if s.StyledWidth(penNames[pen], px, style) > r.Dx()-panelGap {
 				px = small
 			}
-			s.fits(penNames[pen], r.Dx()-panelGap, 1, px, style)
+			s.Fit(penNames[pen], r.Dx()-panelGap, 1, px, style)
 			s.StyledText(penNames[pen], (r.Min.X+r.Max.X)/2, r.Min.Y+nameY, px, style, col, canvas.Middle)
 		}
 	}
@@ -209,7 +209,7 @@ func (s *sheet) hues(f *filling, t application.Tools) {
 	const side, down, nameUp, thick, edge = 92, 14, 14, 8, 2
 	_, _, chosen := t.Draws()
 	for i, r := range cells(f.row(hueTall), int(ink.Hues)) {
-		s.spot(r, PickHue, i)
+		s.Spot(r, PickHue, i)
 		style := canvas.Sans
 		if ink.Hue(i) == chosen {
 			style = canvas.SansBold
@@ -234,8 +234,8 @@ func (s *sheet) layers(n *application.Notebook) image.Rectangle {
 		if p.Layers[i].Hidden {
 			label = showLabel
 		}
-		s.button(image.Rect(r.Min.X, r.Min.Y, r.Max.X-hide-panelGap, r.Max.Y), application.LayerName(i), i == p.On, OnLayer, i)
-		s.button(image.Rect(r.Max.X-hide, r.Min.Y, r.Max.X, r.Max.Y), label, false, HideLayer, i)
+		s.Button(image.Rect(r.Min.X, r.Min.Y, r.Max.X-hide-panelGap, r.Max.Y), application.LayerName(i), i == p.On, OnLayer, i)
+		s.Button(image.Rect(r.Max.X-hide, r.Min.Y, r.Max.X, r.Max.Y), label, false, HideLayer, i)
 	}
 	does := func(of ...application.LayerDoes) {
 		row := cells(f.row(rowTall), len(of))
@@ -251,7 +251,7 @@ func (s *sheet) layers(n *application.Notebook) image.Rectangle {
 // offer draws a button, grey and doing nothing when it cannot be done.
 func (s *sheet) offer(r image.Rectangle, label string, can bool, act Act, at int) {
 	if can {
-		s.button(r, label, false, act, at)
+		s.Button(r, label, false, act, at)
 		return
 	}
 	s.Panel(r, 0, screens.ButtonEdge, nil, theme.Idle)

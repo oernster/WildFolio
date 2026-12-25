@@ -27,6 +27,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"remarkablepro-common/infrastructure/answers"
 	"remarkablepro-common/infrastructure/atomic"
 	"remarkablepro-common/infrastructure/pace"
 	"remarkablepro-common/infrastructure/picture"
@@ -40,7 +41,7 @@ import (
 
 const (
 	target  = "internal/infrastructure/guide"
-	answers = "build/sources"
+	kept    = "build/sources"
 	lists   = "species"
 	credits = "SOURCES.md"
 	// most is more than the Plant Atlas's file holds.
@@ -63,11 +64,11 @@ func main() {
 func run(ctx context.Context, title string) error {
 	paced := pace.New(http.DefaultTransport, rules, pace.SystemClock{}, wildfolio.Agent())
 	client := func(kind string) *http.Client {
-		return &http.Client{Transport: sources.Cached{Folder: answers, Next: paced.Client(kind).Transport}}
+		return &http.Client{Transport: answers.Kept{Folder: kept, Next: paced.Client(kind).Transport}}
 	}
 	wiki := wikipedia.New(client(wikipedia.Kind), wikipedia.API, log.Default())
 	if title != "" {
-		return sources.Tell(ctx, os.Stdout, wiki, title)
+		return wikipedia.Tell(ctx, os.Stdout, wiki, title)
 	}
 	plants, err := plantMonths(ctx, client(""))
 	if err != nil {

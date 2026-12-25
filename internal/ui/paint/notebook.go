@@ -65,7 +65,7 @@ func (p *Painter) Notebook(n *application.Notebook, l Look) Drawn {
 
 // NotebookPart draws part of it again on a frame drawn before (FR-051).
 func (p *Painter) NotebookPart(frame *image.RGBA, n *application.Notebook, l Look, part image.Rectangle) Drawn {
-	s := &sheet{Canvas: canvas.Over(p.fonts, frame.SubImage(part).(*image.RGBA)), p: p, g: p.g}
+	s := p.on(canvas.Over(p.fonts, frame.SubImage(part).(*image.RGBA)))
 	s.Fill(part, theme.White)
 	s.page(n, l)
 	s.bar(n, l)
@@ -77,11 +77,11 @@ func (p *Painter) NotebookPart(frame *image.RGBA, n *application.Notebook, l Loo
 		s.warn(note, r.Min.Add(image.Pt(inside, base)), r.Dx()-inside-inside, 1)
 	}
 	if Pastes(n, l) {
-		s.button(p.g.Notebook.Paste, "Paste", false, PasteInk, 0)
+		s.Button(p.g.Notebook.Paste, "Paste", false, PasteInk, 0)
 	}
 	d := Drawn{Frame: frame}
 	d.Panel = s.panel(n, l)
-	d.Spots, d.Cut = s.spots, s.cut
+	d.Spots, d.Cut = s.Spots, s.Cut
 	return d
 }
 
@@ -97,7 +97,7 @@ func (s *sheet) page(n *application.Notebook, l Look) {
 		on.Canvas = canvas.Over(s.p.fonts, s.Img.SubImage(area).(*image.RGBA))
 		on.paper(n.Page().Paper, n.Title, l)
 		on.written(n, l)
-		s.cut = on.cut
+		s.Cut = on.Cut
 	}
 	s.selected(n, l)
 }
@@ -165,7 +165,7 @@ func (s *sheet) paper(p ink.Paper, title string, l Look) {
 	x, y := at(left, titleY)
 	px := int(titlePx * g.Scale)
 	if s.shows(image.Rect(x, y-px, s.g.Right(), y+px/2)) {
-		s.line(title, image.Pt(x, y), s.g.Room(), px, canvas.SerifBold)
+		s.Words(title, image.Pt(x, y), s.g.Room(), px, canvas.SerifBold)
 	}
 }
 
@@ -203,7 +203,7 @@ func (s *sheet) bar(n *application.Notebook, l Look) {
 	for i, r := range cells {
 		leads := (i != layout.BarUndo || n.CanUndo()) && (i != layout.BarRedo || n.CanRedo())
 		if leads {
-			s.spot(r, barActs[i], i)
+			s.Spot(r, barActs[i], i)
 		}
 		if !s.shows(r) {
 			continue
@@ -222,7 +222,7 @@ func (s *sheet) bar(n *application.Notebook, l Look) {
 
 // caption draws a word in the middle of room.
 func (s *sheet) caption(word string, at image.Point, room int, st canvas.Style, col color.Color) {
-	s.fits(word, room, 1, layout.CaptionPx, st)
+	s.Fit(word, room, 1, layout.CaptionPx, st)
 	s.StyledText(word, at.X, at.Y, layout.CaptionPx, st, col, canvas.Middle)
 }
 
@@ -252,10 +252,10 @@ func (s *sheet) bookFoot(n *application.Notebook, l Look) {
 		return b
 	}
 	wide := func(words string) int { return s.StyledWidth(words, layout.ReadPx, canvas.Sans) }
-	s.arrow(next(r.Dy()), -1, at > 0, Turn, at-1)
+	s.Arrow(next(r.Dy()), -1, at > 0, Turn, at-1)
 	label := next(wide(n.Where()))
-	s.line(n.Where(), image.Pt(label.Min.X, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), label.Dx()+1, layout.ReadPx, canvas.Sans)
-	s.arrow(next(r.Dy()), 1, at < pages-1, Turn, at+1)
+	s.Words(n.Where(), image.Pt(label.Min.X, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), label.Dx()+1, layout.ReadPx, canvas.Sans)
+	s.Arrow(next(r.Dy()), 1, at < pages-1, Turn, at+1)
 	offered := []choice{{"Add page", false, AddPage, 0}, {"Remove page", false, RemovePage, 0}}
 	if g.Lower > 0 {
 		half := "Lower half"
@@ -265,13 +265,13 @@ func (s *sheet) bookFoot(n *application.Notebook, l Look) {
 		offered = append(offered, choice{half, false, Half, 0})
 	}
 	for _, c := range offered {
-		s.button(next(s.StyledWidth(c.label, layout.ReadPx, canvas.SansBold)+inside+inside), c.label, c.on, c.act, c.at)
+		s.Button(next(s.StyledWidth(c.label, layout.ReadPx, canvas.SansBold)+inside+inside), c.label, c.on, c.act, c.at)
 	}
 	if x-buttonApart > r.Max.X {
-		s.cut = append(s.cut, n.Where())
+		s.Cut = append(s.Cut, n.Where())
 	}
 	screens.MenuControl(s.Canvas, s.g.MenuControl)
-	s.spot(s.g.MenuControl, Menu, 0)
+	s.Spot(s.g.MenuControl, Menu, 0)
 }
 
 // sampled is a wave of a pen through the middle of r, for its choice.

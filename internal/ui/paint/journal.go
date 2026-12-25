@@ -33,9 +33,9 @@ func (p *Painter) Journal(j application.Journal, page int, note string) Drawn {
 	copies := add.Add(image.Pt(-copyWidth-buttonApart, 0))
 	copies.Max.X = copies.Min.X + copyWidth
 	s.head(journalTitle, "", copies.Min.X)
-	s.button(add, addLabel, true, Add, 0)
+	s.Button(add, addLabel, true, Add, 0)
 	if len(j.Rows) > 0 {
-		s.button(copies, copyLabel, false, Copy, 0)
+		s.Button(copies, copyLabel, false, Copy, 0)
 	}
 	at := image.Pt(layout.Margin, layout.SummaryY)
 	if note == "" {
@@ -44,10 +44,10 @@ func (p *Painter) Journal(j application.Journal, page int, note string) Drawn {
 	if note != "" {
 		s.warn(note, at, s.g.Room(), 1)
 	} else {
-		s.line(j.Summary, at, s.g.Room(), layout.ReadPx, canvas.Sans)
+		s.Words(j.Summary, at, s.g.Room(), layout.ReadPx, canvas.Sans)
 	}
 	if len(j.Rows) == 0 {
-		s.line(application.EmptyJournal, at.Add(image.Pt(0, 2*layout.Step)), s.g.Room(), layout.ReadPx, canvas.Sans)
+		s.Words(application.EmptyJournal, at.Add(image.Pt(0, 2*layout.Step)), s.g.Room(), layout.ReadPx, canvas.Sans)
 	}
 	page, pages := held(page, len(j.Rows), len(s.g.Entries))
 	from, to := screens.OnPage(len(j.Rows), len(s.g.Entries), page)
@@ -64,8 +64,8 @@ func (s *sheet) entry(r image.Rectangle, row application.JournalRow, at int) {
 	if row.Known {
 		s.sign(row.Group, screens.Rect(r.Min.X, r.Min.Y+(r.Dy()-signSide)/2, signSide, signSide))
 	}
-	s.line(row.Title, r.Min.Add(image.Pt(textX, titleY)), r.Dx()-textX, layout.HeadPx, canvas.SerifBold)
-	end := s.line(row.Under, r.Min.Add(image.Pt(textX, underY)), r.Dx()-textX, layout.ReadPx, canvas.Sans)
+	s.Words(row.Title, r.Min.Add(image.Pt(textX, titleY)), r.Dx()-textX, layout.HeadPx, canvas.SerifBold)
+	end := s.Words(row.Under, r.Min.Add(image.Pt(textX, underY)), r.Dx()-textX, layout.ReadPx, canvas.Sans)
 	const apart, inkTop, inkFoot, countMost = 60, 72, 10, 320
 	x := end + apart
 	for f, strokes := range row.Ink {
@@ -78,7 +78,7 @@ func (s *sheet) entry(r image.Rectangle, row application.JournalRow, at int) {
 		}
 	}
 	s.underline(r)
-	s.spot(r, Entry, at)
+	s.Spot(r, Entry, at)
 }
 
 // dateParts are the controls of a sighting's date.
@@ -138,8 +138,8 @@ func (s *sheet) field(i int, label, value string) image.Rectangle {
 	const apart = 24
 	r := s.g.Fields[i]
 	at := r.Min.Add(image.Pt(0, layout.HeadPx))
-	at.X = s.line(label, at, r.Dx(), layout.ReadPx, canvas.SansBold) + apart
-	s.line(value, at, r.Max.X-at.X, layout.ReadPx, canvas.Sans)
+	at.X = s.Words(label, at, r.Dx(), layout.ReadPx, canvas.SansBold) + apart
+	s.Words(value, at, r.Max.X-at.X, layout.ReadPx, canvas.Sans)
 	return under(r)
 }
 
@@ -154,7 +154,7 @@ type choice struct {
 // buttons draws choices w wide from the left of r.
 func (s *sheet) buttons(r image.Rectangle, w int, of ...choice) {
 	for i, c := range of {
-		s.button(screens.Rect(r.Min.X+i*(w+buttonApart), r.Min.Y, w, r.Dy()), c.label, c.on, c.act, c.at)
+		s.Button(screens.Rect(r.Min.X+i*(w+buttonApart), r.Min.Y, w, r.Dy()), c.label, c.on, c.act, c.at)
 	}
 }
 
@@ -163,9 +163,9 @@ func (s *sheet) steppers(r image.Rectangle) {
 	const name, step = 220, 510
 	for i, part := range dateParts {
 		back := screens.Rect(r.Min.X+i*step, r.Min.Y, r.Dy(), r.Dy())
-		s.arrow(back, -1, true, part.act, -1)
+		s.Arrow(back, -1, true, part.act, -1)
 		s.Text(part.label, back.Max.X+name/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx), layout.ReadPx, false, theme.Black, canvas.Middle)
-		s.arrow(back.Add(image.Pt(r.Dy()+name, 0)), 1, true, part.act, 1)
+		s.Arrow(back.Add(image.Pt(r.Dy()+name, 0)), 1, true, part.act, 1)
 	}
 }
 
@@ -177,7 +177,7 @@ func (p *Painter) Writing(title, written string, board []keys.Key) Drawn {
 	page := s.g.Page
 	screens.Boxed(s.Canvas, page, screens.ButtonEdge)
 	at := page.Min.Add(image.Pt(pad, pad+layout.ReadPx))
-	s.block(written+cursor, at, page.Dx()-pad-pad, layout.Step, (page.Dy()-pad-pad)/layout.Step, layout.ReadPx, canvas.Sans)
+	s.Block(written+cursor, at, page.Dx()-pad-pad, layout.Step, (page.Dy()-pad-pad)/layout.Step, layout.ReadPx, canvas.Sans)
 	s.board(board)
 	s.pageBar(0, 1, doneLabel)
 	return s.done(layout.NavJournal, "")

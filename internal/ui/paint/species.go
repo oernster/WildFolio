@@ -29,12 +29,12 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	s := p.sheet()
 	at := s.g.Species
 	s.names(pg.Item)
-	s.button(s.g.Back(), screens.BackLabel, false, Back, 0)
+	s.Button(s.g.Back(), screens.BackLabel, false, Back, 0)
 	s.picture(pg.Key, at.Picture, true)
-	s.block(pg.Credit, image.Pt(at.Picture.Min.X, at.CreditY), at.Picture.Dx(), layout.NoteStep, layout.CreditLines, layout.CreditPx, canvas.Sans)
+	s.Block(pg.Credit, image.Pt(at.Picture.Min.X, at.CreditY), at.Picture.Dx(), layout.NoteStep, layout.CreditLines, layout.CreditPx, canvas.Sans)
 
 	why := s.whole(pg.Why, at.Why.Room, at.Why.Lines, layout.ReadPx, canvas.SansBold)
-	next := s.block(why, at.Why.At, at.Why.Room, layout.Step, at.Why.Lines, layout.ReadPx, canvas.SansBold)
+	next := s.Block(why, at.Why.At, at.Why.Room, layout.Step, at.Why.Lines, layout.ReadPx, canvas.SansBold)
 	// What is below the reason moves up into the lines it left.
 	spare := at.Why.At.Y + at.Why.Lines*layout.Step - next
 	words := at.Text
@@ -46,13 +46,13 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	if says != "" {
 		s.warn(says, at.Places.At, at.Places.Room, at.Places.Lines)
 	} else {
-		s.block(pg.Places, at.Places.At, at.Places.Room, layout.Close, at.Places.Lines, layout.ReadPx, canvas.Sans)
+		s.Block(pg.Places, at.Places.At, at.Places.Room, layout.Close, at.Places.Lines, layout.ReadPx, canvas.Sans)
 	}
 	for i, b := range []struct {
 		label string
 		act   Act
 	}{{sawLabel, Saw}, {alikeLabel, Alike}, {readLabel, Read}} {
-		s.button(at.Buttons[i], b.label, i == 0, b.act, pg.At)
+		s.Button(at.Buttons[i], b.label, i == 0, b.act, pg.At)
 	}
 
 	if pg.Warning != "" {
@@ -62,7 +62,7 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	s.told(words, pg.Item)
 
 	left, right := at.Year.Bars.Min.X, at.Year.Bars.Max.X
-	s.line(yearTitle, image.Pt(left, at.YearY), right-left, layout.HeadPx, canvas.SerifBold)
+	s.Words(yearTitle, image.Pt(left, at.YearY), right-left, layout.HeadPx, canvas.SerifBold)
 	s.Text(pg.LastSeen, right, at.YearY, layout.ReadPx, false, theme.Black, canvas.End)
 	s.year(at.Year, pg.Item)
 	notes := application.YearNotes[:]
@@ -71,7 +71,7 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	}
 	y := at.NotesY
 	for _, n := range notes {
-		y = s.block(n, image.Pt(left, y), right-left, layout.NoteStep, at.BorrowedLines, layout.CreditPx, canvas.Sans)
+		y = s.Block(n, image.Pt(left, y), right-left, layout.NoteStep, at.BorrowedLines, layout.CreditPx, canvas.Sans)
 	}
 	return s.done(screens.NoControl, pg.Words)
 }
@@ -89,19 +89,19 @@ func (s *sheet) names(it application.Item) {
 	s.sign(it.Group, screens.Rect(layout.Margin, layout.SignTop, layout.SignSide, layout.SignSide))
 	name := s.StyledWidth(it.Name, layout.TitlePx, canvas.SerifBold)
 	if x+name+apart+s.StyledWidth(it.Scientific, layout.ReadPx, canvas.SerifItalic) <= right {
-		s.line(it.Name, image.Pt(x, wideY), right-x, layout.TitlePx, canvas.SerifBold)
-		s.line(it.Scientific, image.Pt(x+name+apart, wideY), right-x-name-apart, layout.ReadPx, canvas.SerifItalic)
+		s.Words(it.Name, image.Pt(x, wideY), right-x, layout.TitlePx, canvas.SerifBold)
+		s.Words(it.Scientific, image.Pt(x+name+apart, wideY), right-x-name-apart, layout.ReadPx, canvas.SerifItalic)
 	} else {
-		s.line(it.Name, image.Pt(x, upperY), right-x, layout.LeadPx, canvas.SerifBold)
-		s.line(it.Scientific, image.Pt(x, lowerY), right-x, layout.ReadPx, canvas.SerifItalic)
+		s.Words(it.Name, image.Pt(x, upperY), right-x, layout.LeadPx, canvas.SerifBold)
+		s.Words(it.Scientific, image.Pt(x, lowerY), right-x, layout.ReadPx, canvas.SerifItalic)
 	}
 	s.headRule()
 }
 
 // warn draws words that must be read, in the colour of notes.
 func (s *sheet) warn(words string, at image.Point, room, most int) {
-	s.fits(words, room, most, layout.ReadPx, canvas.SansBold)
-	for i, l := range s.wrapped(words, room, most, layout.ReadPx, canvas.SansBold) {
+	s.Fit(words, room, most, layout.ReadPx, canvas.SansBold)
+	for i, l := range s.Wrapped(words, room, most, layout.ReadPx, canvas.SansBold) {
 		screens.Note(s.Canvas, l, at.X, at.Y+i*layout.Close, room, canvas.Start)
 	}
 }
@@ -125,22 +125,22 @@ func (s *sheet) told(r image.Rectangle, it application.Item) {
 	need := above + below
 	looks := make([][]string, len(it.Looks))
 	for i, l := range it.Looks {
-		looks[i] = s.wrapped(l, room, s.g.Height, layout.ReadPx, canvas.Sans)
+		looks[i] = s.Wrapped(l, room, s.g.Height, layout.ReadPx, canvas.Sans)
 		need += len(looks[i])*layout.Close + between
 	}
 	most := min(openMost, max(openLeast, (r.Dy()-need)/layout.Close+1))
-	y := s.start(it.Opening, image.Pt(r.Min.X, r.Min.Y+layout.ReadPx), r.Dx(), layout.Close, most, layout.ReadPx, canvas.Sans)
+	y := s.Start(it.Opening, image.Pt(r.Min.X, r.Min.Y+layout.ReadPx), r.Dx(), layout.Close, most, layout.ReadPx, canvas.Sans)
 	y += above - layout.Close
-	s.line(lookTitle, image.Pt(r.Min.X, y), r.Dx(), layout.HeadPx, canvas.SerifBold)
+	s.Words(lookTitle, image.Pt(r.Min.X, y), r.Dx(), layout.HeadPx, canvas.SerifBold)
 	y += below
 	for i, lines := range looks {
 		if y+(len(lines)-1)*layout.Close > r.Max.Y {
-			s.cut = append(s.cut, it.Looks[i:]...)
+			s.Cut = append(s.Cut, it.Looks[i:]...)
 			return
 		}
 		s.Disc(float64(r.Min.X+dotX), float64(y-dotUp), dot, theme.Black)
 		for _, l := range lines {
-			s.line(l, image.Pt(r.Min.X+indent, y), room, layout.ReadPx, canvas.Sans)
+			s.Words(l, image.Pt(r.Min.X+indent, y), room, layout.ReadPx, canvas.Sans)
 			y += layout.Close
 		}
 		y += between
@@ -157,7 +157,7 @@ func (s *sheet) year(at layout.Year, it application.Item) {
 	at = at.Plant()
 	s.bars(at.Bars, it)
 	label := func(words string, r image.Rectangle) {
-		s.line(words, image.Pt(at.Label, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), layout.PlantLabel, layout.ReadPx, canvas.Sans)
+		s.Words(words, image.Pt(at.Label, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), layout.PlantLabel, layout.ReadPx, canvas.Sans)
 	}
 	label(yearLabel, at.Bars)
 	label(bloomLabel, at.Bloom)

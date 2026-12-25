@@ -20,6 +20,7 @@ import (
 	"testing"
 
 	"remarkablepro-common/domain/article"
+	"remarkablepro-common/infrastructure/wikipedia"
 
 	"wildfolio/internal/domain"
 	"wildfolio/testkit"
@@ -100,16 +101,6 @@ func (w wiki) At(context.Context, article.Topic, int64) (article.Article, error)
 	return w.Article, nil
 }
 
-// latest is a wiki asked for an article as it stands now.
-type latest struct{ wiki *wiki }
-
-func (l latest) Article(_ context.Context, t article.Topic) (article.Article, error) {
-	if t.Title != l.wiki.Name {
-		return article.Article{}, l.wiki.err
-	}
-	return l.wiki.Article, nil
-}
-
 func (w wiki) Picture(context.Context, string) (image.Image, error) { return w.img, w.err }
 
 // wide is a picture as wide as its room, in its own shape.
@@ -178,8 +169,8 @@ func TestWhatStopsASpecies(t *testing.T) {
 		"another key":        {func(_ *gbif, _ *wiki, e *Entry) { e.Key = 8 }, ErrName},
 		"a synonym":          {func(g *gbif, _ *wiki, _ *Entry) { g.match = strings.Replace(g.match, "ACCEPTED", "SYNONYM", 1) }, ErrName},
 		"a likely name":      {func(g *gbif, _ *wiki, _ *Entry) { g.match = strings.Replace(g.match, "EXACT", "FUZZY", 1) }, ErrName},
-		"another article":    {func(_ *gbif, w *wiki, _ *Entry) { w.Name = "Robin" }, ErrSentence},
-		"a changed sentence": {func(_ *gbif, w *wiki, _ *Entry) { w.Parts[1].Text = "It is red and brown." }, ErrSentence},
+		"another article":    {func(_ *gbif, w *wiki, _ *Entry) { w.Name = "Robin" }, wikipedia.ErrSentence},
+		"a changed sentence": {func(_ *gbif, w *wiki, _ *Entry) { w.Parts[1].Text = "It is red and brown." }, wikipedia.ErrSentence},
 		"no maker":           {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Author = "" }, ErrPicture},
 		"a closed licence":   {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Licence = "CC BY-NC 4.0" }, ErrPicture},
 		"no picture":         {func(_ *gbif, w *wiki, _ *Entry) { w.err = errors.New("gone") }, ErrPicture},
@@ -257,25 +248,6 @@ func TestAPictureIsCredited(t *testing.T) {
 	}
 }
 
-func TestAnArticleIsTold(t *testing.T) {
-	t.Parallel()
-	_, w := maker(t, newGBIF())
-	w.Revision = 5
-	w.Parts = append([]article.Part{{Heading: true, Text: "Looks"}, {}}, w.Parts...)
-	var out strings.Builder
-	if err := Tell(t.Context(), &out, latest{w}, w.Name); err != nil {
-		t.Fatal(err)
-	}
-	for _, want := range []string{"European robin @ 5\n", `by "Someone" under "CC BY 4.0"`, "== Looks\n0 It is small.\n1 It lives in gardens and woods.\n2 It is red: and brown.\n"} {
-		if !strings.Contains(out.String(), want) {
-			t.Errorf("%q is not in %q", want, out.String())
-		}
-	}
-	if w.err = errors.New("gone"); Tell(t.Context(), &out, latest{w}, "Another") == nil {
-		t.Error("an article that cannot be had was told")
-	}
-}
-
 func TestPeersAreCounted(t *testing.T) {
 	t.Parallel()
 	g := newGBIF()
@@ -329,34 +301,5 @@ func TestThePlantAtlas(t *testing.T) {
 		if _, err := ReadPlants(body, sum); !errors.Is(err, ErrPlants) {
 			t.Errorf("months %q: %v", months, err)
 		}
-	}
-}
-
-// An answer is asked for once; one that failed is asked for again.
-func TestAnswersAreKept(t *testing.T) {
-	t.Parallel()
-	asked, status := 0, http.StatusBadGateway
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		asked++
-		w.Header().Set("Content-Type", "text/plain")
-		w.WriteHeader(status)
-		fmt.Fprint(w, "words\nand more")
-	}))
-	t.Cleanup(srv.Close)
-	client := &http.Client{Transport: Cached{Folder: t.TempDir(), Next: http.DefaultTransport}}
-	for i, want := range []int{http.StatusBadGateway, http.StatusOK, http.StatusOK} {
-		resp, err := client.Get(srv.URL)
-		if err != nil {
-			t.Fatal(err)
-		}
-		body, _ := io.ReadAll(resp.Body)
-		resp.Body.Close()
-		if resp.StatusCode != want || string(body) != "words\nand more" || resp.Header.Get("Content-Type") != "text/plain" {
-			t.Errorf("answer %d: %d %q", i, resp.StatusCode, body)
-		}
-		status = http.StatusOK
-	}
-	if asked != 2 {
-		t.Errorf("asked %d times", asked)
 	}
 }

@@ -49,7 +49,7 @@ func (p *Painter) Find(title, typed string, items []application.Item, none strin
 func (s *sheet) board(board []keys.Key) {
 	keys.Draw(s.Canvas, board)
 	for i, k := range board {
-		s.spot(k.Box, Key, i)
+		s.Spot(k.Box, Key, i)
 	}
 }
 
@@ -76,10 +76,10 @@ func (s *sheet) species(r image.Rectangle, it application.Item) {
 	s.picture(it.Key, screens.Rect(r.Min.X, r.Min.Y+inset, pictureW, r.Dy()-inset-inset), false)
 	room := years.Min.X - r.Min.X - textX - inset
 	s.name(it.Name, r.Min.Add(image.Pt(textX, nameY)), room, 1)
-	s.line(it.Scientific, r.Min.Add(image.Pt(textX, latinY)), room, layout.ReadPx, canvas.SerifItalic)
+	s.Words(it.Scientific, r.Min.Add(image.Pt(textX, latinY)), room, layout.ReadPx, canvas.SerifItalic)
 	s.bars(years, it)
 	s.underline(r)
-	s.spot(r, Species, it.At)
+	s.Spot(r, Species, it.At)
 }
 
 // name draws a species' name in most lines of room, smaller when one line at
@@ -89,7 +89,7 @@ func (s *sheet) name(words string, at image.Point, room, most int) int {
 	if s.StyledWidth(words, px, canvas.SerifBold) > room {
 		px = layout.ReadPx
 	}
-	return s.block(words, at, room, layout.Step, most, px, canvas.SerifBold)
+	return s.Block(words, at, room, layout.Step, most, px, canvas.SerifBold)
 }
 
 func (s *sheet) underline(r image.Rectangle) {
@@ -102,7 +102,7 @@ func (p *Painter) Year(title string, months [domain.Year]application.MonthNames,
 	const pad, nameY = 24, 70
 	s := p.sheet()
 	s.head(title, "", s.g.Back().Min.X)
-	s.button(s.g.Back(), screens.BackLabel, false, Back, 0)
+	s.Button(s.g.Back(), screens.BackLabel, false, Back, 0)
 	for m, r := range s.g.Months {
 		edge := float64(listEdge)
 		if domain.Month(m) == from {
@@ -110,12 +110,12 @@ func (p *Painter) Year(title string, months [domain.Year]application.MonthNames,
 		}
 		s.Panel(r, 0, edge, theme.White, theme.Black)
 		at := r.Min.Add(image.Pt(pad, nameY))
-		s.line(months[m].Name, at, r.Dx()-pad-pad, layout.HeadPx, canvas.SerifBold)
+		s.Words(months[m].Name, at, r.Dx()-pad-pad, layout.HeadPx, canvas.SerifBold)
 		at.Y += layout.Step
 		for _, name := range months[m].Three {
 			at.Y = screens.Lines(s.Canvas, name, at.X, at.Y, layout.Step, r.Dx()-pad-pad, min(at.Y+layout.Step, r.Max.Y-pad), layout.ReadPx, canvas.Sans)
 		}
-		s.spot(r, OneMonth, m)
+		s.Spot(r, OneMonth, m)
 	}
 	return s.done(screens.NoControl, application.FrontCredit)
 }
@@ -124,7 +124,7 @@ func (p *Painter) Year(title string, months [domain.Year]application.MonthNames,
 func (s *sheet) tileName(r image.Rectangle, name string) image.Rectangle {
 	const up, pad, most = 30, 16, 2
 	s.Panel(r, 0, listEdge, theme.White, theme.Black)
-	lines := s.wrapped(name, r.Dx()-pad, most, layout.HeadPx, canvas.SerifBold)
+	lines := s.Wrapped(name, r.Dx()-pad, most, layout.HeadPx, canvas.SerifBold)
 	y := r.Max.Y - up - (len(lines)-1)*layout.Step
 	for i, l := range lines {
 		s.StyledText(l, r.Min.X+r.Dx()/2, y+i*layout.Step, layout.HeadPx, canvas.SerifBold, theme.Black, canvas.Middle)
@@ -141,7 +141,7 @@ func (p *Painter) Groups(title string) Drawn {
 		room := s.tileName(r, application.GroupName(g))
 		side := min(room.Dx(), room.Dy())
 		s.sign(g, screens.Rect(room.Min.X+(room.Dx()-side)/2, room.Min.Y+(room.Dy()-side)/2, side, side))
-		s.spot(r, Group, i)
+		s.Spot(r, Group, i)
 	}
 	return s.done(layout.NavIdentify, application.GuessCredit)
 }
@@ -156,7 +156,7 @@ func (p *Painter) Habitats(title string, of []application.Place) Drawn {
 		if of[i].Any {
 			s.picture(of[i].Key, room, false)
 		}
-		s.spot(r, Habitat, i)
+		s.Spot(r, Habitat, i)
 	}
 	return s.done(layout.NavHabitats, application.FrontCredit)
 }

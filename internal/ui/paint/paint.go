@@ -10,10 +10,10 @@ import (
 
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
-	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/spots"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -87,11 +87,7 @@ const (
 )
 
 // Spot is a place on a frame that answers a tap.
-type Spot struct {
-	Box image.Rectangle
-	Act Act
-	At  int
-}
+type Spot = spots.Spot[Act]
 
 // Drawn is a frame with the places on it that answer. Cut are the words that
 // had to be shortened to fit; only what a reader wrote may be among them. Panel
@@ -184,19 +180,17 @@ func (p *Painter) Lay(v story.View) screens.StoryLayout { return p.reader.LaySto
 
 // Article draws a page of an article laid out by Lay (FR-020).
 func (p *Painter) Article(r reading.Reading, l screens.StoryLayout, page int) Drawn {
-	s := &sheet{Canvas: reader.Page(p.reader, p.g.Reader, p.fonts, r, l, page, ""), p: p, g: p.g}
-	s.turns(page, l.Pages())
+	s := p.on(reader.Page(p.reader, p.g.Reader, p.fonts, r, l, page, ""))
+	s.Turns(s.g.Reader, page, l.Pages(), Back, Turn)
 	return s.done(screens.NoControl, "")
 }
 
 // sheet is a frame being drawn.
 type sheet struct {
-	canvas.Canvas
-	p     *Painter
-	g     layout.Geometry
-	spots []Spot
-	cut   []string
-	hung  []hung
+	spots.Sheet[Act]
+	p    *Painter
+	g    layout.Geometry
+	hung []hung
 }
 
 // hung is a picture's place on a sheet.
@@ -206,12 +200,13 @@ type hung struct {
 	left bool
 }
 
-func (p *Painter) sheet() *sheet {
-	return &sheet{Canvas: canvas.NewWhite(p.fonts, p.g.Width, p.g.Height), p: p, g: p.g}
+// on is a sheet over a canvas.
+func (p *Painter) on(c canvas.Canvas) *sheet {
+	return &sheet{Sheet: spots.Sheet[Act]{Canvas: c}, p: p, g: p.g}
 }
 
-func (s *sheet) spot(box image.Rectangle, act Act, at int) {
-	s.spots = append(s.spots, Spot{box, act, at})
+func (p *Painter) sheet() *sheet {
+	return p.on(canvas.NewWhite(p.fonts, p.g.Width, p.g.Height))
 }
 
 // done draws the foot, marked being the control that led here, with credit
@@ -221,68 +216,14 @@ func (s *sheet) done(marked int, credit string) Drawn {
 	s.hang()
 	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
 	foot := screens.Foot{Labels: navLabels, Sign: footSign, Left: layout.Margin, Top: s.g.NavY, Menu: s.g.MenuControl}
-	s.p.screens.Foot(s.Canvas, foot, marked)
-	for i, r := range s.p.screens.FootCells(foot, marked) {
-		s.spot(r, Go, i)
-	}
-	s.spot(s.g.MenuControl, Menu, 0)
-	s.line(credit, image.Pt(layout.Margin, s.g.CreditY), s.g.Room(), layout.CreditPx, canvas.Sans)
-	return Drawn{Frame: s.Img, Spots: s.spots, Cut: s.cut}
-}
-
-// line draws a line cut to room and answers where it ends.
-func (s *sheet) line(words string, at image.Point, room, px int, st canvas.Style) int {
-	fitted := text.FitWords(words, s.StyledFits(room, px, st))
-	if fitted != words {
-		s.cut = append(s.cut, words)
-	}
-	return s.StyledText(fitted, at.X, at.Y, px, st, theme.Black, canvas.Start)
-}
-
-// block draws words in most lines of room; it answers the next baseline.
-func (s *sheet) block(words string, at image.Point, room, step, most, px int, st canvas.Style) int {
-	s.fits(words, room, most, px, st)
-	return s.start(words, at, room, step, most, px, st)
-}
-
-// start draws as much of words as most lines hold, for words whose rest is
-// told elsewhere.
-func (s *sheet) start(words string, at image.Point, room, step, most, px int, st canvas.Style) int {
-	return screens.Lines(s.Canvas, words, at.X, at.Y, step, room, at.Y+(most-1)*step, px, st)
-}
-
-// fits reports whether most lines of room hold words, which are cut if not.
-func (s *sheet) fits(words string, room, most, px int, st canvas.Style) bool {
-	whole := len(s.wrapped(words, room, most+1, px, st)) <= most
-	if !whole {
-		s.cut = append(s.cut, words)
-	}
-	return whole
+	s.Foot(s.p.screens, foot, marked, Go, Menu)
+	s.Words(credit, image.Pt(layout.Margin, s.g.CreditY), s.g.Room(), layout.CreditPx, canvas.Sans)
+	return Drawn{Frame: s.Img, Spots: s.Spots, Cut: s.Cut}
 }
 
 // rule draws a line across or down the page.
 func (s *sheet) rule(r layout.Rule) {
 	s.Fill(image.Rect(r.From.X, r.From.Y, max(r.To.X, r.From.X+r.Width), max(r.To.Y, r.From.Y+r.Width)), theme.Black)
-}
-
-// button draws a button that asks for act; on is one that stands out.
-func (s *sheet) button(r image.Rectangle, label string, on bool, act Act, at int) {
-	const inside = 10 // from a button's edge to its label
-	s.fits(label, r.Dx()-inside-inside, 1, layout.ReadPx, canvas.SansBold)
-	if on {
-		screens.ButtonOn(s.Canvas, r, label, layout.ReadPx)
-	} else {
-		screens.Button(s.Canvas, r, label, layout.ReadPx)
-	}
-	s.spot(r, act, at)
-}
-
-// arrow draws an arrow that asks for act; one that leads nowhere is grey.
-func (s *sheet) arrow(r image.Rectangle, points int, leads bool, act Act, at int) {
-	screens.Arrow(s.Canvas, r, float64(points), leads)
-	if leads {
-		s.spot(r, act, at)
-	}
 }
 
 // head draws the head of a page: the sign of a group, else none, with a title
@@ -293,7 +234,7 @@ func (s *sheet) head(title string, group domain.Group, right int) {
 		s.sign(group, screens.Rect(x, layout.SignTop, layout.SignSide, layout.SignSide))
 		x += layout.SignRoom
 	}
-	s.line(title, image.Pt(x, layout.TitleY), right-x, layout.LeadPx, canvas.SerifBold)
+	s.Words(title, image.Pt(x, layout.TitleY), right-x, layout.LeadPx, canvas.SerifBold)
 	s.headRule()
 }
 
@@ -301,22 +242,10 @@ func (s *sheet) headRule() {
 	s.rule(layout.Rule{From: image.Pt(layout.Margin, layout.HeadRule), To: image.Pt(s.g.Right(), layout.HeadRule), Width: 3})
 }
 
-// turns answers the buttons that turn pages.
-func (s *sheet) turns(page, pages int) {
-	bar := s.g.Reader
-	s.spot(bar.StoryBack, Back, 0)
-	if page > 0 {
-		s.spot(bar.StoryPrev, Turn, page-1)
-	}
-	if page < pages-1 {
-		s.spot(bar.StoryNext, Turn, page+1)
-	}
-}
-
 // pageBar draws the buttons that turn pages, the way back worded back.
 func (s *sheet) pageBar(page, pages int, back string) {
 	s.p.reader.PageBar(s.Canvas, page, pages, back)
-	s.turns(page, pages)
+	s.Turns(s.g.Reader, page, pages, Back, Turn)
 }
 
 // held is page, else the last of those n entries take at per a page.
@@ -360,7 +289,7 @@ func (s *sheet) show(img image.Image, r image.Rectangle, left bool) {
 
 // whole is what is said as fully as most lines of room hold.
 func (s *sheet) whole(said application.Said, room, most, px int, st canvas.Style) string {
-	holds := func(words string) bool { return len(s.wrapped(words, room, most+1, px, st)) <= most }
+	holds := func(words string) bool { return len(s.Wrapped(words, room, most+1, px, st)) <= most }
 	if holds(said.Full) {
 		return said.Full
 	}
@@ -368,8 +297,4 @@ func (s *sheet) whole(said application.Said, room, most, px int, st canvas.Style
 		return said.Least
 	}
 	return said.Short
-}
-
-func (s *sheet) wrapped(words string, room, most, px int, st canvas.Style) []string {
-	return screens.Wrapped(s.Canvas, words, room, most, px, st)
 }

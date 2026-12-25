@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/spots"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -43,17 +44,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 // spot is the place drawn at a pixel. The controls along the foot and the menu
 // answer a little beyond their edges too.
 func (a *App) spot(at image.Point) (paint.Spot, bool) {
-	for _, s := range a.spots {
-		if at.In(s.Box) {
-			return s, true
-		}
-	}
-	for _, s := range a.spots {
-		if (s.Act == paint.Go || s.Act == paint.Menu) && screens.MenuHit(s.Box, at) {
-			return s, true
-		}
-	}
-	return paint.Spot{}, false
+	return spots.Hit(a.spots, at, func(act paint.Act) bool { return act == paint.Go || act == paint.Menu })
 }
 
 // answer does what a tap asks.

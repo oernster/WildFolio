@@ -92,7 +92,7 @@ func (s *sheet) selected(n *application.Notebook, l Look) {
 	area.Disc(float64(x), float64(y), gripRound, theme.Black)
 	area.Disc(float64(x), float64(y), gripRound-gripEdge, theme.White)
 	area.buttons(row, selectWide, selectActs...)
-	s.spots, s.cut = area.spots, area.cut
+	s.Spots, s.Cut = area.Spots, area.Cut
 }
 
 // Pastes reports whether the Paste button shows: something is copied, the pen

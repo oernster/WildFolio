@@ -11,15 +11,13 @@ import (
 	"strings"
 
 	"remarkablepro-common/domain/article"
+	"remarkablepro-common/infrastructure/wikipedia"
 
 	"wildfolio/internal/domain"
 )
 
 // What stops the guide being made.
 var (
-	// ErrSentence is a sentence that is not in the article's revision word for
-	// word (DATA-002).
-	ErrSentence = errors.New("a sentence is not in the article")
 	// ErrPicture is a picture that may not be passed on (DATA-003).
 	ErrPicture = errors.New("the picture cannot be used")
 	// ErrEating is a sentence about eating something people pick (FR-022).
@@ -84,7 +82,7 @@ func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
 		return Made{}, err
 	}
 	if a.Name != e.Article {
-		return Made{}, fmt.Errorf("%w: revision %d is of %q", ErrSentence, e.Revision, a.Name)
+		return Made{}, fmt.Errorf("%w: revision %d is of %q", wikipedia.ErrSentence, e.Revision, a.Name)
 	}
 	if err := holds(a, e); err != nil {
 		return Made{}, err
@@ -124,10 +122,10 @@ func TellsOfEating(sentence string) bool {
 
 // holds checks an entry's sentences against its article.
 func holds(a article.Article, e Entry) error {
+	if err := wikipedia.Holds(a, e.Sentences()); err != nil {
+		return err
+	}
 	for _, s := range e.Sentences() {
-		if !slices.ContainsFunc(a.Parts, func(p article.Part) bool { return strings.Contains(p.Text, s) }) {
-			return fmt.Errorf("%w: %q", ErrSentence, s)
-		}
 		if e.Group.Picked() && TellsOfEating(s) {
 			return fmt.Errorf("%w: %q", ErrEating, s)
 		}

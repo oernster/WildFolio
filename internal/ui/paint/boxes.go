@@ -17,16 +17,16 @@ import (
 // buttons and what is in it (FR-069).
 func (s *sheet) box(f domain.Field, sighting domain.Sighting) {
 	b := s.g.Boxes[f]
-	s.line(application.FieldNames[f], b.Label, b.Type.Min.X-buttonApart-b.Label.X, layout.ReadPx, canvas.SansBold)
-	s.button(b.Type, "Type", false, TypeIn, int(f))
-	s.button(b.Clear, "Clear", false, ClearIn, int(f))
+	s.Words(application.FieldNames[f], b.Label, b.Type.Min.X-buttonApart-b.Label.X, layout.ReadPx, canvas.SansBold)
+	s.Button(b.Type, "Type", false, TypeIn, int(f))
+	s.Button(b.Clear, "Clear", false, ClearIn, int(f))
 	screens.Boxed(s.Canvas, b.Area, screens.ButtonEdge)
 	s.filled(f, sighting, b.Area)
 }
 
 // Jotted draws part of a field's box again on a frame drawn before (FR-069).
 func (p *Painter) Jotted(frame *image.RGBA, f domain.Field, sighting domain.Sighting, part image.Rectangle) {
-	s := &sheet{Canvas: canvas.Over(p.fonts, frame), p: p, g: p.g}
+	s := p.on(canvas.Over(p.fonts, frame))
 	s.filled(f, sighting, part)
 }
 
@@ -46,7 +46,7 @@ func (s *sheet) filled(f domain.Field, sighting domain.Sighting, part image.Rect
 	if f == domain.CountField {
 		px = layout.LeadPx
 	}
-	lines := in.wrapped(sighting.Typed(f), right-left, most, px, canvas.Sans)
+	lines := in.Wrapped(sighting.Typed(f), right-left, most, px, canvas.Sans)
 	for i, words := range lines {
 		in.StyledText(words, left, foot-wordsUp-(len(lines)-1-i)*layout.Step, px, canvas.Sans, theme.Black, canvas.Start)
 	}
