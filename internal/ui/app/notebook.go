@@ -22,8 +22,6 @@ type Screen interface {
 	ShowPart(frame *image.RGBA, part image.Rectangle) error
 	// Quick asks for the refresh ink needs, else for the one colours do.
 	Quick(on bool) error
-	// Refresh clears the marks left where ink was taken away.
-	Refresh() error
 	// Write has the pen's movements go to Pens, else its taps to Taps; while
 	// it is on, taps of two or three fingers go to Hands.
 	Write(on bool)
@@ -36,9 +34,14 @@ const (
 	stillFor = time.Second / 2
 	// saveAfter is from the first change to its being saved (FR-064).
 	saveAfter = 3 * time.Second
-	// cleanAfter is how long the pen rests before the marks left are cleared:
-	// the screen flashes and AppLoad waits, so never while writing.
-	cleanAfter = time.Second
+	// settleFor is how long the screen is left to finish what was taken off it:
+	// the pen moves 300 times a second and asked for as often, bits of ink stayed
+	// (seen on the tablet).
+	settleFor = 120 * time.Millisecond
+	// darkFor is how long ink is left to finish turning black before it is taken
+	// off: of a loop, what was drawn up to 150 ms before left a faint line and
+	// drawing the page over it again did not clear that (seen on the tablet).
+	darkFor = 250 * time.Millisecond
 
 	undoFingers = 2
 	redoFingers = 3
@@ -58,9 +61,9 @@ type open struct {
 
 	pressing bool             // the pen is tapping rather than writing
 	down     bool             // the pen is on the glass
-	busy     bool             // something was done since the last wait to clean began
-	worn     bool             // something was taken off the screen since it was cleaned
-	clean    <-chan time.Time // until it may be cleaned
+	takes    bool             // it takes ink off where it was, rather than drawing
+	held     ink.Box          // what it took since the screen was last told
+	settling <-chan time.Time // until the screen is told again
 	still    <-chan time.Time // until the pen has been held still
 	due      <-chan time.Time // until the next save
 	saving   chan error       // answers the save under way; nil when none is
@@ -93,7 +96,6 @@ func (a *App) showing(d paint.Drawn) {
 	b := a.book
 	b.frame, b.panel, b.marks, b.layout = d.Frame, d.Panel, b.marked(), a.d.Screen.Layout()
 	b.around = a.painter().Around(b.n, b.look)
-	b.worn = b.quick // another screen or page was here
 	a.changed()
 	if !b.quick {
 		b.quick = true
@@ -107,12 +109,13 @@ func (a *App) refresh(quick bool) {
 	}
 }
 
-// waits are what a notebook waits for; none without one.
-func (a *App) waits() (still, due, clean <-chan time.Time, saving <-chan error) {
-	if b := a.book; b != nil {
-		return b.still, b.due, b.clean, b.saving
+// waiting is the notebook whose waits are on; one that waits for nothing when
+// none is open.
+func (a *App) waiting() *open {
+	if a.book != nil {
+		return a.book
 	}
-	return nil, nil, nil, nil
+	return &open{}
 }
 
 // pen takes a movement of the pen with all that wait behind it, then redraws
@@ -133,7 +136,11 @@ func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
 			}
 		}
 		if !b.pressing {
+			circled := b.n.Loop() != nil
 			box = box.With(b.moves(p))
+			if circled && b.n.Loop() == nil {
+				b.settling = a.d.After(darkFor)
+			}
 		} else if p.Phase == surface.Up {
 			b.pressing = false
 			a.redraw(box)
@@ -146,9 +153,27 @@ func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
 			more = false
 		}
 	}
-	a.redraw(box)
+	if b.held = b.held.With(box); !b.takes || b.settling == nil {
+		a.settle()
+	}
 	a.changed()
 	return false
+}
+
+// settle shows what the pen changed since it was last shown. After ink is taken
+// off, the screen is left alone for a while.
+func (a *App) settle() {
+	b := a.book
+	box := b.held
+	b.held, b.settling = ink.Box{}, nil
+	a.redraw(box)
+	if b.takes && !box.Empty() {
+		wait := settleFor
+		if b.n.Dragging() {
+			wait = darkFor // it takes off what it drew the time before
+		}
+		b.settling = a.d.After(wait)
+	}
 }
 
 // presses reports whether the pen put down at p is on a button rather than on
@@ -171,11 +196,10 @@ func (b *open) geometry() layout.Notebook { return layout.For(b.layout).Notebook
 // moves gives the notebook a movement of the pen.
 func (b *open) moves(p surface.Pen) ink.Box {
 	at := b.geometry().OnPage(p.At, b.look.Lower)
-	_, draws := b.n.Drawing()
+	_, drew := b.n.Drawing()
 	defer func() {
-		if _, still := b.n.Drawing(); !draws && !still {
-			b.worn = true // it rubs out, circles or drags
-		}
+		_, draws := b.n.Drawing()
+		b.takes = !drew && !draws && b.n.Loop() == nil
 	}()
 	switch p.Phase {
 	case surface.Down:
@@ -209,7 +233,6 @@ func (a *App) redraw(box ink.Box) {
 			a.part(b.geometry().Note)
 		}
 		if now.pastes != b.marks.pastes {
-			b.worn = true
 			a.part(b.geometry().Paste)
 		}
 		if now.where != b.marks.where {
@@ -237,10 +260,6 @@ func (a *App) part(r image.Rectangle) {
 // changed sets the waits that what was just done calls for.
 func (a *App) changed() {
 	b := a.book
-	b.busy = true
-	if b.worn && b.clean == nil {
-		b.busy, b.clean = false, a.d.After(cleanAfter)
-	}
 	if b.n.Stirred() {
 		b.still = a.d.After(stillFor)
 	}
@@ -249,26 +268,10 @@ func (a *App) changed() {
 	}
 }
 
-// cleaned clears the marks left on the screen, once nothing has been done for a
-// while.
-func (a *App) cleaned() {
-	b := a.book
-	b.clean = nil
-	if b.busy || b.down {
-		b.busy, b.clean = false, a.d.After(cleanAfter)
-		return
-	}
-	b.worn = false
-	if err := a.d.Screen.Refresh(); err != nil {
-		a.d.Log.Printf("clearing the screen: %v", err)
-	}
-}
-
 // held straightens what the pen has drawn, held still long enough.
 func (a *App) held() {
 	a.book.still = nil
 	if box := a.book.n.Still(); !box.Empty() {
-		a.book.worn = true
 		a.redraw(box)
 	}
 }
@@ -287,7 +290,6 @@ func (a *App) hand(fingers int) {
 	default:
 		return
 	}
-	b.worn = true
 	a.changed()
 }
 

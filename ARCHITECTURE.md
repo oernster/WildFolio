@@ -132,8 +132,13 @@ cannot be read, then every pen writes as if pressed half way.
 A change is saved three seconds later beside the loop, else as the page or the
 notebook is left. Undo keeps whole books; they share the strokes they have in common.
 
-The ultra fast mode leaves marks where something was taken away. The loop notes that it
-was. Once nothing has been done for a second it asks AppLoad for a full refresh.
+The ultra fast mode left bits of ink behind when it was told of every movement. Ink
+being taken off is told to the screen a few times a second rather than at every
+movement, so that each spot is left to finish turning white. The eraser answers where it
+passed rather than where ink was: the screen can still show a trace of ink that has gone. Ink
+taken off within 150 ms of being drawn left a faint line that drawing the page again did
+not clear, so a loop and what is dragged stay longer first. No full refresh is asked for:
+with one, rubbing out left faint marks that it does not leave without.
 
 While the notebook is open the pen writes and AppLoad is in its ultra fast mode. A
 question or the menu gives the pen back its taps until it closes.

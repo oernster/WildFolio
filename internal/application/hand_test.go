@@ -81,6 +81,11 @@ func TestDraggingWhatIsSelected(t *testing.T) {
 	if draws(n, at(200, 100), at(203, 100)); len(n.past) != past {
 		t.Error("a touch moved it")
 	}
+	n.Down(at(200, 100), surface.Plain)
+	drags := n.Dragging()
+	if n.Up(); !drags || n.Dragging() {
+		t.Error("it is not dragged just while the pen is down")
+	}
 	box := draws(n, at(200, 100), at(240, 150), at(250, 400))
 	if a, _ := ends(n); !hits(a, 150, 400) || len(n.past) != past+1 || box.Y1 < 400 {
 		t.Errorf("moved to %v in %v", a, box)

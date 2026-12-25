@@ -17,7 +17,7 @@ import (
 )
 
 // waits are those a notebook makes, each over when the test says so.
-type waits struct{ still, save, clean chan time.Time }
+type waits struct{ still, save, settle, dark chan time.Time }
 
 func (w waits) after(d time.Duration) <-chan time.Time {
 	switch d {
@@ -25,8 +25,10 @@ func (w waits) after(d time.Duration) <-chan time.Time {
 		return w.still
 	case saveAfter:
 		return w.save
-	case cleanAfter:
-		return w.clean
+	case settleFor:
+		return w.settle
+	case darkFor:
+		return w.dark
 	}
 	return time.After(d)
 }
@@ -35,7 +37,7 @@ const written = "notebook Winter moth, 22 December 2026, Page 1 of 1, "
 
 // writing is a new sighting of the winter moth with its notebook open.
 func writing(t *testing.T) (*rig, waits) {
-	r, w := newRig(t), waits{make(chan time.Time), make(chan time.Time), make(chan time.Time)}
+	r, w := newRig(t), waits{make(chan time.Time), make(chan time.Time), make(chan time.Time), make(chan time.Time)}
 	r.after = w.after
 	r.start()
 	r.sees(firstPage)

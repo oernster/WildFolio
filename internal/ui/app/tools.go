@@ -49,7 +49,6 @@ func (a *App) quickly(s paint.Spot) (done bool) {
 		return true // the screen that says so stays
 	}
 	if done {
-		a.book.worn = true
 		a.changed()
 	}
 	return done
@@ -95,7 +94,6 @@ func (a *App) retooled() {
 	a.part(image.Rect(0, 0, b.frame.Rect.Max.X, g.Area.Min.Y))
 	a.part(shut.Union(b.panel))
 	a.redraw(ink.Box{})
-	b.worn = true
 }
 
 // inks does what changes only the ink.

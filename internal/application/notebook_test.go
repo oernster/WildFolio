@@ -173,6 +173,13 @@ func TestTheEraser(t *testing.T) {
 	if draws(n, at(900, 900), at(950, 900)); len(n.past) != past {
 		t.Error("rubbing clean paper is a change")
 	}
+	n.Down(at(900, 900), surface.Plain)
+	moved, lifted := n.Moved(at(950, 900), surface.Plain), n.Up()
+	for _, box := range []ink.Box{moved, lifted} {
+		if !box.Has(at(900, 900)) || !box.Has(at(950, 900)) {
+			t.Errorf("rubbing clean paper has %v drawn again", box)
+		}
+	}
 	n.with(func(t *Tools) { t.Tool = Writes })
 	n.Down(at(150, 300), surface.Nib{Rubber: true})
 	if n.Up(); count(n) != 4 {

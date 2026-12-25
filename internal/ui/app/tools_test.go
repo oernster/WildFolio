@@ -14,38 +14,96 @@ import (
 	"wildfolio/internal/ui/paint"
 )
 
-// quietFor is long enough to see that nothing waits.
-const quietFor = 50 * time.Millisecond
+// FR-067: the rubber moving on does not have the screen told again before it has
+// settled; then it is told of all that was rubbed out at once.
+func TestRubbingLetsTheScreenSettle(t *testing.T) {
+	t.Parallel()
+	const from, to, step, y = 300, 900, 4, 600
+	r, w := writing(t)
+	r.line(y)
+	r.does(paint.Tool, layout.BarEraser)
+	r.settled()
+	r.onPage()
+	at := func(phase surface.Phase, x int) {
+		r.screen.Pen(surface.Pen{Phase: phase, At: image.Pt(x, y), Nib: surface.Plain})
+	}
+	at(surface.Down, from)
+	r.settled()
+	for x := from; x < to; x += step {
+		at(surface.Moved, x)
+		r.settled()
+	}
+	at(surface.Up, to)
+	r.settled()
+	r.does(paint.Tool, layout.BarEraser) // taken only once the lift has been
+	if n := len(r.onPage()); n != 1 {
+		t.Errorf("the screen was told %d times before it settled", n)
+	}
+	w.settle <- time.Time{}
+	var told []image.Rectangle
+	commonkit.Eventually(t, "the screen told of the rest", func() bool { told = append(told, r.onPage()...); return len(told) > 0 })
+	if p := told[0]; p.Min.X > from || p.Max.X < to-step {
+		t.Errorf("told of %v alone", p)
+	}
+}
 
-// FR-067: the marks left where ink was rubbed out are cleared once the pen has
-// rested; writing leaves none.
-func TestMarksAreCleared(t *testing.T) {
+// onPage are the parts of the page shown since it was last asked.
+func (r *rig) onPage() (out []image.Rectangle) {
+	area := layout.Portrait.Notebook.Area
+	for _, p := range r.screen.Parts() {
+		if p.In(area) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// FR-067: a loop is left to finish turning black before it is taken away; so is
+// what is dragged, each time it is drawn.
+func TestInkTurnsBlackBeforeItGoes(t *testing.T) {
 	t.Parallel()
 	r, w := writing(t)
 	r.line(600)
-	r.settled()
+	r.does(paint.Tool, layout.BarSelect)
+	round := func() {
+		r.stroke(image.Pt(250, 500), image.Pt(950, 500), image.Pt(950, 700), image.Pt(250, 700), image.Pt(250, 510))
+	}
+	round()
+	r.does(paint.Tool, layout.BarSelect) // taken only once the lift has been
+	loop := image.Rect(250, 500, 950, 700)
+	for _, p := range r.onPage() {
+		if loop.In(p) {
+			t.Fatalf("%v is taken away as the pen lifts", p)
+		}
+	}
+	w.dark <- time.Time{}
+	commonkit.Eventually(t, "the loop taken away", func() bool {
+		for _, p := range r.onPage() {
+			if loop.In(p) {
+				return true
+			}
+		}
+		return false
+	})
+
+	round() // the tap let go of what the first took
+	w.dark <- time.Time{}
+	w.settle <- time.Time{} // the wait after the loop went
+	at := func(phase surface.Phase, y int) {
+		r.screen.Pen(surface.Pen{Phase: phase, At: image.Pt(600, y), Nib: surface.Plain})
+		r.settled()
+	}
+	const from, to, step = 600, 800, 20
+	at(surface.Down, from)
+	for y := from + step; y < to; y += step {
+		at(surface.Moved, y)
+	}
 	select {
-	case w.clean <- time.Time{}:
-		t.Error("the screen is cleaned while writing")
-	case <-time.After(quietFor):
+	case w.settle <- time.Time{}:
+		t.Error("what is dragged waits no longer than the rubber")
+	case w.dark <- time.Time{}:
 	}
-	r.does(paint.Tool, layout.BarEraser)
-	r.stroke(image.Pt(600, 500), image.Pt(600, 700))
-	r.settled()
-	r.screen.Pen(surface.Pen{Phase: surface.Down, At: image.Pt(600, 900), Nib: surface.Plain})
-	r.settled()
-	for range 2 {
-		w.clean <- time.Time{}
-	}
-	if n := r.screen.Refreshes(); n != 0 {
-		t.Errorf("cleaned %d times with the pen down", n)
-	}
-	r.screen.Pen(surface.Pen{Phase: surface.Up, At: image.Pt(600, 900), Nib: surface.Plain})
-	r.settled()
-	for range 2 {
-		w.clean <- time.Time{}
-	}
-	commonkit.Eventually(t, "the screen cleaned", func() bool { return r.screen.Refreshes() == 1 })
+	commonkit.Eventually(t, "the drag shown", func() bool { return len(r.onPage()) > 0 })
 }
 
 // NFR-INK-003: a tool taken up draws the tools and its choices, never the page.

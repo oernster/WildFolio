@@ -88,8 +88,8 @@ or overlaps with any tool's choices open.
 finding each place to tap as the painter answers it: every control, going back, a
 turn on each screen, an article fetched, kept, late or refused, faults beside the
 loop and in drawing. Its pen writes, rubs out, circles, is held still and taps the
-tools; ink is saved by itself, on leaving and as the window closes; marks are cleared once the
-pen rests. It counts the requests: none before an article is asked for.
+tools; ink is saved by itself, on leaving and as the window closes; the
+screen is left to settle while the rubber moves. It counts the requests: none before an article is asked for.
 
 `tests/fit` lays out every page of the real guide: each species, month, list and
 comparison and the answers to each question, for all five regions in both layouts.

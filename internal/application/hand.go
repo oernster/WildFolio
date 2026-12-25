@@ -65,6 +65,7 @@ type hand struct {
 	loops  bool        // far enough for a loop
 	set    bool        // the stroke has become a shape
 	gone   ink.Box     // where a rubber took ink
+	passed ink.Box     // where it has been
 
 	rest    ink.Point // where the pen was last found to have moved on
 	stirred bool
@@ -164,6 +165,7 @@ func (n *Notebook) Up() ink.Box {
 		if !h.gone.Empty() {
 			n.did(h.before, h.gone)
 		}
+		return h.gone.With(h.passed)
 	case dragging:
 		if h.strays {
 			n.did(h.before, ink.Covered(h.selected).With(n.chosen()))
@@ -174,15 +176,19 @@ func (n *Notebook) Up() ink.Box {
 	return ink.Box{}
 }
 
-// rub rubs out from where the pen was to p.
+// rub rubs out from where the pen was to p. It answers where the rubber passed
+// even with no ink there: the screen can still show a trace of what was, which
+// goes only when that place is drawn again (seen on the tablet).
 func (n *Notebook) rub(p ink.Point) ink.Box {
 	h := &n.hand
-	page, gone := n.Page().Rubbed(h.last, p, reaches[n.Tools().Rubber])
-	h.last, h.gone = p, h.gone.With(gone)
+	reach := reaches[n.Tools().Rubber]
+	page, gone := n.Page().Rubbed(h.last, p, reach)
+	passed := ink.Around([]ink.Point{h.last, p}).Grown(reach)
+	h.last, h.gone, h.passed = p, h.gone.With(gone), h.passed.With(passed)
 	if !gone.Empty() {
 		n.book = n.book.With(page)
 	}
-	return gone
+	return gone.With(passed)
 }
 
 // circled ends a loop: it selects what is inside, else rubs that out. A tap
@@ -268,6 +274,9 @@ func (n *Notebook) Drawing() (ink.Stroke, bool) {
 	pen, _, hue := n.Tools().Draws()
 	return ink.Drawn(pen, hue, n.hand.line), true
 }
+
+// Dragging reports whether the pen is dragging what is selected.
+func (n *Notebook) Dragging() bool { return n.hand.does == dragging }
 
 func (n *Notebook) Loop() []ink.Point {
 	if n.hand.does != circling {

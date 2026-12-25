@@ -491,10 +491,15 @@ and remove its notebook with it.
 Acceptance: the button of the question reads "Remove it with its 2 written pages".
 
 **FR-067 No marks left behind** (Must)
-When ink, a box or a tool's choices have been taken off the screen and nothing has
-been done for a second, WildFolio shall ask AppLoad for a full refresh, never with the
-pen down. Writing alone asks for none.
-Acceptance: after rubbing out a word one refresh is asked for, after writing one none.
+While ink is rubbed out, WildFolio shall tell the screen of it at most once in 120 ms.
+Ink just drawn stays 250 ms before it is taken away, so a loop goes that long after the
+pen lifts and what is dragged is shown at most that often. The eraser has every place it passes drawn again, ink there or not, then all
+of them once more as the pen lifts. WildFolio shall never ask AppLoad for a full
+refresh. Decision: none is needed. Rubbing out left faint marks with one and a clean
+page without (seen on the tablet).
+Acceptance: a rubber moved 150 times in 100 ms has the screen told once, then once more.
+Rubbing clean paper has that paper drawn again. A loop still shows as the pen lifts and
+is gone 250 ms later.
 
 **FR-068 Fingers beside the pen** (Must)
 While a notebook is open, WildFolio shall take a finger's tap on any button, even with
