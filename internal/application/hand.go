@@ -265,8 +265,7 @@ func (n *Notebook) drag(p ink.Point) ink.Box {
 	return was.With(n.chosen())
 }
 
-// Drawing is the stroke the pen is drawing; Loop is the one it is circling
-// with, nil when it is not.
+// Drawing is the stroke the pen is drawing; false when it is not.
 func (n *Notebook) Drawing() (ink.Stroke, bool) {
 	if n.hand.does != drawing {
 		return ink.Stroke{}, false
@@ -278,6 +277,7 @@ func (n *Notebook) Drawing() (ink.Stroke, bool) {
 // Dragging reports whether the pen is dragging what is selected.
 func (n *Notebook) Dragging() bool { return n.hand.does == dragging }
 
+// Loop is the line it is circling with, nil when it is not.
 func (n *Notebook) Loop() []ink.Point {
 	if n.hand.does != circling {
 		return nil

@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"wildfolio/internal/domain"
+	"wildfolio/internal/domain/ink"
 	"wildfolio/testkit"
 )
 
@@ -15,8 +16,8 @@ func TestTheJournal(t *testing.T) {
 	k := newKit()
 	yesterday := k.NewSighting(testkit.Robin)
 	yesterday.Date = yesterday.Date.AddDays(-1)
-	unsure := k.NewSighting(-1).Counting(2)
-	unsure.Sure = false
+	unsure := k.NewSighting(-1)
+	unsure.Count, unsure.Sure = 3, false
 	for _, s := range []domain.Sighting{k.NewSighting(testkit.Robin), yesterday, unsure} {
 		if note, saved := k.Save(s); !saved || note != NoteSaved {
 			t.Fatalf("saving says %q", note)
@@ -41,7 +42,8 @@ func TestChangingAndRemovingASighting(t *testing.T) {
 	k := newKit()
 	k.Save(k.NewSighting(testkit.Robin))
 	s := k.Journal().Rows[0].Sighting
-	if _, saved := k.Save(s.Counting(4)); !saved || len(k.Journal().Rows) != 1 || k.Journal().Rows[0].Count != 5 {
+	s.Count = 5
+	if _, saved := k.Save(s); !saved || len(k.Journal().Rows) != 1 || k.Journal().Rows[0].Count != 5 {
 		t.Errorf("after a change: %+v", k.Journal().Rows)
 	}
 	if got := RemoveQuestion(s); got != "Remove Robin, 22 December 2026?" {
@@ -113,6 +115,15 @@ func TestACopyOfTheJournal(t *testing.T) {
 	if k.Copy(true); !slices.Equal(k.table.Rows[2], append(want, "the pond")) {
 		t.Errorf("with places the copy is %v", k.table.Rows)
 	}
+	line := []ink.Stroke{ink.Drawn(ink.Ballpoint, ink.Black, []ink.Point{{X: 10, Y: 20, W: 4}})}
+	k.Save(k.Journal().Rows[1].Written(domain.CountField, line).Written(domain.PlaceField, line))
+	want[4] = ByHand
+	if k.Copy(true); !slices.Equal(k.table.Rows[2], append(want, ByHand)) {
+		t.Errorf("written by hand the copy is %v", k.table.Rows)
+	}
+	if row := k.Journal().Rows[1]; row.Under != "22 December 2026" {
+		t.Errorf("a number written by hand reads %q", row.Under)
+	}
 	k.table.Err = errFull
 	if note := k.Copy(false); note != NoteNotCopied || !k.log.Says(errFull.Error()) {
 		t.Errorf("a copy that failed says %q", note)
@@ -126,6 +137,15 @@ func TestTyping(t *testing.T) {
 	}
 	if got := Written("By th", "e", false); got != "By the" {
 		t.Errorf("a note goes on %q", got)
+	}
+	for _, c := range []struct {
+		was, types string
+		deletes    bool
+		want       string
+	}{{"", "3", false, "3"}, {"3", "0", false, "30"}, {"", "0", false, ""}, {"999", "9", false, "999"}, {"3", "x", false, "3"}, {"3", "", true, ""}} {
+		if got := Counted(c.was, c.types, c.deletes); got != c.want {
+			t.Errorf("%q and %q count as %q", c.was, c.types, got)
+		}
 	}
 	if got := Sought("rob", "", true); got != "ro" {
 		t.Errorf("the search is %q", got)

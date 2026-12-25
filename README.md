@@ -46,7 +46,9 @@ likes to know what is about at this time of year.
 - **Identify** asks what you saw, then lists what agrees and why. Two or three can
   be compared side by side.
 - **Journal** keeps what you saw, when and how many, with a place and a note of
-  your own if you want them. It can be saved as a CSV file.
+  your own if you want them. Write the number and the place
+  [with the pen](cmd/screenshot/testdata/wildfolio-sighting-portrait.png) or type them.
+  It can be saved as a CSV file.
 - **Write with the pen** on pages of their own for each sighting: nine pens in ten
   colours, erasers, undo, up to five layers and four kinds of paper. Circle ink to
   move, resize, turn, copy or cut it; hold the pen still to straighten a line or shape.
@@ -60,7 +62,8 @@ likes to know what is about at this time of year.
   amphibians, invertebrates, flowers, trees and shrubs, fungi and the seashore.
 - It never says where a species has been found: no place finer than a nation is
   in the app or in this repository.
-- It does not turn handwriting into typed text. Your pages are not in the CSV file.
+- It does not turn handwriting into typed text. Your pages are not in the CSV file; a
+  number or a place written by hand says "written by hand" there.
 - It has no camera, no account and no AI. Your journal never leaves the tablet.
   The only requests it makes are for an article you ask to read. Each names the
   app, its version and this page, as Wikipedia asks.

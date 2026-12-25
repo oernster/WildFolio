@@ -53,10 +53,10 @@ const (
 	Day                      // how many days on
 	MonthOn                  // how many months on
 	YearOn                   // how many years on
-	Count                    // how many more
+	TypeIn                   // the field to type in
+	ClearIn                  // the field to empty
 	Certain                  // the sighting is sure
 	Unsure                   // it is not
-	Place                    // type a place
 	Note                     // type a note
 	Write                    // write with the pen
 	Save                     // the sighting

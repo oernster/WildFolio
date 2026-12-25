@@ -25,18 +25,18 @@ const (
 	Sure     = "Sure"
 	NotSure  = "Not sure"
 
-	seenForm   = "%s, %d seen"
+	ByHand     = "written by hand" // of a field, in a copy
+	seenForm   = ", %d seen"
 	notSure    = ", not sure"
 	speciesOne = "1 species named"
 	speciesAll = "%d species named"
 	removeForm = "Remove %s, %s?"
 )
 
-// FieldNames are a sighting's words.
-const (
-	PlaceField = "Place"
-	NoteField  = "Note"
-)
+// FieldNames are what the fields of a sighting are called; NoteField is its note.
+var FieldNames = [domain.Fields]string{domain.CountField: "Number seen", domain.PlaceField: "Place"}
+
+const NoteField = "Note"
 
 // Sightings are the journal as it is kept.
 type Sightings = []domain.Sighting
@@ -77,7 +77,10 @@ func (d *Desk) Journal() Journal {
 		j.Note = NoteNotRead
 	}
 	for _, s := range d.sightings {
-		row := JournalRow{Sighting: s, Title: NameOf(s), Under: fmt.Sprintf(seenForm, s.Date.Format(LongDate), s.Count)}
+		row := JournalRow{Sighting: s, Title: NameOf(s), Under: s.Date.Format(LongDate)}
+		if s.Count > 0 {
+			row.Under += fmt.Sprintf(seenForm, s.Count)
+		}
 		if !s.Sure {
 			row.Under += notSure
 		}
@@ -177,9 +180,9 @@ func (d *Desk) Copy(withPlaces bool) (note string) {
 		if s.Sure {
 			certainty = Sure
 		}
-		row := []string{s.Date.Format(dateColumn), NameOf(s), s.Scientific, key, strconv.Itoa(s.Count), certainty, s.Note}
+		row := []string{s.Date.Format(dateColumn), NameOf(s), s.Scientific, key, told(s, domain.CountField), certainty, s.Note}
 		if withPlaces {
-			row = append(row, s.Place)
+			row = append(row, told(s, domain.PlaceField))
 		}
 		rows = append(rows, row)
 	}
@@ -189,6 +192,24 @@ func (d *Desk) Copy(withPlaces bool) (note string) {
 		return NoteNotCopied
 	}
 	return fmt.Sprintf(NoteCopied, path)
+}
+
+// told is a field of a sighting in a copy, which holds no ink.
+func told(s domain.Sighting, f domain.Field) string {
+	if len(s.Ink[f]) > 0 {
+		return ByHand
+	}
+	return s.Typed(f)
+}
+
+// Counted is the number seen once a key has been tapped: digits from 1 to the
+// most it may be.
+func Counted(text, types string, deletes bool) string {
+	next := letters.Entered(text, types, deletes, len(strconv.Itoa(domain.MostCount)))
+	if n, err := strconv.Atoi(next); next != "" && (err != nil || n == 0) {
+		return text
+	}
+	return next
 }
 
 // mostSought is how many letters the search takes: as many as fit its box.

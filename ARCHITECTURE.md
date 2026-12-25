@@ -30,6 +30,8 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 | I-15 | A notebook drawn again part by part is the one drawn whole | `internal/ui/paint/notebook_test.go` (`TestPartsMakeTheWhole`) |
 | I-16 | Ink is laid down in its own colour alone, with no smoothed edges, a shader's apart | the same file (`TestInkIsSolid`) |
 | I-17 | Ink that cannot be saved stays on the page and is said to be unsaved | `internal/ui/app/notebook_test.go` (`TestInkThatCannotBeSaved`) |
+| I-18 | A box drawn again part by part is the one drawn whole; nothing is drawn past its edge | `internal/ui/paint/boxes_test.go` (`TestABoxPartByPartIsTheWhole`) |
+| I-19 | Writing under way in a box is never lost to a tap or a turn | `internal/ui/app/boxes_test.go` (`TestThePenBesideTheBoxes`) |
 
 ## 2. Layers
 
@@ -48,7 +50,9 @@ internal/infrastructure/
   sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
                             that guide; SOURCES.md
   table                     the journal's copy, a CSV file
+  journal                   the sightings with what is written in their boxes, one file
   notebooks                 the handwritten pages, a file to a sighting
+  strokes                   ink as both of those files hold it
 internal/ui/
   theme                     one hue or black for each group, from the shared hues
   layout                    where everything sits in each layout; the type sizes
@@ -143,12 +147,18 @@ with one, rubbing out left faint marks that it does not leave without.
 While the notebook is open the pen writes and AppLoad is in its ultra fast mode. A
 question or the menu gives the pen back its taps until it closes.
 
+The boxes of a sighting are written in with the same `application.Notebook`, one page
+with one pen, opened as the pen comes down and put into the sighting as it lifts. A box
+has units of its own, the same both ways up, so turning the tablet only changes the
+scale. The ultra fast mode starts with the first stroke there and ends before the page is
+next drawn whole, which shows its colours.
+
 ### 3.6 What is kept
 
 | File | Holds |
 |---|---|
 | `~/.config/wildfolio/state.json` | the region last chosen, the pens as they were last left |
-| `~/.config/wildfolio/journal.json` | the journal |
+| `~/.config/wildfolio/journal.json` | the journal, with what is written in its boxes |
 | `~/.config/wildfolio/notebooks/` | one file a sighting, named by its number |
 | `~/wildfolio-journal.csv` | the journal's copy, when asked for |
 | `~/.cache/wildfolio/articles/` | one file an article, with an index |

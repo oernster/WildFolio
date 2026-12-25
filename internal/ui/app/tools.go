@@ -20,21 +20,18 @@ func (a *App) leave() {
 		b.warned = true
 		return
 	}
-	a.d.Screen.Write(false)
 	a.refresh(false)
 	a.book = nil
 	a.pop()
 }
 
-// aside runs a screen that is not the notebook's, in which the pen taps.
+// aside runs a screen beside the one showing, in which the pen taps.
 func (a *App) aside(show func()) {
-	if a.book == nil {
-		show()
-		return
-	}
-	a.d.Screen.Write(false)
+	wields := a.wields
+	a.colours()
+	a.wield(false)
 	show()
-	a.d.Screen.Write(true)
+	a.wield(wields)
 }
 
 // quickly does what changes only part of the screen, drawing only that; done is

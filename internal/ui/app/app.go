@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 
@@ -41,7 +42,9 @@ type Painter interface {
 	Compare(title string, of []application.Compared) paint.Drawn
 	Journal(j application.Journal, page int, note string) paint.Drawn
 	Sighting(title, note string, s domain.Sighting) paint.Drawn
-	Writing(title, written string) paint.Drawn
+	// Jotted draws part of a field's box again on a frame drawn before.
+	Jotted(frame *image.RGBA, f domain.Field, s domain.Sighting, part image.Rectangle)
+	Writing(title, written string, board []keys.Key) paint.Drawn
 
 	Notebook(n *application.Notebook, l paint.Look) paint.Drawn
 	// NotebookPart draws part of a notebook again on a frame drawn before.
@@ -107,7 +110,7 @@ type view struct {
 	kind kind
 	page int
 	note string // said until the next tap
-	// at is the species, the group or the habitat shown.
+	// at is the species, the group or the habitat shown, else the field typed.
 	at    int
 	month domain.Month
 	typed string
@@ -117,7 +120,7 @@ type view struct {
 	compare []int
 
 	sighting domain.Sighting
-	writing  paint.Act // Place or Note
+	writing  paint.Act // TypeIn the field At or Note
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -129,6 +132,10 @@ type App struct {
 	spots []paint.Spot
 	// book is the notebook being written in; nil when none is.
 	book *open
+	// jots is the sighting showing; nil when none is.
+	jots *jotting
+	// wields says that the pen writes rather than taps.
+	wields bool
 
 	pictures *reader.Loader
 	article  reader.Article
@@ -180,7 +187,7 @@ func (a *App) Run(ctx context.Context) {
 			a.tookPictures(ctx, b)
 		case <-on.still:
 			a.guard(a.held)
-		case <-on.due:
+		case <-on.unsaved:
 			a.save()
 		case <-on.settling:
 			a.guard(a.settle)
@@ -204,10 +211,20 @@ func (a *App) Run(ctx context.Context) {
 // draw shows what is showing in the layout the screen is in.
 func (a *App) draw(ctx context.Context) {
 	a.guard(func() {
+		a.lift()
+		jots := a.top().kind == onSighting
+		a.colours()
+		a.wield(jots || a.book != nil)
+		a.jots = nil
+		if jots {
+			a.jots = &jotting{layout: a.painter().Geometry()}
+		}
 		d := a.frame(ctx)
 		a.show(d)
 		if a.book != nil {
 			a.showing(d)
+		} else if jots {
+			a.jots.frame = d.Frame
 		}
 	})
 }
@@ -260,11 +277,11 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 	case onSighting:
 		return p.Sighting(application.SightingTitle, v.note, v.sighting)
 	case onWriting:
-		title := application.PlaceField
-		if v.writing == paint.Note {
-			title = application.NoteField
+		title := application.NoteField
+		if v.writing == paint.TypeIn {
+			title = application.FieldNames[v.at]
 		}
-		return p.Writing(title, v.typed)
+		return p.Writing(title, v.typed, a.board(v))
 	case onNotebook:
 		return p.Notebook(a.book.n, a.book.look)
 	case onArticle:
@@ -299,6 +316,9 @@ func (a *App) fault(detail string) {
 	a.d.Log.Printf("panic: %s", detail)
 	if a.book != nil {
 		a.book.frame = nil
+	}
+	if a.jots != nil {
+		a.jots = &jotting{inking: inking{quick: a.jots.quick}}
 	}
 	a.show(a.painter().Message(InternalFault, detail))
 }

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1620" viewBox="0 0 2160 1620">
+<!-- A sighting with boxes to write in, landscape, with sample writing. -->
+<rect width="2160" height="1620" fill="#fff"/>
+<text x="40" y="98" font-size="68" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Sighting</text>
+<line x1="40" y1="142" x2="2120" y2="142" stroke="#000" stroke-width="3"/>
+<text x="40" y="216" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Species</text>
+<text x="288" y="216" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Waxwing</text>
+<rect x="40" y="234" width="640" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="360" y="297" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Choose the species</text>
+<text x="1120" y="216" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Are you sure of the species?</text>
+<rect x="1120" y="234" width="300" height="88" fill="#000" stroke="#000" stroke-width="3"/>
+<text x="1270" y="297" font-size="52" text-anchor="middle" fill="#fff" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Sure</text>
+<rect x="1440" y="234" width="300" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1590" y="297" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Not sure</text>
+<text x="40" y="406" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Date</text>
+<text x="202" y="406" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">22 December 2026</text>
+<rect x="40" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M104 438L60 468L104 498Z"/>
+<rect x="348" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M372 438L416 468L372 498Z"/>
+<text x="238" y="486" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Day</text>
+<rect x="550" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M614 438L570 468L614 498Z"/>
+<rect x="858" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M882 438L926 468L882 498Z"/>
+<text x="748" y="486" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Month</text>
+<rect x="1060" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M1124 438L1080 468L1124 498Z"/>
+<rect x="1368" y="424" width="88" height="88" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M1392 438L1436 468L1392 498Z"/>
+<text x="1258" y="486" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Year</text>
+<text x="40" y="610" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Number seen</text>
+<rect x="460" y="546" width="170" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="545" y="609" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Type</text>
+<rect x="650" y="546" width="190" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="745" y="609" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Clear</text>
+<rect x="40" y="646" width="800" height="250" fill="#fff" stroke="#000" stroke-width="4"/>
+<line x1="64" y1="846" x2="816" y2="846" stroke="#000" stroke-width="1"/>
+<text x="80" y="838" font-size="110" fill="#000" style="font-family:'Ink Free','Segoe Print',cursive">14</text>
+<text x="870" y="610" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Place</text>
+<rect x="1740" y="546" width="170" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1825" y="609" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Type</text>
+<rect x="1930" y="546" width="190" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="2025" y="609" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Clear</text>
+<rect x="870" y="646" width="1250" height="250" fill="#fff" stroke="#000" stroke-width="4"/>
+<line x1="894" y1="846" x2="2096" y2="846" stroke="#000" stroke-width="1"/>
+<text x="910" y="838" font-size="110" fill="#000" style="font-family:'Ink Free','Segoe Print',cursive">Rowans by the lake</text>
+<text x="40" y="976" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Note</text>
+<text x="204" y="976" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">A flock, feeding on the berries.</text>
+<rect x="40" y="994" width="640" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="360" y="1057" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Type a note</text>
+<rect x="700" y="994" width="640" height="88" fill="#000" stroke="#000" stroke-width="3"/>
+<text x="1020" y="1057" font-size="52" text-anchor="middle" fill="#fff" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Write with the pen</text>
+<rect x="40" y="1386" width="300" height="88" fill="#000" stroke="#000" stroke-width="3"/>
+<text x="190" y="1449" font-size="52" text-anchor="middle" fill="#fff" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Save</text>
+<rect x="360" y="1386" width="300" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="510" y="1449" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Back</text>
+<rect x="680" y="1386" width="300" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="830" y="1449" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Remove</text>
+<line x1="40" y1="1494" x2="2120" y2="1494" stroke="#000" stroke-width="2"/>
+<g transform="translate(68 1538)" stroke="#000" stroke-width="5" fill="none"><path d="M-26 2L0 -24L26 2V28H8V8H-8V28H-26Z" /></g>
+<text x="104" y="1557" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Home</text>
+<g transform="translate(443 1538)" stroke="#000" stroke-width="5" fill="none"><circle cx="-5" cy="-5" r="18"/><path d="M9 9L26 26" stroke-width="8"/></g>
+<text x="479" y="1557" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Find</text>
+<g transform="translate(775 1538)" stroke="#000" stroke-width="5" fill="none"><circle r="26"/><path d="M-9 -7C-9 -20 10 -20 10 -7C10 2 0 2 0 9M0 16V19"/></g>
+<text x="811" y="1557" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Identify</text>
+<g transform="translate(1192 1538)" stroke="#000" stroke-width="5" fill="none"><path d="M-28 24L-8 -14L4 8L12 -4L28 24Z"/><circle cx="16" cy="-18" r="7"/></g>
+<text x="1228" y="1557" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Habitats</text>
+<g transform="translate(1631 1538)" stroke="#000" stroke-width="5" fill="none"><path d="M-20 -26H20V26H-20ZM-10 -12H10M-10 0H10M-10 12H4"/></g>
+<text x="1667" y="1557" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Journal</text>
+<rect x="2056" y="1514" width="64" height="8" fill="#000"/>
+<rect x="2056" y="1534" width="64" height="8" fill="#000"/>
+<rect x="2056" y="1554" width="64" height="8" fill="#000"/>
+</svg>

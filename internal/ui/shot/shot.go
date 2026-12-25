@@ -40,7 +40,8 @@ const (
 	other, third = "Redwing", "Robin"
 	sought       = "wax"
 	unknown      = "zzz"
-	seen         = 14
+	seen         = "14"
+	written      = "Rowans by the lake"
 	place        = "Hyde Park"
 	remark       = "A flock in the rowan trees beside the lake, feeding on the berries."
 )
@@ -97,13 +98,17 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		unnamed := d.NewSighting(-1)
 		unnamed.Date, unnamed.Sure = unnamed.Date.AddDays(-1), false
 		d.Save(unnamed)
-		sighting := d.NewSighting(at[bird]).Counting(seen - 1)
-		sighting.Place, sighting.Note = place, remark
+		sighting := d.NewSighting(at[bird])
+		sighting.Note = remark
+		typed := sighting.Typing(domain.CountField, seen).Typing(domain.PlaceField, place)
+		add("sighting-typed", p.Sighting(application.SightingTitle, "", typed))
+		sighting = jots(d, jots(d, sighting, domain.CountField, seen), domain.PlaceField, written)
 		note, _ := d.Save(sighting)
 		add("journal", p.Journal(d.Journal(), 0, ""))
 		add("journal-saved", p.Journal(d.Journal(), 0, note))
 		add("sighting", p.Sighting(application.SightingTitle, "", d.Journal().Rows[0].Sighting))
-		add("writing", p.Writing(application.NoteField, remark))
+		add("writing", p.Writing(application.NoteField, remark, geo.Letters))
+		add("counting", p.Writing(application.FieldNames[domain.CountField], seen, geo.Digits))
 		_, book, _ := d.Write(d.Journal().Rows[0].Sighting)
 		write(book)
 		add("notebook", p.Notebook(book, paint.Look{}))

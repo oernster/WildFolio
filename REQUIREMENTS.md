@@ -60,6 +60,7 @@ Out of scope (decided, not deferred):
 | Feature | Something seen, such as a size, a colour or a shape, recorded for a species with the sentence it comes from |
 | Sighting | One entry in the journal |
 | Notebook | The handwritten pages of one sighting |
+| Box | Where a sighting's number seen or its place is written with the pen or typed |
 | Stroke | One line of ink, from the pen touching the page to its lifting |
 
 ### 1.5 References
@@ -75,7 +76,10 @@ Out of scope (decided, not deferred):
   LAYOUT-SPECIES-MOCKUP.svg and PORTRAIT-SPECIES-MOCKUP.svg, a species;
   LAYOUT-IDENTIFY-MOCKUP.svg and PORTRAIT-IDENTIFY-MOCKUP.svg, naming a sighting;
   LAYOUT-NOTEBOOK-MOCKUP.svg and PORTRAIT-NOTEBOOK-MOCKUP.svg, a written page with
-  something circled; LAYOUT-PENS-MOCKUP.svg and PORTRAIT-PENS-MOCKUP.svg, the pens
+  something circled; LAYOUT-PENS-MOCKUP.svg and PORTRAIT-PENS-MOCKUP.svg, the pens;
+  LAYOUT-SIGHTING-MOCKUP.svg and PORTRAIT-SIGHTING-MOCKUP.svg, a sighting's boxes;
+  LAYOUT-JOURNAL-MOCKUP.svg and PORTRAIT-JOURNAL-MOCKUP.svg, the journal with what was
+  written in them
 - reMarkable's descriptions of its notebooks: writing tools, selection tool, eraser with
   undo and redo, layers and templates, under <https://support.remarkable.com/s/>
 
@@ -328,10 +332,12 @@ WildFolio shall let the reader add a sighting with no species from the journal.
 Acceptance: it is listed as "Not named".
 
 **FR-032 What a sighting holds** (Must)
-WildFolio shall let the reader set a sighting's species, date, count from 1 to 999,
-"Sure" or "Not sure", a place in their own words and a note, the last two up to 200
-letters each and empty unless filled in.
-Acceptance: each is as entered after a restart.
+WildFolio shall let the reader set a sighting's species, date, "Sure" or "Not sure",
+number seen, place and note. The number and the place each have a box to write in with
+the pen (FR-069); typed, the number is from 1 to 999. A typed place and a typed note
+are up to 200 letters each. The number, the place and the note may be left empty.
+Acceptance: each is as entered after a restart, handwriting included; a journal saved
+before there were boxes reads as it did.
 
 **FR-033 Date in the future** (Must; the failure path of FR-032)
 If the date is later than the tablet's, then WildFolio shall not save the sighting
@@ -340,8 +346,12 @@ Acceptance: tomorrow's date shows the words.
 
 **FR-034 Journal** (Must)
 When the reader taps Journal, WildFolio shall list the sightings, the latest first,
-under the number of different species named; a tap on one opens it to change.
-Acceptance: two sightings of a robin and one not named count as one species.
+under the number of different species named; a tap on one opens it to change. A typed
+number is in words after the date. A number or a place written by hand is shown as it was
+written, beside the date and made small enough to fit.
+Acceptance: two sightings of a robin and one not named count as one species. With "14"
+written and the sighting not sure, the row reads "22 December 2026, not sure" with the
+handwritten 14 after it.
 
 **FR-035 Seen before** (Should)
 While a species has a sighting, WildFolio shall say on its page when it was last seen.
@@ -360,9 +370,10 @@ Acceptance: with the folder read-only, the words are shown.
 **FR-038 A copy of the journal** (Should)
 When the reader taps "Save a copy", WildFolio shall write the journal as a CSV file
 under `/home/root` and say where it is. Places are left out unless the reader chooses
-to include them.
+to include them. A number or a place written by hand reads "written by hand" there, since
+handwriting is not turned into text.
 Acceptance: the file has a line for each sighting; the word "place" is not in it
-unless chosen.
+unless chosen; the count of one with "about 30" written reads "written by hand".
 
 **FR-039 A newer guide keeps the journal** (Must)
 If a species in the journal is not in the guide, then WildFolio shall show the names
@@ -506,6 +517,17 @@ While a notebook is open, WildFolio shall take a finger's tap on any button, eve
 a hand resting on the screen, except within a quarter of a second of the pen moving. A
 finger never draws.
 Acceptance: with one touch held, a second finger's tap a second later counts as one.
+
+**FR-069 A box to write in** (Must)
+While a sighting is showing, WildFolio shall let the pen write in the boxes of its number
+seen and its place, in black ballpoint; the pen's eraser end shall rub out there. Outside
+the boxes the pen taps. A box holds writing or typing, whichever was done last: the first
+stroke takes away what was typed. "Type" opens the keys, digits alone for the number;
+leaving them with no number typed changes nothing. "Clear" empties the box. What is
+written is saved with the sighting, by Save.
+Acceptance: on a new sighting, whose box reads 1, writing 14 leaves the handwritten 14
+alone; typing 3 then leaves 3 alone; Clear leaves the box empty; it saves empty. The page
+turned to landscape shows the same writing.
 
 Not offered: turning handwriting into typed text. The tablet's own notebooks use a
 licensed recogniser; none was found that is free, works without a network and is

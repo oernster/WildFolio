@@ -291,3 +291,31 @@ func TestSavingSaysNothingTwice(t *testing.T) {
 		t.Error("the note is told more than once")
 	}
 }
+
+// FR-069: a box is written in with one pen whatever the notebook has in hand;
+// the eraser rubs out what was there before.
+func TestWritingInABox(t *testing.T) {
+	t.Parallel()
+	k := newKit()
+	_, n, _ := k.Write(k.NewSighting(testkit.Robin))
+	n.Take(Tools{Tool: Selects, Hue: ink.Red})
+	s := k.NewSighting(testkit.Robin)
+	n = k.Jot(s, domain.PlaceField)
+	from, to := ink.Point{X: 100, Y: 100}, ink.Point{X: 200, Y: 100}
+	n.Down(from, surface.Plain)
+	n.Moved(to, surface.Plain)
+	if len(n.Strokes()) != 1 || len(n.Page().Layer().Strokes) != 0 {
+		t.Error("the stroke being drawn is not among those shown")
+	}
+	n.Up()
+	if got := n.Strokes(); len(got) != 1 || got[0].Pen != ink.Ballpoint || got[0].Hue != ink.Black {
+		t.Fatalf("wrote %+v", got)
+	}
+	n = k.Jot(s.Written(domain.PlaceField, n.Strokes()), domain.PlaceField)
+	n.Down(from, surface.Nib{Rubber: true})
+	n.Moved(to, surface.Nib{Rubber: true})
+	n.Up()
+	if got := n.Strokes(); len(got) != 0 {
+		t.Errorf("%d strokes left", len(got))
+	}
+}

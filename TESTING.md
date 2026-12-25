@@ -76,26 +76,31 @@ and quotes included.
 `internal/infrastructure/notebooks`: a notebook reads back as written; eight kinds of
 damaged file are each set aside, their numbers never given to another sighting.
 
+`internal/infrastructure/journal`: the journal reads back as written, ink included; one
+kept before there was ink reads as it did; a damaged one is set aside.
+
 `internal/ui/layout`: nothing overlaps on any screen in either layout, every key
 answers in its middle, no text is under its size.
 
 `internal/ui/paint`: pictures keep their shape, a page without its picture still
 draws, words that do not fit are told and every message fits. A notebook drawn part by
 part is the one drawn whole; ink is solid; a highlighter lies beneath; nothing is cut
-or overlaps with any tool's choices open.
+or overlaps with any tool's choices open. A sighting's box drawn part by part is the one
+drawn whole; in the journal, writing of any size stays in its row, clear of the words.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes,
 finding each place to tap as the painter answers it: every control, going back, a
 turn on each screen, an article fetched, kept, late or refused, faults beside the
 loop and in drawing. Its pen writes, rubs out, circles, is held still and taps the
-tools; ink is saved by itself, on leaving and as the window closes; the
+tools; ink is saved by itself, on leaving and as the window closes. In a sighting's
+boxes it writes over what was typed and rubs out; beside them it taps. The
 screen is left to settle while the rubber moves. It counts the requests: none before an article is asked for.
 
 `tests/fit` lays out every page of the real guide: each species, month, list and
 comparison and the answers to each question, for all five regions in both layouts.
 No word may be cut and no two places to tap may overlap.
 
-`cmd/screenshot` compares 51 screens over the real guide with their golden images.
+`cmd/screenshot` compares 55 screens over the real guide with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

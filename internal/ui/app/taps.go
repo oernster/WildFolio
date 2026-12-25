@@ -17,6 +17,7 @@ import (
 // tap answers a tap; gone reports that the run is over. A tap on nothing is
 // ignored.
 func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
+	a.lift()
 	s, ok := a.spot(at)
 	if !ok {
 		a.missed(ctx, at)
@@ -122,10 +123,13 @@ func (a *App) back() {
 	left := *a.top()
 	a.pop()
 	if left.kind == onWriting {
-		if left.writing == paint.Place {
-			a.top().sighting.Place = left.typed
-		} else {
-			a.top().sighting.Note = left.typed
+		s := &a.top().sighting
+		f := domain.Field(left.at)
+		switch {
+		case left.writing == paint.Note:
+			s.Note = left.typed
+		case left.typed != "" || f != domain.CountField: // no number typed changes nothing
+			*s = s.Typing(f, left.typed)
 		}
 	}
 }
@@ -178,14 +182,29 @@ func (a *App) identify(v *view, s paint.Spot) {
 
 // key answers a key of the keyboard showing.
 func (a *App) key(v *view, at int) {
-	g := a.painter().Geometry()
 	if v.kind == onWriting {
-		k := g.Letters[at]
-		v.typed = application.Written(v.typed, types(k), k.Does == keys.Delete)
+		k, enters := a.board(v)[at], application.Written
+		if counts(v) {
+			enters = application.Counted
+		}
+		v.typed = enters(v.typed, types(k), k.Does == keys.Delete)
 		return
 	}
-	k := g.Keys[at]
+	k := a.painter().Geometry().Keys[at]
 	v.typed, v.page = application.Sought(v.typed, types(k), k.Does == keys.Delete), 0
+}
+
+// board is what v is typed on: digits for a number.
+func (a *App) board(v *view) []keys.Key {
+	g := a.painter().Geometry()
+	if counts(v) {
+		return g.Digits
+	}
+	return g.Letters
+}
+
+func counts(v *view) bool {
+	return v.writing == paint.TypeIn && domain.Field(v.at) == domain.CountField
 }
 
 // types is what a key enters.
@@ -218,8 +237,14 @@ func (a *App) journal(ctx context.Context, v *view, s paint.Spot) (gone bool) {
 		a.push(view{kind: onSighting, sighting: desk.Journal().Rows[s.At].Sighting})
 	case paint.Name:
 		a.push(view{kind: onPick})
-	case paint.Place:
-		a.push(view{kind: onWriting, writing: paint.Place, typed: sighting.Place})
+	case paint.TypeIn:
+		to := view{kind: onWriting, writing: paint.TypeIn, at: s.At, typed: sighting.Place}
+		if counts(&to) {
+			to.typed = "" // a number is typed afresh
+		}
+		a.push(to)
+	case paint.ClearIn:
+		*sighting = sighting.Cleared(domain.Field(s.At))
 	case paint.Note:
 		a.push(view{kind: onWriting, writing: paint.Note, typed: sighting.Note})
 	case paint.Write:
@@ -230,14 +255,15 @@ func (a *App) journal(ctx context.Context, v *view, s paint.Spot) (gone bool) {
 		sighting.Date = sighting.Date.AddMonths(s.At)
 	case paint.YearOn:
 		sighting.Date = sighting.Date.AddMonths(s.At * domain.Year)
-	case paint.Count:
-		*sighting = sighting.Counting(s.At)
 	case paint.Certain, paint.Unsure:
 		sighting.Sure = s.Act == paint.Certain
 	case paint.Save:
 		a.finish(desk.Save(*sighting))
 	case paint.Remove:
-		c := a.session().Choose(ctx, application.RemoveQuestion(*sighting), []string{desk.RemoveLabel(*sighting)}, screens.NoControl)
+		var c int
+		a.aside(func() {
+			c = a.session().Choose(ctx, application.RemoveQuestion(*sighting), []string{desk.RemoveLabel(*sighting)}, screens.NoControl)
+		})
 		if c == 0 {
 			a.finish(desk.Remove(*sighting))
 		}

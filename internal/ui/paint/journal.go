@@ -2,9 +2,9 @@ package paint
 
 import (
 	"image"
-	"strconv"
 
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
 
 	"wildfolio/internal/application"
@@ -65,26 +65,33 @@ func (s *sheet) entry(r image.Rectangle, row application.JournalRow, at int) {
 		s.sign(row.Group, screens.Rect(r.Min.X, r.Min.Y+(r.Dy()-signSide)/2, signSide, signSide))
 	}
 	s.line(row.Title, r.Min.Add(image.Pt(textX, titleY)), r.Dx()-textX, layout.HeadPx, canvas.SerifBold)
-	s.line(row.Under, r.Min.Add(image.Pt(textX, underY)), r.Dx()-textX, layout.ReadPx, canvas.Sans)
+	end := s.line(row.Under, r.Min.Add(image.Pt(textX, underY)), r.Dx()-textX, layout.ReadPx, canvas.Sans)
+	const apart, inkTop, inkFoot, countMost = 60, 72, 10, 320
+	x := end + apart
+	for f, strokes := range row.Ink {
+		to := r.Max.X
+		if domain.Field(f) == domain.CountField {
+			to = x + countMost
+		}
+		if len(strokes) > 0 {
+			x = s.jotted(domain.Field(f), strokes, image.Rect(x, r.Min.Y+inkTop, min(to, r.Max.X), r.Max.Y-inkFoot)) + apart
+		}
+	}
 	s.underline(r)
 	s.spot(r, Entry, at)
 }
 
-// The controls of a sighting's date and count.
-var (
-	dateParts = []struct {
-		label string
-		act   Act
-	}{{"Day", Day}, {"Month", MonthOn}, {"Year", YearOn}}
-	countSteps = []int{-100, -10, -1, 1, 10, 100}
-)
+// dateParts are the controls of a sighting's date.
+var dateParts = []struct {
+	label string
+	act   Act
+}{{"Day", Day}, {"Month", MonthOn}, {"Year", YearOn}}
 
-// Sighting draws a sighting to be changed (FR-030 to FR-033, FR-036). note is
+// Sighting draws a sighting to be changed (FR-030 to FR-033, FR-036, FR-069). note is
 // what the reader is told.
 func (p *Painter) Sighting(title, note string, sighting domain.Sighting) Drawn {
 	const (
 		chooseLabel = "Choose the species"
-		typePlace   = "Type a place"
 		typeNote    = "Type a note"
 		writeLabel  = "Write with the pen"
 		long        = 640
@@ -96,19 +103,11 @@ func (p *Painter) Sighting(title, note string, sighting domain.Sighting) Drawn {
 	s.buttons(s.field(layout.FieldName, "Species", application.NameOf(sighting)), long, choice{chooseLabel, false, Name, 0})
 	date := s.field(layout.FieldDate, "Date", sighting.Date.Format(application.LongDate))
 	s.steppers(date)
-	var steps []choice
-	for _, by := range countSteps {
-		label := "+" + strconv.Itoa(by)
-		if by < 0 {
-			label = "\u2212" + strconv.Itoa(-by)
-		}
-		steps = append(steps, choice{label, false, Count, by})
-	}
-	const step = 200
-	s.buttons(s.field(layout.FieldCount, "Number seen", strconv.Itoa(sighting.Count)), step, steps...)
 	s.buttons(s.field(layout.FieldSure, "Are you sure of the species?", ""), short,
 		choice{application.Sure, sighting.Sure, Certain, 0}, choice{application.NotSure, !sighting.Sure, Unsure, 0})
-	s.buttons(s.field(layout.FieldPlace, application.PlaceField, sighting.Place), long, choice{typePlace, false, Place, 0})
+	for f := range domain.Fields {
+		s.box(f, sighting)
+	}
 	s.buttons(s.field(layout.FieldNote, application.NoteField, sighting.Note), long, choice{typeNote, false, Note, 0}, choice{writeLabel, true, Write, 0})
 
 	last := s.g.Fields[layout.FieldSave]
@@ -170,8 +169,8 @@ func (s *sheet) steppers(r image.Rectangle) {
 	}
 }
 
-// Writing draws a place or a note being written over the keyboard (FR-032).
-func (p *Painter) Writing(title, written string) Drawn {
+// Writing draws a field or a note being typed over a board of keys (FR-032).
+func (p *Painter) Writing(title, written string, board []keys.Key) Drawn {
 	const pad, cursor = 28, "_"
 	s := p.sheet()
 	s.head(title, "", s.g.Right())
@@ -179,7 +178,7 @@ func (p *Painter) Writing(title, written string) Drawn {
 	screens.Boxed(s.Canvas, page, screens.ButtonEdge)
 	at := page.Min.Add(image.Pt(pad, pad+layout.ReadPx))
 	s.block(written+cursor, at, page.Dx()-pad-pad, layout.Step, (page.Dy()-pad-pad)/layout.Step, layout.ReadPx, canvas.Sans)
-	s.board(s.g.Letters)
+	s.board(board)
 	s.pageBar(0, 1, doneLabel)
 	return s.done(layout.NavJournal, "")
 }

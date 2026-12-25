@@ -22,6 +22,7 @@ import (
 	"wildfolio"
 	"wildfolio/internal/application"
 	"wildfolio/internal/infrastructure/guide"
+	"wildfolio/internal/infrastructure/journal"
 	"wildfolio/internal/infrastructure/notebooks"
 	"wildfolio/internal/infrastructure/table"
 	"wildfolio/internal/ui/app"
@@ -37,9 +38,8 @@ const (
 	notebookDir = "notebooks"
 	// copyFile is the journal's copy, in the home folder (FR-038).
 	copyFile = "wildfolio-journal.csv"
-	// stateFormat and journalFormat version those files.
-	stateFormat   = 1
-	journalFormat = 1
+	// stateFormat versions the state's file.
+	stateFormat = 1
 )
 
 func main() {
@@ -87,7 +87,7 @@ func run() int {
 	app.New(app.Deps{
 		Desk: application.Open(kept, application.Ports{
 			State:     statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
-			Journal:   statefile.New[application.Sightings](filepath.Join(session.Config, journalFile), journalFormat),
+			Journal:   journal.At(filepath.Join(session.Config, journalFile)),
 			Notebooks: notebooks.In(filepath.Join(session.Config, notebookDir), log),
 			Copier:    table.File(filepath.Join(home, copyFile)),
 			Now:       time.Now,

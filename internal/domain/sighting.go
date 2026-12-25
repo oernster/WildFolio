@@ -3,7 +3,10 @@ package domain
 import (
 	"cmp"
 	"slices"
+	"strconv"
 	"time"
+
+	"wildfolio/internal/domain/ink"
 )
 
 // What a sighting may hold (FR-032).
@@ -43,10 +46,20 @@ func (d Date) AddMonths(n int) Date {
 	return Date{first.Year(), first.Month(), min(d.Day, last)}
 }
 
+// Field is a part of a sighting that is typed or written by hand.
+type Field int
+
+const (
+	CountField Field = iota
+	PlaceField
+	Fields // the number of them
+)
+
 // Sighting is one entry in the journal. Key is the species' number, 0 for one
 // not named; Name and Scientific are its names when it was saved, so they
 // outlive the guide (FR-039). ID tells sightings apart, a later one having the
-// higher.
+// higher. A Count of 0 is one not told. Ink is what was written by hand, in the
+// units of the box it was written in; a field is never both typed and written.
 type Sighting struct {
 	ID               int
 	Key              int
@@ -55,6 +68,7 @@ type Sighting struct {
 	Count            int
 	Sure             bool
 	Place, Note      string
+	Ink              [Fields][]ink.Stroke
 }
 
 // Named reports whether the species is known.
@@ -66,10 +80,45 @@ func (s Sighting) Of(sp Species) Sighting {
 	return s
 }
 
-// Counting is s with by added to its count, inside what one may be.
-func (s Sighting) Counting(by int) Sighting {
-	s.Count = min(max(s.Count+by, 1), MostCount)
+// Typed is what was typed in a field, empty for nothing.
+func (s Sighting) Typed(f Field) string {
+	if f == PlaceField {
+		return s.Place
+	}
+	if s.Count == 0 {
+		return ""
+	}
+	return strconv.Itoa(s.Count)
+}
+
+// Typing is s with words, digits for the count, typed in a field in place of
+// anything written there. Nothing typed leaves what was written.
+func (s Sighting) Typing(f Field, words string) Sighting {
+	if words != "" {
+		s.Ink[f] = nil
+	}
+	if f == PlaceField {
+		s.Place = words
+	} else {
+		s.Count, _ = strconv.Atoi(words) // none for no digits
+	}
 	return s
+}
+
+// Written is s with a field written by hand, in place of anything typed there
+// once there is ink.
+func (s Sighting) Written(f Field, strokes []ink.Stroke) Sighting {
+	if len(strokes) > 0 {
+		s = s.Typing(f, "")
+	}
+	s.Ink[f] = strokes
+	return s
+}
+
+// Cleared is s with nothing in a field.
+func (s Sighting) Cleared(f Field) Sighting {
+	s.Ink[f] = nil
+	return s.Typing(f, "")
 }
 
 // LatestFirst puts sightings in the journal's order (FR-034).

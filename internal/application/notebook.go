@@ -2,6 +2,7 @@ package application
 
 import (
 	"fmt"
+	"slices"
 
 	"wildfolio/internal/domain"
 	"wildfolio/internal/domain/ink"
@@ -49,6 +50,7 @@ type Notebook struct {
 	Title string
 
 	desk *Desk
+	jots bool // it is a box of a sighting, which has a pen of its own
 	id   int
 	book ink.Book
 	note string
@@ -84,6 +86,21 @@ func (d *Desk) Write(s domain.Sighting) (kept domain.Sighting, n *Notebook, note
 	return s, n, ""
 }
 
+// Jot opens a field of a sighting to be written in by hand (FR-069). It is kept
+// with the sighting rather than saved by itself.
+func (d *Desk) Jot(s domain.Sighting, f domain.Field) *Notebook {
+	return &Notebook{desk: d, jots: true, book: ink.Book{Pages: []ink.Page{ink.Clean(ink.Plain).Written(s.Ink[f]...)}}}
+}
+
+// Strokes are those of the layer written on, the one being drawn last.
+func (n *Notebook) Strokes() []ink.Stroke {
+	all := n.Page().Layer().Strokes
+	if s, drawing := n.Drawing(); drawing {
+		return append(slices.Clone(all), s)
+	}
+	return all
+}
+
 // Page is the page showing.
 func (n *Notebook) Page() ink.Page { return n.book.Page() }
 
@@ -96,7 +113,12 @@ func (n *Notebook) Pages() int    { return len(n.book.Pages) }
 func (n *Notebook) Note() string { return n.note }
 
 // Tools are those in hand.
-func (n *Notebook) Tools() Tools { return n.desk.tools }
+func (n *Notebook) Tools() Tools {
+	if n.jots {
+		return firstTools
+	}
+	return n.desk.tools
+}
 
 // LayerName is what a layer is called.
 func LayerName(at int) string { return fmt.Sprintf(layerForm, at+1) }

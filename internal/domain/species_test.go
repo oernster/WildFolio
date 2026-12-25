@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"wildfolio/internal/domain"
+	"wildfolio/internal/domain/ink"
 	"wildfolio/testkit"
 )
 
@@ -170,7 +171,36 @@ func TestSightings(t *testing.T) {
 	if _, ever := domain.LastSeen(all, testkit.Key(testkit.Otter)); ever {
 		t.Error("an otter was seen")
 	}
-	if robin.Counting(-5).Count != 1 || robin.Counting(domain.MostCount).Count != domain.MostCount || robin.Counting(1).Count != 2 {
-		t.Error("a count left what one may be")
+}
+
+// FR-032, FR-069: a field is typed or written by hand, whichever was last.
+func TestAFieldIsTypedOrWritten(t *testing.T) {
+	t.Parallel()
+	line := []ink.Stroke{ink.Drawn(ink.Ballpoint, ink.Black, []ink.Point{{X: 10, Y: 20, W: 4}})}
+	typed := map[domain.Field]string{domain.CountField: "30", domain.PlaceField: "The gate"}
+	for f, words := range typed {
+		s := domain.Sighting{Count: 1, Place: "Here"}.Typing(f, words)
+		if got := s.Typed(f); got != words {
+			t.Errorf("typed %q, holds %q", words, got)
+		}
+		if same := s.Written(f, nil); same.Typed(f) != words {
+			t.Errorf("no ink took away %q", words)
+		}
+		s = s.Written(f, line)
+		if s.Typed(f) != "" || len(s.Ink[f]) != 1 {
+			t.Errorf("once written it holds %q and %d strokes", s.Typed(f), len(s.Ink[f]))
+		}
+		if same := s.Typing(f, ""); len(same.Ink[f]) != 1 {
+			t.Error("typing nothing took the ink away")
+		}
+		if again := s.Typing(f, words); again.Typed(f) != words || again.Ink[f] != nil {
+			t.Errorf("once typed again it holds %+v", again)
+		}
+		if none := s.Cleared(f); none.Typed(f) != "" || none.Ink[f] != nil {
+			t.Errorf("once cleared it holds %+v", none)
+		}
+		if other := domain.PlaceField - f; s.Typed(other) == "" || s.Ink[other] != nil {
+			t.Errorf("the other field was changed: %+v", s)
+		}
 	}
 }

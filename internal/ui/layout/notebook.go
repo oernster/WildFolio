@@ -32,15 +32,20 @@ const (
 // CaptionPx is the size of the words beneath a tool or a colour.
 const CaptionPx = 30
 
-// Notebook is where a page of handwriting sits: the whole of it upright, a
-// half at a time on its side (FR-063).
-type Notebook struct {
-	Bar  []image.Rectangle
-	Area image.Rectangle // the page's
-	Foot image.Rectangle
+// Sheet is where handwriting sits on the screen.
+type Sheet struct {
+	Area image.Rectangle
 	// Scale is how many pixels a unit of the page takes; Lower is the first
 	// unit down the page that its lower half shows, 0 when all of it shows.
 	Scale, Lower float64
+}
+
+// Notebook is where a page of handwriting sits: the whole of it upright, a
+// half at a time on its side (FR-063).
+type Notebook struct {
+	Sheet
+	Bar  []image.Rectangle
+	Foot image.Rectangle
 	// Panel is the box a tool's choices are in, as tall as it may be; Note
 	// the line that says something is wrong.
 	Panel, Note image.Rectangle
@@ -68,7 +73,7 @@ func (g *Geometry) notebook() {
 }
 
 // top is the first unit down the page that shows.
-func (n Notebook) top(lower bool) float64 {
+func (n Sheet) top(lower bool) float64 {
 	if lower {
 		return n.Lower
 	}
@@ -76,23 +81,23 @@ func (n Notebook) top(lower bool) float64 {
 }
 
 // Shown is the part of the page that shows.
-func (n Notebook) Shown(lower bool) ink.Box {
+func (n Sheet) Shown(lower bool) ink.Box {
 	from, to := n.OnPage(n.Area.Min, lower), n.OnPage(n.Area.Max, lower)
 	return ink.Box{X0: from.X, Y0: from.Y, X1: to.X, Y1: to.Y}
 }
 
 // OnPage is where on the page a pixel is.
-func (n Notebook) OnPage(p image.Point, lower bool) ink.Point {
+func (n Sheet) OnPage(p image.Point, lower bool) ink.Point {
 	return ink.Point{X: float64(p.X-n.Area.Min.X) / n.Scale, Y: float64(p.Y-n.Area.Min.Y)/n.Scale + n.top(lower)}
 }
 
 // OnScreen is where a point of the page is on the screen, its width in pixels.
-func (n Notebook) OnScreen(p ink.Point, lower bool) ink.Point {
+func (n Sheet) OnScreen(p ink.Point, lower bool) ink.Point {
 	return ink.Point{X: float64(n.Area.Min.X) + p.X*n.Scale, Y: float64(n.Area.Min.Y) + (p.Y-n.top(lower))*n.Scale, W: p.W * n.Scale}
 }
 
 // Pixels are those an area of the page takes, as far as it shows.
-func (n Notebook) Pixels(b ink.Box, lower bool) image.Rectangle {
+func (n Sheet) Pixels(b ink.Box, lower bool) image.Rectangle {
 	if b.Empty() {
 		return image.Rectangle{}
 	}

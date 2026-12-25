@@ -52,6 +52,14 @@ func (b Box) Meets(o Box) bool {
 	return !b.Empty() && !o.Empty() && b.X0 < o.X1 && o.X0 < b.X1 && b.Y0 < o.Y1 && o.Y0 < b.Y1
 }
 
+// Shared is what b and o both cover, empty for nothing.
+func (b Box) Shared(o Box) Box {
+	if !b.Meets(o) {
+		return Box{}
+	}
+	return Box{max(b.X0, o.X0), max(b.Y0, o.Y0), min(b.X1, o.X1), min(b.Y1, o.Y1)}
+}
+
 // Has reports whether p is in b.
 func (b Box) Has(p Point) bool { return p.X >= b.X0 && p.X < b.X1 && p.Y >= b.Y0 && p.Y < b.Y1 }
 

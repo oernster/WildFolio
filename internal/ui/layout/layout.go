@@ -11,6 +11,7 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"wildfolio/internal/domain"
+	"wildfolio/internal/domain/ink"
 )
 
 // The corner menu's buttons, top to bottom (FR-041).
@@ -91,11 +92,14 @@ type Geometry struct {
 	Rows, Found []image.Rectangle
 	Typed       image.Rectangle
 	Keys        []keys.Key
-	// Entries are the journal's rows; Fields those of a sighting.
+	// Entries are the journal's rows; Fields those of a sighting, with Boxes
+	// to write in.
 	Entries, Fields []image.Rectangle
-	// Page is where a place or a note is written, over its Letters.
-	Page    image.Rectangle
-	Letters []keys.Key
+	Boxes           [domain.Fields]Box
+	// Page is where a place or a note is typed, over its Letters; a number has
+	// Digits in their place.
+	Page            image.Rectangle
+	Letters, Digits []keys.Key
 
 	Notebook Notebook
 }
@@ -158,6 +162,11 @@ func (g *Geometry) lists() {
 		return keys.Board(image.Pt(Margin, foot-keysDrop-keys.Tall(rows)), g.Room(), rows)
 	}
 	g.Keys, g.Letters = at(keys.Letters), at(keys.Writing)
+	for _, k := range keys.Board(g.Letters[0].Box.Min, g.Room(), []string{"1234567890", ""}) {
+		if k.Does != keys.Space {
+			g.Digits = append(g.Digits, k)
+		}
+	}
 	g.Typed = rect(Margin, BodyTop, g.Room(), typedHeight)
 	g.Found = g.rows(g.Typed.Max.Y+gap, g.Keys[0].Box.Min.Y-gap, rowHeight)
 	g.Page = image.Rect(Margin, BodyTop, g.Right(), g.Letters[0].Box.Min.Y-keysDrop)
@@ -187,21 +196,76 @@ func (g *Geometry) grid(n, across int) (out []image.Rectangle) {
 	return out
 }
 
-// The parts of a sighting, top to bottom (FR-032).
+// The parts of a sighting that are not written by hand (FR-032).
 const (
 	FieldName = iota
 	FieldDate
-	FieldCount
 	FieldSure
-	FieldPlace
 	FieldNote
 	FieldSave
 	SightingFields
 )
 
-// fields places the parts of a sighting.
+// Box is where a field of a sighting is written by hand: what it is called, the
+// buttons beside that and the box beneath, whose units are those of boxWide.
+type Box struct {
+	Sheet
+	Label       image.Point
+	Type, Clear image.Rectangle
+}
+
+// The size of the boxes in their own units, the same both ways up so that what
+// is written in one fits the other.
+var boxWide = [domain.Fields]int{domain.CountField: 800, domain.PlaceField: 1250}
+
+const boxTall = 250
+
+// Whole is all of a field's box in its own units.
+func Whole(f domain.Field) ink.Box { return ink.Box{X1: float64(boxWide[f]), Y1: boxTall} }
+
+func (g *Geometry) box(f domain.Field, x, y, w int) (foot int) {
+	const under, typeWide, clearWide, labelDrop = 12, 170, 190, 64
+	b := &g.Boxes[f]
+	b.Clear = rect(x+w-clearWide, y, clearWide, headButH)
+	b.Type = rect(b.Clear.Min.X-gap-typeWide, y, typeWide, headButH)
+	b.Label = image.Pt(x, y+labelDrop)
+	b.Area = rect(x, y+headButH+under, w, w*boxTall/boxWide[f])
+	b.Scale = float64(w) / float64(boxWide[f])
+	return b.Area.Max.Y
+}
+
+// fields places the parts of a sighting. On its side the question of the
+// species is beside it and the boxes are side by side.
 func (g *Geometry) fields() {
-	g.Fields = g.grid(SightingFields, 1)
+	const height, step, apart = 162, 190, 30
+	g.Fields = make([]image.Rectangle, SightingFields)
+	y, wide := BodyTop, g.Width > g.Height
+	row := func(i int) {
+		g.Fields[i] = rect(Margin, y, g.Room(), height)
+		y += step
+	}
+	row(FieldName)
+	if wide {
+		name := &g.Fields[FieldName]
+		half := (name.Min.X + name.Max.X) / 2
+		g.Fields[FieldSure] = image.Rect(half+Margin, name.Min.Y, name.Max.X, name.Max.Y)
+		name.Max.X = half
+	}
+	row(FieldDate)
+	if !wide {
+		row(FieldSure)
+	}
+	y += gap
+	count := boxWide[domain.CountField]
+	if foot := g.box(domain.CountField, Margin, y, count); wide {
+		x := Margin + count + apart
+		g.box(domain.PlaceField, x, y, g.Right()-x)
+		y = foot + apart
+	} else {
+		y = g.box(domain.PlaceField, Margin, foot+apart, g.Room()) + apart
+	}
+	row(FieldNote)
+	g.Fields[FieldSave] = rect(Margin, g.NavRule-gap-height, g.Room(), height)
 }
 
 // Year is where a species' year is drawn: its bars in Bars, months' initials

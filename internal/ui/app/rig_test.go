@@ -15,6 +15,7 @@ import (
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
 
 	"wildfolio/internal/application"
@@ -125,12 +126,17 @@ func (p drawn) Journal(j application.Journal, page int, note string) paint.Drawn
 }
 
 func (p drawn) Sighting(title, note string, s domain.Sighting) paint.Drawn {
-	return p.said(p.Painter.Sighting(title, note, s), "sighting %s %s x%d sure %v at %q note %q: %s",
-		application.NameOf(s), s.Date.Format(time.DateOnly), s.Count, s.Sure, s.Place, s.Note, note)
+	return p.said(p.Painter.Sighting(title, note, s), "sighting %s %s x%d sure %v at %q note %q ink %d and %d: %s",
+		application.NameOf(s), s.Date.Format(time.DateOnly), s.Count, s.Sure, s.Place, s.Note, len(s.Ink[domain.CountField]), len(s.Ink[domain.PlaceField]), note)
 }
 
-func (p drawn) Writing(title, written string) paint.Drawn {
-	return p.said(p.Painter.Writing(title, written), "writing %s %q", title, written)
+// Jotted is drawn beside the frame, which says what was drawn whole.
+func (p drawn) Jotted(frame *image.RGBA, f domain.Field, s domain.Sighting, part image.Rectangle) {
+	p.Painter.Jotted(image.NewRGBA(frame.Rect), f, s, part)
+}
+
+func (p drawn) Writing(title, written string, board []keys.Key) paint.Drawn {
+	return p.said(p.Painter.Writing(title, written, board), "writing %s %q", title, written)
 }
 
 // Notebook is drawn as it is, since its parts are drawn on its frame; what it

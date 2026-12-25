@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
-	"math"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -16,16 +15,13 @@ import (
 	"remarkablepro-common/infrastructure/statefile"
 
 	"wildfolio/internal/domain/ink"
+	"wildfolio/internal/infrastructure/strokes"
 )
 
 const (
 	extension = ".json"
 	// format versions the files.
 	format = 1
-	// fine is how many whole numbers a unit of the page is kept in.
-	fine = 10
-	// each is how many numbers a point takes: its x, y and width.
-	each = 3
 )
 
 // ErrDamaged refuses a file that holds no notebook there could be.
@@ -77,8 +73,7 @@ func (f Folder) Highest() (most int) {
 	return most
 }
 
-// The notebook as its file has it. A stroke's points are whole numbers, each
-// but the first told by how far it is from the one before.
+// The notebook as its file has it.
 type (
 	book ink.Book
 
@@ -93,12 +88,7 @@ type (
 	}
 	wireLayer struct {
 		Hidden  bool `json:",omitempty"`
-		Strokes []wireStroke
-	}
-	wireStroke struct {
-		Pen    ink.Pen
-		Hue    ink.Hue
-		Points []int
+		Strokes strokes.Strokes
 	}
 )
 
@@ -108,11 +98,7 @@ func (b book) MarshalJSON() ([]byte, error) {
 	for _, p := range b.Pages {
 		page := wirePage{Paper: p.Paper, On: p.On}
 		for _, l := range p.Layers {
-			layer := wireLayer{Hidden: l.Hidden}
-			for _, s := range l.Strokes {
-				layer.Strokes = append(layer.Strokes, wireStroke{s.Pen, s.Hue, packed(s.Points)})
-			}
-			page.Layers = append(page.Layers, layer)
+			page.Layers = append(page.Layers, wireLayer{l.Hidden, l.Strokes})
 		}
 		w.Pages = append(w.Pages, page)
 	}
@@ -126,53 +112,19 @@ func (b *book) UnmarshalJSON(raw []byte) error {
 	if err := json.Unmarshal(raw, &w); err != nil {
 		return err
 	}
-	if !within(w.At, len(w.Pages)) {
+	if !strokes.Within(w.At, len(w.Pages)) {
 		return ErrDamaged
 	}
 	*b = book{At: w.At}
 	for _, p := range w.Pages {
-		if !within(p.Paper, ink.Papers) || !within(p.On, len(p.Layers)) || len(p.Layers) > ink.MostLayers {
+		if !strokes.Within(p.Paper, ink.Papers) || !strokes.Within(p.On, len(p.Layers)) || len(p.Layers) > ink.MostLayers {
 			return ErrDamaged
 		}
 		page := ink.Page{Paper: p.Paper, On: p.On}
 		for _, l := range p.Layers {
-			layer := ink.Layer{Hidden: l.Hidden}
-			for _, s := range l.Strokes {
-				if !within(s.Pen, ink.Pens) || !within(s.Hue, ink.Hues) || len(s.Points) == 0 || len(s.Points)%each != 0 {
-					return ErrDamaged
-				}
-				layer.Strokes = append(layer.Strokes, ink.Drawn(s.Pen, s.Hue, unpacked(s.Points)))
-			}
-			page.Layers = append(page.Layers, layer)
+			page.Layers = append(page.Layers, ink.Layer{Hidden: l.Hidden, Strokes: l.Strokes})
 		}
 		b.Pages = append(b.Pages, page)
 	}
 	return nil
-}
-
-func within[T ~int](v, of T) bool { return v >= 0 && v < of }
-
-func packed(points []ink.Point) []int {
-	out := make([]int, 0, each*len(points))
-	var last [each]int
-	for _, p := range points {
-		for i, v := range [each]float64{p.X, p.Y, p.W} {
-			whole := int(math.Round(v * fine))
-			out = append(out, whole-last[i])
-			last[i] = whole
-		}
-	}
-	return out
-}
-
-func unpacked(numbers []int) []ink.Point {
-	out := make([]ink.Point, len(numbers)/each)
-	var sum [each]int
-	for i := range out {
-		for n := range sum {
-			sum[n] += numbers[i*each+n]
-		}
-		out[i] = ink.Point{X: float64(sum[0]) / fine, Y: float64(sum[1]) / fine, W: float64(sum[2]) / fine}
-	}
-	return out
 }

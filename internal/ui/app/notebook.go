@@ -57,15 +57,12 @@ type open struct {
 	around image.Rectangle // what the selection takes on it
 	panel  image.Rectangle
 	marks  marks
-	quick  bool
+	inking
 
 	pressing bool             // the pen is tapping rather than writing
 	down     bool             // the pen is on the glass
-	takes    bool             // it takes ink off where it was, rather than drawing
-	held     ink.Box          // what it took since the screen was last told
-	settling <-chan time.Time // until the screen is told again
 	still    <-chan time.Time // until the pen has been held still
-	due      <-chan time.Time // until the next save
+	unsaved  <-chan time.Time // until the next save
 	saving   chan error       // answers the save under way; nil when none is
 	warned   bool             // told on leaving that it is not saved
 }
@@ -88,7 +85,6 @@ func (a *App) write(v *view) {
 	}
 	a.push(view{kind: onNotebook})
 	a.book = &open{n: n}
-	a.d.Screen.Write(true)
 }
 
 // showing notes that a frame of the notebook is on the screen.
@@ -103,17 +99,14 @@ func (a *App) showing(d paint.Drawn) {
 	}
 }
 
-func (a *App) refresh(quick bool) {
-	if err := a.d.Screen.Quick(quick); err != nil {
-		a.d.Log.Printf("the refresh mode: %v", err)
-	}
-}
-
-// waiting is the notebook whose waits are on; one that waits for nothing when
-// none is open.
+// waiting is the notebook whose waits are on; one with only those of the boxes
+// of a sighting when none is open.
 func (a *App) waiting() *open {
 	if a.book != nil {
 		return a.book
+	}
+	if a.jots != nil {
+		return &open{inking: a.jots.inking}
 	}
 	return &open{}
 }
@@ -121,6 +114,9 @@ func (a *App) waiting() *open {
 // pen takes a movement of the pen with all that wait behind it, then redraws
 // what they changed at once (FR-051, NFR-INK-001).
 func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
+	if a.jots != nil {
+		return a.jot(ctx, p)
+	}
 	b := a.book
 	if b == nil {
 		return false // it came as the notebook was left
@@ -137,7 +133,10 @@ func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
 		}
 		if !b.pressing {
 			circled := b.n.Loop() != nil
-			box = box.With(b.moves(p))
+			if p.Phase == surface.Up {
+				b.still = nil
+			}
+			box = box.With(b.moves(b.n, b.geometry().OnPage(p.At, b.look.Lower), p))
 			if circled && b.n.Loop() == nil {
 				b.settling = a.d.After(darkFor)
 			}
@@ -153,7 +152,7 @@ func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
 			more = false
 		}
 	}
-	if b.held = b.held.With(box); !b.takes || b.settling == nil {
+	if b.held = b.held.With(box); b.now() {
 		a.settle()
 	}
 	a.changed()
@@ -163,9 +162,16 @@ func (a *App) pen(ctx context.Context, p surface.Pen) (gone bool) {
 // settle shows what the pen changed since it was last shown. After ink is taken
 // off, the screen is left alone for a while.
 func (a *App) settle() {
+	if j := a.jots; j != nil {
+		box := j.due()
+		a.rejot(box)
+		if j.takes && !box.Empty() {
+			j.settling = a.d.After(settleFor)
+		}
+		return
+	}
 	b := a.book
-	box := b.held
-	b.held, b.settling = ink.Box{}, nil
+	box := b.due()
 	a.redraw(box)
 	if b.takes && !box.Empty() {
 		wait := settleFor
@@ -192,24 +198,6 @@ func (a *App) presses(at image.Point) bool {
 }
 
 func (b *open) geometry() layout.Notebook { return layout.For(b.layout).Notebook }
-
-// moves gives the notebook a movement of the pen.
-func (b *open) moves(p surface.Pen) ink.Box {
-	at := b.geometry().OnPage(p.At, b.look.Lower)
-	_, drew := b.n.Drawing()
-	defer func() {
-		_, draws := b.n.Drawing()
-		b.takes = !drew && !draws && b.n.Loop() == nil
-	}()
-	switch p.Phase {
-	case surface.Down:
-		return b.n.Down(at, p.Nib)
-	case surface.Moved:
-		return b.n.Moved(at, p.Nib)
-	}
-	b.still = nil
-	return b.n.Up()
-}
 
 // redraw draws again what an area of the page takes on the screen, with the
 // selection and the marks that are different now.
@@ -263,8 +251,8 @@ func (a *App) changed() {
 	if b.n.Stirred() {
 		b.still = a.d.After(stillFor)
 	}
-	if b.n.Unsaved() && b.due == nil && b.saving == nil {
-		b.due = a.d.After(saveAfter)
+	if b.n.Unsaved() && b.unsaved == nil && b.saving == nil {
+		b.unsaved = a.d.After(saveAfter)
 	}
 }
 
@@ -296,7 +284,7 @@ func (a *App) hand(fingers int) {
 // save saves the notebook beside the writing.
 func (a *App) save() {
 	b := a.book
-	b.due = nil
+	b.unsaved = nil
 	if b.saving != nil || !b.n.Unsaved() {
 		return
 	}
@@ -332,7 +320,7 @@ func (a *App) saved(err error) {
 func (a *App) flush() {
 	b := a.book
 	b.n.Up()
-	b.due, b.still = nil, nil
+	b.unsaved, b.still = nil, nil
 	if b.saving != nil {
 		b.n.Saved(<-b.saving)
 		b.saving = nil

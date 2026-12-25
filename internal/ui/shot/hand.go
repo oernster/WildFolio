@@ -4,6 +4,7 @@ import (
 	"remarkablepro-common/domain/surface"
 
 	"wildfolio/internal/application"
+	"wildfolio/internal/domain"
 	"wildfolio/internal/domain/ink"
 )
 
@@ -21,6 +22,9 @@ var letters = map[rune]struct {
 	strokes [][][2]float64
 	wide    float64
 }{
+	'1': {[][][2]float64{{{2, -16}, {7, -20}, {7, -10}, {7, 0}}}, 11},
+	'4': {[][][2]float64{{{8, -20}, {0, -6}, {12, -6}}, {{9, -12}, {9, 0}}}, 14},
+	'R': {[][][2]float64{{{1, 0}, {1, -10}, {1, -20}, {9, -18}, {8, -11}, {1, -10}, {10, 0}}}, 12},
 	'S': {[][][2]float64{{{10, -17}, {6, -20}, {1, -17}, {2, -12}, {9, -8}, {10, -3}, {5, 0}, {0, -3}}}, 12},
 	'a': {[][][2]float64{{{8, -9}, {4, -10}, {0, -5}, {3, 0}, {8, -5}, {8, -10}, {8, -2}, {10, 0}}}, 11},
 	'b': {[][][2]float64{{{1, -20}, {1, -9}, {1, 0}, {1, -6}, {5, -10}, {9, -5}, {5, 0}, {1, -2}}}, 11},
@@ -29,6 +33,7 @@ var letters = map[rune]struct {
 	'g': {[][][2]float64{{{8, -9}, {4, -10}, {0, -5}, {3, 0}, {8, -5}, {8, -10}, {8, 3}, {5, 8}, {0, 6}}}, 11},
 	'h': {[][][2]float64{{{1, -20}, {1, -10}, {1, 0}, {1, -6}, {5, -10}, {8, -7}, {8, 0}}}, 11},
 	'i': {[][][2]float64{{{1, -10}, {1, -3}, {3, 0}}, {{2, -15}}}, 5},
+	'k': {[][][2]float64{{{1, -20}, {1, 0}}, {{8, -10}, {1, -4}, {9, 0}}}, 10},
 	'l': {[][][2]float64{{{1, -20}, {1, -3}, {4, 0}}}, 5},
 	'n': {[][][2]float64{{{1, -10}, {1, 0}, {1, -6}, {5, -10}, {8, -7}, {8, 0}}}, 11},
 	'o': {[][][2]float64{{{5, -10}, {0, -5}, {4, 0}, {9, -5}, {5, -10}}}, 11},
@@ -87,6 +92,14 @@ func smooth(p [][2]float64) (out [][2]float64) {
 		}
 	}
 	return append(out, p[len(p)-1])
+}
+
+// jots writes words by hand in a field of a sighting.
+func jots(d *application.Desk, s domain.Sighting, f domain.Field, words string) domain.Sighting {
+	const left, foot = 40, 190
+	n := d.Jot(s, f)
+	says(n, words, left, foot)
+	return s.Written(f, n.Strokes())
 }
 
 // write fills a page as a watcher might and circles some of it.

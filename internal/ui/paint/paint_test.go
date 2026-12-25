@@ -160,7 +160,8 @@ func TestEveryNoteFits(t *testing.T) {
 	t.Parallel()
 	const copied = "/home/root/wildfolio-journal.csv"
 	d := desk()
-	sighting := d.NewSighting(testkit.Moth).Counting(domain.MostCount)
+	sighting := d.NewSighting(testkit.Moth)
+	sighting.Count = domain.MostCount
 	sighting.Date.Month, sighting.Date.Year = time.September, sighting.Date.Year-1
 	if note, saved := d.Save(sighting); !saved {
 		t.Fatal(note)

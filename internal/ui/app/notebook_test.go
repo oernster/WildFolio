@@ -9,7 +9,6 @@ import (
 	commonkit "remarkablepro-common/testkit"
 
 	"wildfolio/internal/application"
-	"wildfolio/internal/domain"
 	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/paint"
@@ -104,8 +103,8 @@ func TestWritingWithThePen(t *testing.T) {
 	commonkit.Eventually(t, "the ink kept", func() bool { return r.books.Writes() == 1 })
 	r.does(paint.Finish, 0)
 	r.sees("sighting Winter moth")
-	if writes, quick := r.screen.Writing(); writes || quick {
-		t.Error("the pen still writes")
+	if writes, quick := r.screen.Writing(); !writes || quick {
+		t.Errorf("on the sighting the pen writes %v, quickly %v", writes, quick)
 	}
 	r.does(paint.Write, 0)
 	r.sees(written + "1 strokes")
@@ -253,7 +252,7 @@ func TestNoNotebookWithoutItsSighting(t *testing.T) {
 	r.journal.WriteErr = errFull
 	r.does(paint.Write, 0)
 	r.sees("sighting Winter moth", application.NoteNotKept)
-	if s := r.journal.Value; len(s) != 0 && s[0] != (domain.Sighting{}) {
+	if s := r.journal.Value; len(s) != 0 && s[0].ID != 0 {
 		t.Errorf("kept %+v", s)
 	}
 }

@@ -64,13 +64,37 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" list", body, join(g.Rows, bar)...)
 		apart(t, name+" find", body, join([]image.Rectangle{g.Typed}, g.Found, boxes(g.Keys))...)
 		apart(t, name+" journal", body, join(g.Entries, bar)...)
-		apart(t, name+" sighting", body, g.Fields...)
+		apart(t, name+" sighting", body, sightingParts(g)...)
+		apart(t, name+" counting", body, join([]image.Rectangle{g.Page}, boxes(g.Digits))...)
 		apart(t, name+" writing", body, join([]image.Rectangle{g.Page}, boxes(g.Letters))...)
 		if !g.MenuControl.In(image.Rect(0, g.NavRule, g.Width, g.Height)) {
 			t.Errorf("%s: the menu's button is at %v", name, g.MenuControl)
 		}
 		if len(g.Months) != domain.Year || len(g.Tiles) != len(domain.Groups) || len(g.Tiles) != len(domain.Habitats) || len(g.Found) == 0 {
 			t.Errorf("%s: %d months, %d tiles and %d rows for what is found", name, len(g.Months), len(g.Tiles), len(g.Found))
+		}
+	}
+}
+
+func sightingParts(g Geometry) []image.Rectangle {
+	parts := g.Fields
+	for _, b := range g.Boxes {
+		parts = append(parts, b.Type, b.Clear, b.Area)
+	}
+	return parts
+}
+
+// FR-069: a box holds the same writing whichever way the tablet is held.
+func TestTheBoxesAreAlikeBothWaysUp(t *testing.T) {
+	t.Parallel()
+	const slack = 1.5
+	for _, g := range both {
+		for f, b := range g.Boxes {
+			whole := Whole(domain.Field(f))
+			foot := b.OnPage(b.Area.Max, false)
+			if dx, dy := foot.X-whole.X1, foot.Y-whole.Y1; max(dx, -dx, dy, -dy) > slack {
+				t.Errorf("%s: box %d holds %v, want %v", g.Layout, f, foot, whole)
+			}
 		}
 	}
 }
@@ -128,6 +152,20 @@ func TestEveryKeyAnswers(t *testing.T) {
 					t.Errorf("%s: %q has %d keys", g.Layout, l, seen[string(l)])
 				}
 			}
+		}
+	}
+}
+
+// FR-032: a number has the ten digits and Delete, nothing else.
+func TestANumberHasDigitsAlone(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		var types string
+		for _, k := range g.Digits[:len(g.Digits)-1] {
+			types += k.Types
+		}
+		if last := g.Digits[len(g.Digits)-1]; types != "1234567890" || last.Does != keys.Delete {
+			t.Errorf("%s: the keys type %q and end in %+v", g.Layout, types, last)
 		}
 	}
 }
