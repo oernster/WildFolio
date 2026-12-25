@@ -1,6 +1,6 @@
 # WildFolio
 
-![The front page for December in landscape: one species leading, seven more with why each is shown and the eight groups along the foot](cmd/screenshot/testdata/wildfolio-front-landscape.png)
+![The front page for December in landscape: one species leading, seven more with why each is shown and the eight groups above them](cmd/screenshot/testdata/wildfolio-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/wildfolio-front-portrait.png).
