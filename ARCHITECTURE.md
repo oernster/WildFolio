@@ -132,6 +132,9 @@ cannot be read, then every pen writes as if pressed half way.
 A change is saved three seconds later beside the loop, else as the page or the
 notebook is left. Undo keeps whole books; they share the strokes they have in common.
 
+The ultra fast mode leaves marks where something was taken away. The loop notes that it
+was. Once nothing has been done for a second it asks AppLoad for a full refresh.
+
 While the notebook is open the pen writes and AppLoad is in its ultra fast mode. A
 question or the menu gives the pen back its taps until it closes.
 

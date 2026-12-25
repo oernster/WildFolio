@@ -124,6 +124,9 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 			book.Take(held)
 			add(tool.name, p.Notebook(book, paint.Look{Open: tool.open}))
 		}
+		circles(book)
+		book.Copy()
+		add("paste", p.Notebook(book, paint.Look{}))
 		add("plant", p.Species(d.Page(at[flower]), ""))
 	}
 	return out, nil

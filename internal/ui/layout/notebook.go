@@ -44,12 +44,14 @@ type Notebook struct {
 	// Panel is the box a tool's choices are in, as tall as it may be; Note
 	// the line that says something is wrong.
 	Panel, Note image.Rectangle
+	// Paste is the button that puts what was copied on the page.
+	Paste image.Rectangle
 	// Buttons is the row along the foot.
 	Buttons image.Rectangle
 }
 
 func (g *Geometry) notebook() {
-	const noteHeight = 90
+	const noteHeight, pasteWide, pasteTall = 90, 300, 100
 	n := &g.Notebook
 	each := func(i int) int { return Margin + i*g.Room()/BarTools }
 	for i := range BarTools {
@@ -61,6 +63,7 @@ func (g *Geometry) notebook() {
 	n.Lower = max(0, ink.Height-float64(n.Area.Dy())/n.Scale)
 	n.Panel = image.Rect(Margin, barHeight+bookFootIn, g.Right(), n.Area.Max.Y-bookFootIn)
 	n.Note = rect(Margin, barHeight+bookFootIn, g.Room(), noteHeight)
+	n.Paste = rect((g.Width-pasteWide)/2, n.Area.Max.Y-bookFootIn-pasteTall, pasteWide, pasteTall)
 	n.Buttons = image.Rect(Margin, n.Foot.Min.Y+bookFootIn, g.MenuControl.Min.X-screens.MenuMargin, n.Foot.Min.Y+bookFootIn+headButH)
 }
 
@@ -70,6 +73,12 @@ func (n Notebook) top(lower bool) float64 {
 		return n.Lower
 	}
 	return 0
+}
+
+// Shown is the part of the page that shows.
+func (n Notebook) Shown(lower bool) ink.Box {
+	from, to := n.OnPage(n.Area.Min, lower), n.OnPage(n.Area.Max, lower)
+	return ink.Box{X0: from.X, Y0: from.Y, X1: to.X, Y1: to.Y}
 }
 
 // OnPage is where on the page a pixel is.

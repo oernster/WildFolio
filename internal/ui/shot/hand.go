@@ -109,10 +109,14 @@ func write(n *application.Notebook) {
 	says(n, "seven yet to go by noon", left, firstLine+10*line)
 	n.Layer(application.LayerAdd)
 	n.OnLayer(0)
+	circles(n)
+}
 
-	t := first
+// circles selects the words "a soft trill".
+func circles(n *application.Notebook) {
+	t := n.Tools()
 	t.Tool = application.Selects
 	n.Take(t)
-	round := [][2]float64{{left + 440, firstLine + 4*line - 20}, {left + 1100, firstLine + 4*line - 20}, {left + 1100, firstLine + 5*line + 40}, {left + 440, firstLine + 5*line + 40}}
+	round := [][2]float64{{510, 618}, {1170, 618}, {1170, 770}, {510, 770}}
 	passes(n, round, func(p [2]float64) ink.Point { return ink.Point{X: p[0], Y: p[1]} })
 }

@@ -21,6 +21,38 @@ import (
 	"wildfolio/testkit"
 )
 
+// NFR-INK-003: from a tap on a tool to its choices handed to AppLoad, beside
+// the whole page drawn again.
+func BenchmarkTool(b *testing.B) {
+	fonts, err := canvas.NewFonts()
+	if err != nil {
+		b.Fatal(err)
+	}
+	d := application.Open(testkit.Guide(), application.Ports{
+		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Now: time.Now, Log: &commonkit.Log{},
+	})
+	_, n, _ := d.Write(d.NewSighting(testkit.Moth))
+	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
+	shared := make([]byte, qtfb.Bytes(size))
+	g, look := layout.Portrait, paint.Look{Open: paint.Pens}
+	p := paint.New(g, fonts, screens.About{}, paint.NewAlbum(nil, &commonkit.Log{}))
+	whole := p.Notebook(n, look)
+	for name, parts := range map[string][]image.Rectangle{
+		"tool": {image.Rect(0, 0, g.Width, g.Notebook.Area.Min.Y)}, "choices": {whole.Panel}, "page": {whole.Frame.Rect},
+	} {
+		b.Run(name, func(b *testing.B) {
+			for b.Loop() {
+				for _, part := range parts {
+					p.NotebookPart(whole.Frame, n, look, part)
+					if _, err := qtfb.PackPart(shared, whole.Frame, part, size, qtfb.TurnNone); err != nil {
+						b.Fatal(err)
+					}
+				}
+			}
+		})
+	}
+}
+
 // NFR-INK-001: from a movement of the pen to the part it changed handed to
 // AppLoad, on a page of 2,000 strokes, a long stroke under way.
 func BenchmarkInk(b *testing.B) {

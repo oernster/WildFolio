@@ -159,6 +159,33 @@ func TestASelectionOutOfSight(t *testing.T) {
 	}
 }
 
+// FR-058: the buttons of what is selected keep clear of Paste, wherever on the
+// page it is.
+func TestPasteKeepsClear(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		p := painterIn(t, g, NewAlbum(noPicture, &commonkit.Log{}))
+		n := filled(t)
+		n.Copy()
+		shown := g.Notebook.Shown(false)
+		n.Delete()
+		for y := shown.Y0; y < shown.Y1; y += 40 {
+			n.Paste(ink.Box{X1: ink.Width, Y0: y, Y1: y})
+			spots := p.Notebook(n, Look{}).Spots
+			i := slices.IndexFunc(spots, func(s Spot) bool { return s.Act == PasteInk })
+			if i < 0 {
+				t.Fatal("there is no Paste")
+			}
+			for _, s := range spots {
+				if s.Act != PasteInk && s.Box.Overlaps(spots[i].Box) {
+					t.Errorf("%s: at %.0f %+v is over Paste", g.Layout, y, s)
+				}
+			}
+			n.Undo()
+		}
+	}
+}
+
 // Every word of a notebook is said whole and no two places to tap lie over
 // each other, with as many pages and layers as there may be.
 func TestANotebookFits(t *testing.T) {

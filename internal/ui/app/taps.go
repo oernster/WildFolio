@@ -24,7 +24,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	}
 	if s.Act == paint.Menu {
 		a.aside(func() { gone = a.menu(ctx) })
-	} else if a.inks(s.Act) {
+	} else if a.quickly(s) {
 		return false
 	} else {
 		faulted := true

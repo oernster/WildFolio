@@ -107,6 +107,37 @@ func TestDraggingWhatIsSelected(t *testing.T) {
 	}
 }
 
+// FR-058: the Paste button puts a copy in the middle of what shows, the next
+// beside it; a tap that slips a little still pastes.
+func TestPastingWithoutAim(t *testing.T) {
+	t.Parallel()
+	_, n, _ := selecting(t)
+	view := ink.Box{X1: 1000, Y1: 1000}
+	if n.Forget(); !n.Paste(view).Empty() || count(n) != 2 {
+		t.Error("nothing copied is pasted")
+	}
+	n.Cut()
+	for i, want := range []float64{500, 500 + pasteBeside} {
+		n.Paste(view)
+		if b, any := n.Selected(); !any || count(n) != i+2 || !hits(b.Centre(), want, want) {
+			t.Errorf("paste %d is at %v of %d", i, b, count(n))
+		}
+	}
+	n.Paste(ink.Box{X1: 100, Y1: 100})
+	if b, _ := n.Selected(); !hits(b.Centre(), 50, 50) {
+		t.Errorf("with no room beside it a copy is at %v", b)
+	}
+	draws(n, at(1500, 1500)) // lets go
+	was := count(n)
+	if draws(n, at(700, 900), at(700+leastLoop-10, 900)); count(n) != was+1 {
+		t.Error("a tap that slips does not paste")
+	}
+	draws(n, at(1500, 1500))
+	if draws(n, at(700, 1200), at(700+leastLoop+10, 1200)); count(n) != was+1 {
+		t.Error("a loop round nothing pastes")
+	}
+}
+
 // FR-058: what is copied can be pasted again and again, in any notebook.
 func TestCopyingAndPasting(t *testing.T) {
 	t.Parallel()

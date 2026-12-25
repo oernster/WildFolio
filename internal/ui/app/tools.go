@@ -37,12 +37,69 @@ func (a *App) aside(show func()) {
 	a.d.Screen.Write(true)
 }
 
-// inks does what changes only part of the page; done is false for anything
-// else.
-func (a *App) inks(act paint.Act) (done bool) {
+// quickly does what changes only part of the screen, drawing only that; done is
+// false for anything else.
+func (a *App) quickly(s paint.Spot) (done bool) {
 	if a.book == nil {
 		return false
 	}
+	faulted := true
+	a.guard(func() { done, faulted = a.picks(s) || a.inks(s.Act), false })
+	if faulted {
+		return true // the screen that says so stays
+	}
+	if done {
+		a.book.worn = true
+		a.changed()
+	}
+	return done
+}
+
+// picks takes up a tool or changes one.
+func (a *App) picks(s paint.Spot) bool {
+	b := a.book
+	n, t := b.n, b.n.Tools()
+	switch s.Act {
+	case paint.Tool:
+		a.tool(s.At)
+	case paint.PickPen:
+		n.Take(t.WithPen(ink.Pen(s.At)))
+	case paint.PickThickness:
+		n.Take(t.WithThickness(ink.Thickness(s.At)))
+	case paint.PickHue:
+		n.Take(t.WithHue(ink.Hue(s.At)))
+	case paint.PickRubber:
+		t.Tool, t.Rubber = application.Rubs, application.Rubber(s.At)
+		n.Take(t)
+	case paint.RubRound:
+		t.Tool = application.RubsRound
+		n.Take(t)
+	case paint.Forget:
+		b.look.Open = paint.Shut
+		n.Forget()
+	default:
+		return false
+	}
+	a.retooled()
+	return true
+}
+
+// retooled draws the tools again with the choices that opened or shut and lets
+// go of what was selected: a whole page took too long to answer a tap.
+func (a *App) retooled() {
+	b := a.book
+	if b.frame == nil {
+		return
+	}
+	shut, g := b.panel, b.geometry()
+	a.part(image.Rect(0, 0, b.frame.Rect.Max.X, g.Area.Min.Y))
+	a.part(shut.Union(b.panel))
+	a.redraw(ink.Box{})
+	b.worn = true
+}
+
+// inks does what changes only the ink.
+func (a *App) inks(act paint.Act) bool {
 	n := a.book.n
 	var box ink.Box
 	switch act {
@@ -56,11 +113,12 @@ func (a *App) inks(act paint.Act) (done bool) {
 		box = n.Cut()
 	case paint.DropInk:
 		box = n.Delete()
+	case paint.PasteInk:
+		box = n.Paste(a.book.geometry().Shown(a.book.look.Lower))
 	default:
 		return false
 	}
 	a.redraw(box)
-	a.changed()
 	return true
 }
 
@@ -97,7 +155,7 @@ func (a *App) tool(i int) {
 // notebook answers a tap on the notebook.
 func (a *App) notebook(ctx context.Context, s paint.Spot) (gone bool) {
 	b := a.book
-	n, t := b.n, b.n.Tools()
+	n := b.n
 	defer func() {
 		if a.book != nil {
 			a.changed()
@@ -106,8 +164,6 @@ func (a *App) notebook(ctx context.Context, s paint.Spot) (gone bool) {
 	switch s.Act {
 	case paint.Finish:
 		a.leave()
-	case paint.Tool:
-		a.tool(s.At)
 	case paint.Turn:
 		n.Turn(s.At)
 		a.save()
@@ -118,24 +174,9 @@ func (a *App) notebook(ctx context.Context, s paint.Spot) (gone bool) {
 		return a.sure(ctx, n.Page().Blank(), application.RemovePageAsk, application.RemovePageYes, n.RemovePage)
 	case paint.Half:
 		b.look.Lower = !b.look.Lower
-	case paint.PickPen:
-		n.Take(t.WithPen(ink.Pen(s.At)))
-	case paint.PickThickness:
-		n.Take(t.WithThickness(ink.Thickness(s.At)))
-	case paint.PickHue:
-		n.Take(t.WithHue(ink.Hue(s.At)))
-	case paint.PickRubber:
-		t.Tool, t.Rubber = application.Rubs, application.Rubber(s.At)
-		n.Take(t)
-	case paint.RubRound:
-		t.Tool = application.RubsRound
-		n.Take(t)
 	case paint.EmptyPage:
 		b.look.Open = paint.Shut
 		n.Empty()
-	case paint.Forget:
-		b.look.Open = paint.Shut
-		n.Forget()
 	case paint.OnLayer:
 		n.OnLayer(s.At)
 	case paint.HideLayer:
@@ -166,6 +207,6 @@ func (a *App) sure(ctx context.Context, safe bool, asks, yes string, does func()
 func (a *App) missed(ctx context.Context, at image.Point) {
 	if b := a.book; b != nil && b.look.Open != paint.Shut && !at.In(b.panel) {
 		b.look.Open = paint.Shut
-		a.draw(ctx)
+		a.guard(func() { a.retooled(); a.changed() })
 	}
 }

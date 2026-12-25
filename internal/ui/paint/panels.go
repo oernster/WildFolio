@@ -36,7 +36,7 @@ const (
 	roundLabel  = "Erase what I circle"
 	emptyLabel  = "Erase the page"
 	forgetLabel = "Clear clipboard"
-	howToSelect = "Draw round ink to select it. What you copy or cut is pasted where you tap."
+	howToSelect = "Draw round ink to select it. Then Paste puts it on any page, as a tap there does."
 	hideLabel   = "Hide"
 	showLabel   = "Show"
 )
@@ -51,8 +51,17 @@ const (
 	hueTall   = 160
 )
 
-// panel draws the choices of the tool that is open; it answers their box.
+// panel draws the choices of the tool that is open; it answers their box with
+// the white round it.
 func (s *sheet) panel(n *application.Notebook, l Look) image.Rectangle {
+	r := s.choices(n, l)
+	if r.Empty() {
+		return r
+	}
+	return r.Inset(-panelGap)
+}
+
+func (s *sheet) choices(n *application.Notebook, l Look) image.Rectangle {
 	t := n.Tools()
 	switch l.Open {
 	case Pens:

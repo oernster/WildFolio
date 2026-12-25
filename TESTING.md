@@ -88,13 +88,14 @@ or overlaps with any tool's choices open.
 finding each place to tap as the painter answers it: every control, going back, a
 turn on each screen, an article fetched, kept, late or refused, faults beside the
 loop and in drawing. Its pen writes, rubs out, circles, is held still and taps the
-tools; ink is saved by itself, on leaving and as the window closes. It counts the requests: none before an article is asked for.
+tools; ink is saved by itself, on leaving and as the window closes; marks are cleared once the
+pen rests. It counts the requests: none before an article is asked for.
 
 `tests/fit` lays out every page of the real guide: each species, month, list and
 comparison and the answers to each question, for all five regions in both layouts.
 No word may be cut and no two places to tap may overlap.
 
-`cmd/screenshot` compares 49 screens over the real guide with their golden images.
+`cmd/screenshot` compares 51 screens over the real guide with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

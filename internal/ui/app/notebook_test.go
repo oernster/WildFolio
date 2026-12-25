@@ -16,8 +16,8 @@ import (
 	"wildfolio/testkit"
 )
 
-// waits are the two a notebook makes, each over when the test says so.
-type waits struct{ still, save chan time.Time }
+// waits are those a notebook makes, each over when the test says so.
+type waits struct{ still, save, clean chan time.Time }
 
 func (w waits) after(d time.Duration) <-chan time.Time {
 	switch d {
@@ -25,6 +25,8 @@ func (w waits) after(d time.Duration) <-chan time.Time {
 		return w.still
 	case saveAfter:
 		return w.save
+	case cleanAfter:
+		return w.clean
 	}
 	return time.After(d)
 }
@@ -33,7 +35,7 @@ const written = "notebook Winter moth, 22 December 2026, Page 1 of 1, "
 
 // writing is a new sighting of the winter moth with its notebook open.
 func writing(t *testing.T) (*rig, waits) {
-	r, w := newRig(t), waits{make(chan time.Time), make(chan time.Time)}
+	r, w := newRig(t), waits{make(chan time.Time), make(chan time.Time), make(chan time.Time)}
 	r.after = w.after
 	r.start()
 	r.sees(firstPage)
@@ -135,91 +137,6 @@ func TestHoldingStillStraightens(t *testing.T) {
 	}
 }
 
-// FR-056 to FR-059: circled ink is copied, cut and pasted; buttons and fingers
-// undo and redo.
-func TestSelectingAndUndoing(t *testing.T) {
-	t.Parallel()
-	r, _ := writing(t)
-	r.line(600)
-	r.line(900)
-	r.does(paint.Tool, layout.BarSelect)
-	r.sees("2 strokes, open 0")
-	round := func() {
-		r.stroke(image.Pt(250, 500), image.Pt(950, 500), image.Pt(950, 700), image.Pt(250, 700), image.Pt(250, 500))
-	}
-	round()
-	r.again("2 strokes")
-	r.does(paint.CopyInk, 0)
-	r.does(paint.CutInk, 0)
-	r.again("1 strokes")
-	r.stroke(image.Pt(600, 1300)) // pastes
-	r.again("2 strokes")
-	r.does(paint.DropInk, 0)
-	r.again("1 strokes")
-	r.screen.Hand(undoFingers)
-	r.again("2 strokes")
-	r.screen.Hand(redoFingers)
-	r.again("1 strokes")
-	r.does(paint.Undo, layout.BarUndo)
-	r.again("2 strokes")
-	r.does(paint.Redo, layout.BarRedo)
-	r.again("1 strokes")
-	r.does(paint.Tool, layout.BarSelect)
-	r.sees("open 4")
-	r.does(paint.Forget, 0)
-	r.sees("open 0")
-}
-
-// FR-052 to FR-055: a tool's choices open at a second tap, change what the pen
-// does and shut as it writes.
-func TestTheTools(t *testing.T) {
-	t.Parallel()
-	r, _ := writing(t)
-	r.does(paint.Tool, layout.BarPen)
-	r.sees("open 1")
-	r.does(paint.PickPen, int(ink.Marker))
-	r.sees("open 1")
-	r.does(paint.PickThickness, int(ink.Thick))
-	r.sees("open 1")
-	r.does(paint.PickHue, int(ink.Red))
-	r.sees("open 1")
-	r.line(1700)
-	r.sees("0 strokes, open 0")
-	r.again("1 strokes, open 0")
-	r.does(paint.Tool, layout.BarHighlighter)
-	r.sees("open 0")
-	r.does(paint.Tool, layout.BarHighlighter)
-	r.sees("open 2")
-	r.screen.Tap(image.Pt(800, 1800))
-	r.sees("open 0")
-	r.line(1200)
-	r.does(paint.Tool, layout.BarEraser)
-	r.sees("2 strokes, open 0")
-	r.does(paint.Tool, layout.BarEraser)
-	r.sees("open 3")
-	r.does(paint.PickRubber, int(application.LargeRubber))
-	r.sees("open 3")
-	r.does(paint.Tool, layout.BarEraser)
-	r.sees("open 0")
-	r.stroke(image.Pt(290, 1200), image.Pt(910, 1200))
-	r.again("1 strokes")
-	r.does(paint.Tool, layout.BarEraser)
-	r.sees("open 3")
-	r.does(paint.RubRound, 0)
-	r.sees("open 3")
-	r.does(paint.EmptyPage, 0)
-	r.sees("0 strokes, open 0")
-	r.does(paint.Undo, layout.BarUndo)
-	r.does(paint.Finish, 0)
-	r.sees("sighting")
-	if s := r.kept().Page().Layer().Strokes; len(s) != 1 || s[0].Pen != ink.Marker || s[0].Hue != ink.Red {
-		t.Errorf("kept %+v", s)
-	}
-	if got := r.state.Value.Tools; got == nil || got.Pen != ink.Marker || got.Thickness != ink.Thick || got.Rubber != application.LargeRubber {
-		t.Errorf("the tools kept are %+v", got)
-	}
-}
-
 // FR-060 to FR-062: pages, layers and paper; what holds ink is asked about
 // before it goes.
 func TestPagesLayersAndPaper(t *testing.T) {
@@ -244,7 +161,7 @@ func TestPagesLayersAndPaper(t *testing.T) {
 	r.sees("Page 1 of 2, 1 strokes")
 
 	r.does(paint.Tool, layout.BarLayers)
-	r.sees("open 5")
+	r.again("open 5")
 	r.does(paint.DoLayer, int(application.LayerAdd))
 	r.sees("0 strokes, open 5")
 	r.does(paint.OnLayer, 0)
@@ -256,7 +173,7 @@ func TestPagesLayersAndPaper(t *testing.T) {
 	r.chooses(0, 1)
 	r.sees("0 strokes, open 5")
 	r.does(paint.Tool, layout.BarPaper)
-	r.sees("open 6")
+	r.again("open 6")
 	r.does(paint.PickPaper, int(ink.Dotted))
 	r.sees("open 6")
 	r.does(paint.Finish, 0)

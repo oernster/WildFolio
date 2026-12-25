@@ -433,9 +433,13 @@ Acceptance: a word dragged 100 px right has each point 100 px further right.
 
 **FR-058 Copy, Cut, Delete and Paste** (Must)
 WildFolio shall offer Copy, Cut and Delete beneath the box. While something is copied
-or cut, a tap with the pen in Select shall paste it there, on any page of any
-sighting, as often as wanted, until "Clear clipboard" is tapped or the app closes.
-Acceptance: a word cut from a robin's page is pasted twice on a waxwing's.
+or cut, WildFolio shall show a Paste button at the foot of the page in Select, on any
+page of any sighting, until "Clear clipboard" is tapped or the app closes. Paste puts it
+in the middle of what shows, else beside what is selected; a tap with the pen puts it
+there. A pen that slips less than 40 units round no ink has tapped. What is pasted is
+selected, so it can be dragged at once.
+Acceptance: a word cut from a robin's page is pasted twice on a waxwing's with the
+button, the second beside the first.
 
 **FR-059 Undo and redo** (Must)
 WildFolio shall undo and redo each stroke, erasing, change of a selection, paste, page
@@ -486,6 +490,18 @@ WildFolio shall say on the button of FR-036's question how many written pages a 
 and remove its notebook with it.
 Acceptance: the button of the question reads "Remove it with its 2 written pages".
 
+**FR-067 No marks left behind** (Must)
+When ink, a box or a tool's choices have been taken off the screen and nothing has
+been done for a second, WildFolio shall ask AppLoad for a full refresh, never with the
+pen down. Writing alone asks for none.
+Acceptance: after rubbing out a word one refresh is asked for, after writing one none.
+
+**FR-068 Fingers beside the pen** (Must)
+While a notebook is open, WildFolio shall take a finger's tap on any button, even with
+a hand resting on the screen, except within a quarter of a second of the pen moving. A
+finger never draws.
+Acceptance: with one touch held, a second finger's tap a second later counts as one.
+
 Not offered: turning handwriting into typed text. The tablet's own notebooks use a
 licensed recogniser; none was found that is free, works without a network and is
 written in Go. A notebook is not in the copy of FR-038.
@@ -516,6 +532,7 @@ new layout.
 | NFR-OFFLINE-001 | Every screen but an article not yet fetched works with the network off | Every screen test runs with a source that refuses |
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every screen; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-INK-001 | From a pen's movement reaching the application to asking AppLoad for its redraw takes at most 10 ms at the 95th percentile, with 2,000 strokes on the page | A timing run on the tablet |
+| NFR-INK-003 | A tap on a tool draws the tools and its choices, never the page; it hands them to AppLoad: the tools within 100 ms, its choices within 300 ms | A timing run on the tablet; a test of what is drawn |
 | NFR-INK-002 | The notebook opens in AppLoad's ultra fast refresh mode, chosen by hand from its five; every other screen uses the content mode | The shared `qtfb` test |
 | NFR-START-001 | The front page shows within 5 seconds of launch | Stopwatch on the tablet |
 | NFR-MEMORY-001 | The application holds at most 150 MB of memory of its own after 50 species' pages; the built-in guide, which the system pages in and out, is counted apart | A reading on the tablet |

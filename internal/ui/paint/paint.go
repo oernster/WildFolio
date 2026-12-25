@@ -78,6 +78,7 @@ const (
 	CopyInk       // what is selected
 	CutInk        // what is selected
 	DropInk       // what is selected
+	PasteInk      // what was copied
 	Forget        // what was copied
 	OnLayer       // the layer to write on
 	HideLayer     // the layer to hide, else show

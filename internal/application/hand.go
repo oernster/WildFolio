@@ -46,6 +46,12 @@ const (
 	steady = 6
 	// tapped is how far it may stray in a tap.
 	tapped = 12
+	// leastLoop is how far a loop reaches at least; a smaller one that takes no
+	// ink was meant as a tap.
+	leastLoop = 40
+	// pasteBeside is how far down and across from what is selected the Paste
+	// button puts a copy.
+	pasteBeside = 60
 )
 
 // hand is the pen while it is down.
@@ -56,6 +62,7 @@ type hand struct {
 	last   ink.Point
 	line   []ink.Point // the stroke or the loop so far
 	strays bool        // too far for a tap
+	loops  bool        // far enough for a loop
 	set    bool        // the stroke has become a shape
 	gone   ink.Box     // where a rubber took ink
 
@@ -108,6 +115,9 @@ func (n *Notebook) Moved(p ink.Point, nib surface.Nib) ink.Box {
 	}
 	if !near(h.first, p, tapped) {
 		h.strays = true
+	}
+	if !near(h.first, p, leastLoop) {
+		h.loops = true
 	}
 	switch h.does {
 	case rubbing:
@@ -181,13 +191,13 @@ func (n *Notebook) circled(h hand) ink.Box {
 	loop := ink.Around(h.line)
 	had := len(n.picked) > 0
 	n.picked = nil
-	if !h.strays {
+	at := n.Page().Circled(h.line)
+	if !h.strays || !h.loops && len(at) == 0 {
 		if n.Tools().Tool == Selects && !had && len(n.desk.clipboard) > 0 {
 			return n.paste(h.first).With(loop)
 		}
 		return loop
 	}
-	at := n.Page().Circled(h.line)
 	if n.Tools().Tool == Selects {
 		n.picked = at
 	} else if len(at) > 0 {
@@ -310,8 +320,25 @@ func (n *Notebook) Delete() ink.Box {
 func (n *Notebook) Pastes() bool { return len(n.desk.clipboard) > 0 }
 func (n *Notebook) Forget()      { n.desk.clipboard = nil }
 
+// Paste puts what was copied beside what is selected, else in the middle of
+// view, the part of the page that shows.
+func (n *Notebook) Paste(view ink.Box) ink.Box {
+	if !n.Pastes() {
+		return ink.Box{}
+	}
+	at := view.Centre()
+	if b, any := n.Selected(); any {
+		c := b.Centre()
+		if beside := (ink.Point{X: c.X + pasteBeside, Y: c.Y + pasteBeside}); view.Has(beside) {
+			at = beside
+		}
+	}
+	return n.paste(at)
+}
+
 // paste puts what was copied about a point, selected.
 func (n *Notebook) paste(p ink.Point) ink.Box {
+	n.picked = nil
 	c := ink.Covered(n.desk.clipboard).Centre()
 	put := ink.ChangedAll(n.desk.clipboard, ink.Shift(p.X-c.X, p.Y-c.Y))
 	box := ink.Covered(put)

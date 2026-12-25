@@ -166,7 +166,7 @@ func (a *App) Run(ctx context.Context) {
 	}()
 	a.draw(ctx)
 	for {
-		still, due, saving := a.waits()
+		still, due, clean, saving := a.waits()
 		select {
 		case <-ctx.Done():
 			return
@@ -182,6 +182,8 @@ func (a *App) Run(ctx context.Context) {
 			a.guard(a.held)
 		case <-due:
 			a.save()
+		case <-clean:
+			a.cleaned()
 		case err := <-saving:
 			a.guard(func() { a.saved(err) })
 		case n := <-a.d.Screen.Hands():
