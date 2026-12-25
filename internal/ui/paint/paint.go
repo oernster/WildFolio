@@ -56,10 +56,33 @@ const (
 	Count                    // how many more
 	Certain                  // the sighting is sure
 	Unsure                   // it is not
-	Place                    // write a place
-	Note                     // write a note
+	Place                    // type a place
+	Note                     // type a note
+	Write                    // write with the pen
 	Save                     // the sighting
 	Remove                   // the sighting
+
+	Finish        // leave the notebook
+	Tool          // the tool's place along the top
+	Undo          // the last change
+	Redo          // the last undone
+	AddPage       // after the one showing
+	RemovePage    // the one showing
+	Half          // the other half of the page
+	PickPen       // the pen
+	PickThickness // the thickness
+	PickHue       // the colour
+	PickRubber    // the eraser's size
+	RubRound      // erase what is circled
+	EmptyPage     // erase the page
+	CopyInk       // what is selected
+	CutInk        // what is selected
+	DropInk       // what is selected
+	Forget        // what was copied
+	OnLayer       // the layer to write on
+	HideLayer     // the layer to hide, else show
+	DoLayer       // what to do with the layer written on
+	PickPaper     // the paper
 )
 
 // Spot is a place on a frame that answers a tap.
@@ -70,11 +93,13 @@ type Spot struct {
 }
 
 // Drawn is a frame with the places on it that answer. Cut are the words that
-// had to be shortened to fit; only what a reader wrote may be among them.
+// had to be shortened to fit; only what a reader wrote may be among them. Panel
+// is where a notebook's open choices are, so that no ink is drawn through them.
 type Drawn struct {
 	Frame *image.RGBA
 	Spots []Spot
 	Cut   []string
+	Panel image.Rectangle
 }
 
 // menuButtons are the menu's buttons in their places; Close is named by Menu.
@@ -170,6 +195,14 @@ type sheet struct {
 	g     layout.Geometry
 	spots []Spot
 	cut   []string
+	hung  []hung
+}
+
+// hung is a picture's place on a sheet.
+type hung struct {
+	want
+	box  image.Rectangle
+	left bool
 }
 
 func (p *Painter) sheet() *sheet {
@@ -184,6 +217,7 @@ func (s *sheet) spot(box image.Rectangle, act Act, at int) {
 // beneath it; it answers the frame.
 func (s *sheet) done(marked int, credit string) Drawn {
 	const ruleWidth = 3
+	s.hang()
 	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
 	foot := screens.Foot{Labels: navLabels, Sign: footSign, Left: layout.Margin, Top: s.g.NavY, Menu: s.g.MenuControl}
 	s.p.screens.Foot(s.Canvas, foot, marked)
@@ -192,7 +226,7 @@ func (s *sheet) done(marked int, credit string) Drawn {
 	}
 	s.spot(s.g.MenuControl, Menu, 0)
 	s.line(credit, image.Pt(layout.Margin, s.g.CreditY), s.g.Room(), layout.CreditPx, canvas.Sans)
-	return Drawn{s.Img, s.spots, s.cut}
+	return Drawn{Frame: s.Img, Spots: s.spots, Cut: s.cut}
 }
 
 // line draws a line cut to room and answers where it ends.
@@ -290,11 +324,26 @@ func held(page, n, per int) (at, pages int) {
 	return min(page, pages-1), pages
 }
 
-// picture draws a species' picture whole inside r (FR-012), at its left or in
-// its middle, with a line round it.
+// picture gives a species' picture its place r, drawn once the sheet is done.
 func (s *sheet) picture(key int, r image.Rectangle, left bool) {
+	s.hung = append(s.hung, hung{want{key, r.Size()}, r, left})
+}
+
+// hang draws the pictures given places, all made at once.
+func (s *sheet) hang() {
+	wants := make([]want, len(s.hung))
+	for i, h := range s.hung {
+		wants[i] = h.want
+	}
+	for i, img := range s.p.album.All(wants) {
+		s.show(img, s.hung[i].box, s.hung[i].left)
+	}
+}
+
+// show draws a picture whole inside r (FR-012), at its left or in its middle,
+// with a line round it; a grey box for none.
+func (s *sheet) show(img image.Image, r image.Rectangle, left bool) {
 	const edge = 2
-	img := s.p.album.At(key, r.Size())
 	if img == nil {
 		s.Panel(r, 0, edge, theme.Idle, theme.Black)
 		return

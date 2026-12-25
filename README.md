@@ -6,7 +6,7 @@
 tablet shows the [portrait page](cmd/screenshot/testdata/wildfolio-front-portrait.png).
 A tap opens [a species](cmd/screenshot/testdata/wildfolio-species-landscape.png);
 [Identify](cmd/screenshot/testdata/wildfolio-identify-landscape.png) helps put a name
-to one.*
+to one. Each sighting has [pages to write on](cmd/screenshot/testdata/wildfolio-notebook-portrait.png).*
 
 A field guide to the wildlife of the United Kingdom for the reMarkable Paper Pro.
 It shows which species people record in each month, helps you put a name to what
@@ -47,6 +47,10 @@ likes to know what is about at this time of year.
   be compared side by side.
 - **Journal** keeps what you saw, when and how many, with a place and a note of
   your own if you want them. It can be saved as a CSV file.
+- **Write with the pen** on pages of their own for each sighting: nine pens in ten
+  colours, erasers, undo, up to five layers and four kinds of paper. Circle ink to
+  move, resize, turn, copy or cut it; hold the pen still to straighten a line or shape.
+  What you write is saved as you go.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
 ## What it does not claim
@@ -56,6 +60,7 @@ likes to know what is about at this time of year.
   amphibians, invertebrates, flowers, trees and shrubs, fungi and the seashore.
 - It never says where a species has been found: no place finer than a nation is
   in the app or in this repository.
+- It does not turn handwriting into typed text. Your pages are not in the CSV file.
 - It has no camera, no account and no AI. Your journal never leaves the tablet.
   The only requests it makes are for an article you ask to read. Each names the
   app, its version and this page, as Wikipedia asks.

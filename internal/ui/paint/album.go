@@ -1,7 +1,10 @@
 package paint
 
 import (
+	"fmt"
 	"image"
+	"slices"
+	"sync"
 
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/ui/canvas"
@@ -30,23 +33,64 @@ func NewAlbum(read func(key int) (image.Image, error), log logging.Logger) *Albu
 	return &Album{read: read, log: log, held: map[want]image.Image{}}
 }
 
-// At is the whole picture of a species as large as room lets it be; nil, with
-// a line in the log, when it cannot be read.
-func (a *Album) At(key int, room image.Point) image.Image {
-	w := want{key, room}
-	if img, ok := a.held[w]; ok {
-		return img
+// All are the whole pictures of a page, each as large as its room lets it be;
+// nil, with a line in the log, for one that cannot be read. Those not held are
+// made side by side: one after another, a page of eight took over a second
+// on the tablet.
+func (a *Album) All(page []want) []image.Image {
+	var missing []want
+	for _, w := range page {
+		if _, ok := a.held[w]; !ok && !slices.Contains(missing, w) {
+			missing = append(missing, w)
+		}
 	}
-	img, err := a.read(key)
+	made, faults := make([]image.Image, len(missing)), make([]error, len(missing))
+	var wait sync.WaitGroup
+	for i, w := range missing {
+		wait.Go(func() { made[i], faults[i] = a.fit(w) })
+	}
+	wait.Wait()
+	fresh := map[want]image.Image{}
+	for i, w := range missing {
+		if faults[i] != nil {
+			a.log.Printf("picture of %d: %v", w.key, faults[i])
+			continue
+		}
+		fresh[w] = made[i]
+	}
+	out := make([]image.Image, len(page))
+	for i, w := range page {
+		if out[i] = a.held[w]; out[i] == nil {
+			out[i] = fresh[w]
+		}
+	}
+	for i, w := range missing {
+		if faults[i] == nil {
+			a.hold(w, made[i])
+		}
+	}
+	return out
+}
+
+// fit reads a picture and scales it. A panic is a picture that cannot be read:
+// left alone on its own goroutine it would end the app.
+func (a *Album) fit(w want) (img image.Image, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			img, err = nil, fmt.Errorf("a fault: %v", r)
+		}
+	}()
+	whole, err := a.read(w.key)
 	if err != nil {
-		a.log.Printf("picture of %d: %v", key, err)
-		return nil
+		return nil, err
 	}
+	return canvas.Fit(whole, canvas.Inside(whole.Bounds().Size(), w.room)), nil
+}
+
+func (a *Album) hold(w want, img image.Image) {
 	if len(a.order) == albumMost {
 		delete(a.held, a.order[0])
 		a.order = a.order[1:]
 	}
-	fit := canvas.Fit(img, canvas.Inside(img.Bounds().Size(), room))
-	a.held[w], a.order = fit, append(a.order, w)
-	return fit
+	a.held[w], a.order = img, append(a.order, w)
 }

@@ -84,8 +84,9 @@ var (
 func (p *Painter) Sighting(title, note string, sighting domain.Sighting) Drawn {
 	const (
 		chooseLabel = "Choose the species"
-		writePlace  = "Write a place"
-		writeNote   = "Write a note"
+		typePlace   = "Type a place"
+		typeNote    = "Type a note"
+		writeLabel  = "Write with the pen"
 		long        = 640
 		short       = 300
 	)
@@ -107,8 +108,8 @@ func (p *Painter) Sighting(title, note string, sighting domain.Sighting) Drawn {
 	s.buttons(s.field(layout.FieldCount, "Number seen", strconv.Itoa(sighting.Count)), step, steps...)
 	s.buttons(s.field(layout.FieldSure, "Are you sure of the species?", ""), short,
 		choice{application.Sure, sighting.Sure, Certain, 0}, choice{application.NotSure, !sighting.Sure, Unsure, 0})
-	s.buttons(s.field(layout.FieldPlace, application.PlaceField, sighting.Place), long, choice{writePlace, false, Place, 0})
-	s.buttons(s.field(layout.FieldNote, application.NoteField, sighting.Note), long, choice{writeNote, false, Note, 0})
+	s.buttons(s.field(layout.FieldPlace, application.PlaceField, sighting.Place), long, choice{typePlace, false, Place, 0})
+	s.buttons(s.field(layout.FieldNote, application.NoteField, sighting.Note), long, choice{typeNote, false, Note, 0}, choice{writeLabel, true, Write, 0})
 
 	last := s.g.Fields[layout.FieldSave]
 	if note != "" {

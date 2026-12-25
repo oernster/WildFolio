@@ -11,13 +11,18 @@ import (
 	"remarkablepro-common/application/logging"
 
 	"wildfolio/internal/domain"
+	"wildfolio/internal/domain/ink"
 )
 
 // Logger is where failures go.
 type Logger = logging.Logger
 
-// State is what the guide remembers beside the journal.
-type State struct{ Region domain.Region }
+// State is what the guide remembers beside the journal. Tools is nil until the
+// first are chosen.
+type State struct {
+	Region domain.Region
+	Tools  *Tools `json:",omitempty"`
+}
 
 // Store keeps one thing between runs. Read answers the zero one when nothing
 // is kept.
@@ -34,11 +39,12 @@ type Copier interface {
 // Ports are what the desk reaches the tablet through. Now is the tablet's
 // clock.
 type Ports struct {
-	State   Store[State]
-	Journal Store[[]domain.Sighting]
-	Copier  Copier
-	Now     func() time.Time
-	Log     Logger
+	State     Store[State]
+	Journal   Store[[]domain.Sighting]
+	Notebooks Notebooks
+	Copier    Copier
+	Now       func() time.Time
+	Log       Logger
 }
 
 // Desk is the guide in use. Only the run loop uses it.
@@ -50,18 +56,24 @@ type Desk struct {
 	sightings []domain.Sighting // the latest first
 	// lost says that the journal kept before could not be read.
 	lost bool
+
+	tools     Tools
+	clipboard []ink.Stroke // kept while the guide is open (FR-058)
 }
 
 // Open is the guide with the region and the journal as they were left. What
 // cannot be read is logged; the journal says so on its page too.
 func Open(g *domain.Guide, ports Ports) *Desk {
-	d := &Desk{Guide: g, ports: ports}
+	d := &Desk{Guide: g, ports: ports, tools: firstTools}
 	st, err := ports.State.Read()
 	if err != nil {
 		ports.Log.Printf("the region: %v", err)
 	}
 	if st.Region.Held() {
 		d.region = st.Region
+	}
+	if st.Tools != nil && st.Tools.valid() {
+		d.tools = *st.Tools
 	}
 	if d.sightings, err = ports.Journal.Read(); err != nil {
 		ports.Log.Printf("the journal: %v", err)
@@ -83,8 +95,14 @@ func (d *Desk) Region() domain.Region { return d.region }
 // SetRegion shows and remembers a region (FR-010).
 func (d *Desk) SetRegion(r domain.Region) {
 	d.region = r
-	if err := d.ports.State.Write(State{Region: r}); err != nil {
-		d.ports.Log.Printf("keeping the region: %v", err)
+	d.remember("the region")
+}
+
+// remember keeps the region and the tools; what names the one that changed.
+func (d *Desk) remember(what string) {
+	tools := d.tools
+	if err := d.ports.State.Write(State{Region: d.region, Tools: &tools}); err != nil {
+		d.ports.Log.Printf("keeping %s: %v", what, err)
 	}
 }
 

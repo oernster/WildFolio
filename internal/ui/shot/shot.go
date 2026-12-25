@@ -10,6 +10,7 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -62,7 +63,7 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 	for _, geo := range []layout.Geometry{layout.Landscape, layout.Portrait} {
 		p := paint.New(geo, fonts, about, paint.NewAlbum(read, log))
 		d := application.Open(g, application.Ports{
-			State: &memory[application.State]{}, Journal: &memory[[]domain.Sighting]{},
+			State: &memory[application.State]{}, Journal: &memory[[]domain.Sighting]{}, Notebooks: shelf{},
 			Now: func() time.Time { return today }, Log: log,
 		})
 		add := func(name string, drawn paint.Drawn) {
@@ -103,6 +104,26 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		add("journal-saved", p.Journal(d.Journal(), 0, note))
 		add("sighting", p.Sighting(application.SightingTitle, "", d.Journal().Rows[0].Sighting))
 		add("writing", p.Writing(application.NoteField, remark))
+		_, book, _ := d.Write(d.Journal().Rows[0].Sighting)
+		write(book)
+		add("notebook", p.Notebook(book, paint.Look{}))
+		if geo.Layout == surface.Landscape {
+			add("notebook-lower", p.Notebook(book, paint.Look{Lower: true}))
+		}
+		for _, tool := range []struct {
+			name string
+			open paint.Panel
+			does application.Tool
+		}{
+			{"pens", paint.Pens, application.Writes}, {"highlighter", paint.Highlighters, application.Highlights},
+			{"eraser", paint.Erasers, application.Rubs}, {"select", paint.Selecting, application.Selects},
+			{"layers", paint.Layers, application.Writes}, {"paper", paint.Papers, application.Writes},
+		} {
+			held := book.Tools()
+			held.Tool = tool.does
+			book.Take(held)
+			add(tool.name, p.Notebook(book, paint.Look{Open: tool.open}))
+		}
 		add("plant", p.Species(d.Page(at[flower]), ""))
 	}
 	return out, nil

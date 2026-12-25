@@ -13,6 +13,7 @@ import (
 
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
+	"remarkablepro-common/infrastructure/marker"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
 	"remarkablepro-common/ui/canvas"
@@ -21,6 +22,7 @@ import (
 	"wildfolio"
 	"wildfolio/internal/application"
 	"wildfolio/internal/infrastructure/guide"
+	"wildfolio/internal/infrastructure/notebooks"
 	"wildfolio/internal/infrastructure/table"
 	"wildfolio/internal/ui/app"
 	"wildfolio/internal/ui/layout"
@@ -31,6 +33,8 @@ const (
 	appName     = "wildfolio"
 	stateFile   = "state.json"
 	journalFile = "journal.json"
+	// notebookDir holds the handwritten pages, a file to a sighting (FR-064).
+	notebookDir = "notebooks"
 	// copyFile is the journal's copy, in the home folder (FR-038).
 	copyFile = "wildfolio-journal.csv"
 	// stateFormat and journalFormat version those files.
@@ -50,6 +54,7 @@ func run() int {
 	}
 	defer session.End()
 	log := session.Log
+	session.Screen.Held(marker.Open(log).Nib)
 
 	// From here only what is built into the binary can end the run.
 	kept, err := guide.Load()
@@ -81,11 +86,12 @@ func run() int {
 	}
 	app.New(app.Deps{
 		Desk: application.Open(kept, application.Ports{
-			State:   statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
-			Journal: statefile.New[application.Sightings](filepath.Join(session.Config, journalFile), journalFormat),
-			Copier:  table.File(filepath.Join(home, copyFile)),
-			Now:     time.Now,
-			Log:     log,
+			State:     statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
+			Journal:   statefile.New[application.Sightings](filepath.Join(session.Config, journalFile), journalFormat),
+			Notebooks: notebooks.In(filepath.Join(session.Config, notebookDir), log),
+			Copier:    table.File(filepath.Join(home, copyFile)),
+			Now:       time.Now,
+			Log:       log,
 		}),
 		Stock:    shelf.Open(session.Cache, wildfolio.Agent(), log),
 		Has:      paint.Has(fonts),

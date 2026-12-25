@@ -43,6 +43,12 @@ type Painter interface {
 	Sighting(title, note string, s domain.Sighting) paint.Drawn
 	Writing(title, written string) paint.Drawn
 
+	Notebook(n *application.Notebook, l paint.Look) paint.Drawn
+	// NotebookPart draws part of a notebook again on a frame drawn before.
+	NotebookPart(frame *image.RGBA, n *application.Notebook, l paint.Look, part image.Rectangle) paint.Drawn
+	// Around is every pixel what is selected takes with its buttons.
+	Around(n *application.Notebook, l paint.Look) image.Rectangle
+
 	Lay(v story.View) screens.StoryLayout
 	Article(r reading.Reading, l screens.StoryLayout, page int) paint.Drawn
 }
@@ -66,7 +72,7 @@ type Deps struct {
 	Has      func(rune) bool
 	Log      application.Logger
 	Painters Painters
-	Screen   screens.Screen
+	Screen   Screen
 	// After waits; time.After in production.
 	After func(time.Duration) <-chan time.Time
 	// Awake keeps the tablet from sleeping until release is called.
@@ -92,6 +98,7 @@ const (
 	onJournal
 	onSighting
 	onWriting
+	onNotebook
 	onArticle
 )
 
@@ -120,6 +127,8 @@ type App struct {
 	// views are the screens the reader came through, the one showing last.
 	views []view
 	spots []paint.Spot
+	// book is the notebook being written in; nil when none is.
+	book *open
 
 	pictures *reader.Loader
 	article  reader.Article
@@ -150,8 +159,14 @@ func (a *App) pop() { a.views = a.views[:max(1, len(a.views)-1)] }
 func (a *App) Run(ctx context.Context) {
 	ctx, stop := context.WithCancel(ctx)
 	defer stop()
+	defer func() {
+		if a.book != nil {
+			a.flush()
+		}
+	}()
 	a.draw(ctx)
 	for {
+		still, due, saving := a.waits()
 		select {
 		case <-ctx.Done():
 			return
@@ -163,6 +178,19 @@ func (a *App) Run(ctx context.Context) {
 			a.tookArticle(ctx, f)
 		case b := <-a.pictures.Loaded():
 			a.tookPictures(ctx, b)
+		case <-still:
+			a.guard(a.held)
+		case <-due:
+			a.save()
+		case err := <-saving:
+			a.guard(func() { a.saved(err) })
+		case n := <-a.d.Screen.Hands():
+			a.guard(func() { a.hand(n) })
+		case p := <-a.d.Screen.Pens():
+			gone := false
+			if a.guard(func() { gone = a.pen(ctx, p) }); gone {
+				return
+			}
 		case p := <-a.d.Screen.Taps():
 			if a.tap(ctx, p) {
 				return
@@ -173,7 +201,13 @@ func (a *App) Run(ctx context.Context) {
 
 // draw shows what is showing in the layout the screen is in.
 func (a *App) draw(ctx context.Context) {
-	a.guard(func() { a.show(a.frame(ctx)) })
+	a.guard(func() {
+		d := a.frame(ctx)
+		a.show(d)
+		if a.book != nil {
+			a.showing(d)
+		}
+	})
 }
 
 func (a *App) show(d paint.Drawn) {
@@ -229,6 +263,8 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			title = application.NoteField
 		}
 		return p.Writing(title, v.typed)
+	case onNotebook:
+		return p.Notebook(a.book.n, a.book.look)
 	case onArticle:
 		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
 		return p.Article(a.article.Reading, a.article.Laid, v.page)
@@ -259,5 +295,8 @@ func (a *App) guard(work func()) {
 
 func (a *App) fault(detail string) {
 	a.d.Log.Printf("panic: %s", detail)
+	if a.book != nil {
+		a.book.frame = nil
+	}
 	a.show(a.painter().Message(InternalFault, detail))
 }

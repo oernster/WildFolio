@@ -17,6 +17,7 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 In scope for version 1: a front page for the month, eight groups of species, a page
 for each species, its year month by month, habitats, finding a species by name,
 narrowing down a sighting by what was seen, comparing species, a private journal
+written in by hand
 and the Wikipedia article of a species, as an application launched from AppLoad.
 
 Version 1 holds about 250 species. Building starts with 40 across all eight groups
@@ -58,6 +59,8 @@ Out of scope (decided, not deferred):
 | Highlight | A species worth looking for in the month shown (FR-004) |
 | Feature | Something seen, such as a size, a colour or a shape, recorded for a species with the sentence it comes from |
 | Sighting | One entry in the journal |
+| Notebook | The handwritten pages of one sighting |
+| Stroke | One line of ink, from the pen touching the page to its lifting |
 
 ### 1.5 References
 
@@ -70,7 +73,11 @@ Out of scope (decided, not deferred):
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
 - LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg, the front page in each layout;
   LAYOUT-SPECIES-MOCKUP.svg and PORTRAIT-SPECIES-MOCKUP.svg, a species;
-  LAYOUT-IDENTIFY-MOCKUP.svg and PORTRAIT-IDENTIFY-MOCKUP.svg, naming a sighting
+  LAYOUT-IDENTIFY-MOCKUP.svg and PORTRAIT-IDENTIFY-MOCKUP.svg, naming a sighting;
+  LAYOUT-NOTEBOOK-MOCKUP.svg and PORTRAIT-NOTEBOOK-MOCKUP.svg, a written page with
+  something circled; LAYOUT-PENS-MOCKUP.svg and PORTRAIT-PENS-MOCKUP.svg, the pens
+- reMarkable's descriptions of its notebooks: writing tools, selection tool, eraser with
+  undo and redo, layers and templates, under <https://support.remarkable.com/s/>
 
 ## 2. Overall description
 
@@ -362,6 +369,127 @@ If a species in the journal is not in the guide, then WildFolio shall show the n
 the sighting was saved with.
 Acceptance: a sighting of a species taken out of a test guide keeps its name.
 
+#### Writing in the journal
+
+Every sighting has a notebook of its own, written in with the pen. Its tools match
+those of the tablet's own notebooks as reMarkable describes them (section 1.5).
+
+**FR-050 Opening the notebook** (Must)
+When the reader taps "Write with the pen" on a sighting, WildFolio shall show the page
+of its notebook last shown, under the species' name and the date, with the tools along
+the top. A sighting not saved yet is saved first; if it cannot be, then FR-037 applies.
+The typed place and note of FR-032 stay beside it for the copy of the journal.
+Acceptance: "Write with the pen" on a new sighting saves it and shows page 1 of 1, empty.
+
+**FR-051 Ink follows the pen** (Must)
+While the pen touches the page with a pen chosen, WildFolio shall draw its line as it
+moves, redrawing only the part that changed. A finger never draws.
+Acceptance: a test stroke of 200 points redraws no more of the page than the stroke
+and its thickness cover; a finger's drag leaves the page as it was.
+
+**FR-052 Pens** (Must)
+WildFolio shall offer nine pens (ballpoint, fineliner, marker, pencil, mechanical
+pencil, paintbrush, calligraphy, highlighter and shader), three thicknesses and ten
+colours: black, grey, white, blue, red, green, yellow, cyan, magenta and orange. The
+fineliner and mechanical pencil keep one width; the ballpoint, marker, pencil and
+paintbrush change with pressure; the pencil widens with tilt; the calligraphy pen
+changes with direction; the highlighter lies beneath other ink; the shader builds up
+where strokes cross. The pen, thickness and colour last used are kept.
+Acceptance: a golden image of one stroke of each; red marker is still chosen after a
+restart.
+
+**FR-053 Pressure not known** (Must; the failure path of FR-052)
+If the pen's own device cannot be read, then WildFolio shall draw every pen at its
+middle pressure and no tilt, take the pen's eraser end for its tip and log the reason
+once.
+Acceptance: with a device that refuses, a stroke is drawn and one line is logged.
+
+**FR-054 Straight lines and shapes** (Should)
+When the pen is held still for half a second at the end of a stroke, WildFolio shall
+turn it into the line, triangle, rectangle or oval it is nearest; if it is near none,
+then the stroke shall stay as drawn.
+Acceptance: a wobbly line held becomes straight between its ends; the word "owl" held
+stays as written.
+
+**FR-055 Eraser** (Must)
+WildFolio shall offer an eraser in three sizes that takes away only the ink it passes
+over, "Erase what I circle" and "Erase the page". While the eraser end of the pen
+touches the page, it shall erase whichever tool is chosen.
+Acceptance: rubbing the middle of a line leaves its two ends as separate strokes;
+Undo brings back an erased page.
+
+**FR-056 Circling to select** (Must)
+When the reader draws round ink with Select chosen, WildFolio shall select each stroke
+with more than half its length inside and show a box round them with a square at each
+corner and a circle above. If nothing is inside, then it shall select nothing.
+Acceptance: circling "trill" in "a soft trill" selects that word's strokes only; a
+circle on empty paper leaves no box.
+
+**FR-057 Changing what is selected** (Must)
+When the reader drags inside the box, a corner or the circle, WildFolio shall move,
+resize or turn what is selected; a corner dragged past the opposite edge mirrors it. A
+tap outside the box ends the selection; the next tap is that of FR-058.
+Acceptance: a word dragged 100 px right has each point 100 px further right.
+
+**FR-058 Copy, Cut, Delete and Paste** (Must)
+WildFolio shall offer Copy, Cut and Delete beneath the box. While something is copied
+or cut, a tap with the pen in Select shall paste it there, on any page of any
+sighting, as often as wanted, until "Clear clipboard" is tapped or the app closes.
+Acceptance: a word cut from a robin's page is pasted twice on a waxwing's.
+
+**FR-059 Undo and redo** (Must)
+WildFolio shall undo and redo each stroke, erasing, change of a selection, paste, page
+added or removed and change of layers or paper since the notebook was opened, at least the last 100, by button or by
+a tap with two fingers to undo or three to redo. If there is nothing to undo, then the
+button shall be grey and do nothing.
+Acceptance: three strokes and three undos leave an empty page; three redos bring them
+back.
+
+**FR-060 Pages** (Must)
+WildFolio shall turn between a notebook's pages and add one after the page shown.
+When the reader taps Remove page, it shall ask first if the page has ink; the last page
+left is emptied rather than removed.
+Acceptance: No on a written page leaves it.
+
+**FR-061 Layers** (Should)
+WildFolio shall offer up to five layers on a page: add, choose, hide, show, move up,
+move down, merge with the one beneath and delete, the last asking first if the layer
+has ink. Ink goes on the layer chosen; writing on a hidden one shows it again.
+Acceptance: ink on a second layer goes when it is hidden and comes back when shown.
+
+**FR-062 Paper** (Should)
+WildFolio shall offer lined, squared, dotted and plain paper for each page. No eraser
+touches it. A new page takes the paper of the page before it; the first is lined.
+Acceptance: erasing a lined page leaves its lines.
+
+**FR-063 The page turned** (Must)
+While the tablet is held in landscape, WildFolio shall show a half of the page at a
+time, a third larger, with a button to the other half; the ink stays where it was on
+the page.
+Acceptance: a stroke written in landscape sits at the same place on the page in
+portrait.
+
+**FR-064 Kept as it is written** (Must)
+WildFolio shall save a page within 5 seconds of the last change and whenever the
+notebook, the page or the app is left.
+Acceptance: the app stopped 6 seconds after a stroke still has it when opened again.
+
+**FR-065 Not saved or not readable** (Must; the failure path of FR-064)
+If a page cannot be saved, then WildFolio shall say so on the page and keep trying at
+each change; Done then stays on the page once and leaves at a second tap. If a notebook
+cannot be read, then it shall say so, keep its file under another name and start a new
+one.
+Acceptance: with the folder read-only the words show and the ink stays on the screen.
+
+**FR-066 A sighting's notebook goes with it** (Must)
+WildFolio shall say on the button of FR-036's question how many written pages a sighting has
+and remove its notebook with it.
+Acceptance: the button of the question reads "Remove it with its 2 written pages".
+
+Not offered: turning handwriting into typed text. The tablet's own notebooks use a
+licensed recogniser; none was found that is free, works without a network and is
+written in Go. A notebook is not in the copy of FR-038.
+
 #### Moving about and turning
 
 **FR-040 Foot of the page** (Must)
@@ -387,19 +515,21 @@ new layout.
 |---|---|---|
 | NFR-OFFLINE-001 | Every screen but an article not yet fetched works with the network off | Every screen test runs with a source that refuses |
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every screen; the panel's own redraw is not counted | A timing run on the tablet |
+| NFR-INK-001 | From a pen's movement reaching the application to asking AppLoad for its redraw takes at most 10 ms at the 95th percentile, with 2,000 strokes on the page | A timing run on the tablet |
+| NFR-INK-002 | The notebook opens in AppLoad's ultra fast refresh mode, chosen by hand from its five; every other screen uses the content mode | The shared `qtfb` test |
 | NFR-START-001 | The front page shows within 5 seconds of launch | Stopwatch on the tablet |
 | NFR-MEMORY-001 | The application holds at most 150 MB of memory of its own after 50 species' pages; the built-in guide, which the system pages in and out, is counted apart | A reading on the tablet |
-| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; pictures keep their own | A test over the theme, as InkBoard's |
+| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; pictures keep their own and ink may be ff00ff too | A test over the theme, as InkBoard's |
 | NFR-COLOUR-002 | Text or a sign on a colour is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
 | NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
 | NFR-COLOUR-004 | Nothing is told by colour alone: groups have a sign and a name, bars a height | Greyscale review of the golden images |
-| NFR-LEGIBLE-001 | No text is smaller than 52 px except credits, picture credits, months' initials and notes beneath a year, never below 30 px | A test over the size table |
+| NFR-LEGIBLE-001 | No text is smaller than 52 px except credits, picture credits, months' initials, notes beneath a year and the names beneath a notebook's tools and colours, never below 30 px | A test over the size table |
 | NFR-PLACE-001 | No file in the application or the repository holds a place finer than a nation for any species | A test over the guide's fields; review of the packing command |
 | NFR-NET-001 | Nothing is fetched except an article the reader asks for, at CurioVault's pace and limits | A test counting requests |
 | NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
 | NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader or the journal | A test of the request; review of every request |
-| NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is; a log line never holds a place or a note from the journal | The shared runtime's test; a test of the journal's messages |
+| NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is; a log line never holds a place, a note or the points of a stroke | The shared runtime's test; a test of the journal's messages |
 
 Not claimed: that a species is or is not near the reader, how many there are or that a
 possible match is right. Records show where and when people looked. The guide holds a
@@ -435,7 +565,9 @@ On the maintainer's computer, by the packing command:
 - **DATA-005 Checked by eye:** each species' picture and sentences are looked at by a
   person before the species enters the list, since a sentence can be word for word
   and still be wrong.
-- **State kept on the tablet:** the region, the journal and articles read. They stay
+- **Notebooks:** a file for each sighting beside the journal, holding its pages, layers
+  and strokes, each stroke with its pen, its colour and its points, each point with its width.
+- **State kept on the tablet:** the region, the journal, its notebooks and articles read. They stay
   until the reader removes them; there is no storage limit.
 
 ## 4. Other requirements
@@ -476,4 +608,6 @@ A personal reader; FMEA is disproportionate. Two risks shape the rules above:
 
 ## Appendix B: Open questions
 
-None beyond the assumptions in 2.5.
+| ID | Question | Settled by |
+|---|---|---|
+| OQ-2 | Whether colours show truly in the ultra fast mode. If not, the page is drawn again in the content mode once the pen has rested | The reader's eye on the tablet |

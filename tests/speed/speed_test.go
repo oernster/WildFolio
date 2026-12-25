@@ -36,7 +36,7 @@ func BenchmarkScreens(b *testing.B) {
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
 	d := application.Open(g, application.Ports{
-		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Now: time.Now, Log: &commonkit.Log{},
+		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Now: time.Now, Log: &commonkit.Log{},
 	})
 	first := g.In(domain.Birds)[0]
 	screensOf := map[string]func(p *paint.Painter) paint.Drawn{

@@ -102,11 +102,19 @@ func (d *Desk) NewSighting(i int) domain.Sighting {
 // Save keeps a sighting, a new one when its ID is 0; when it cannot the
 // journal stays as it was. It answers what to tell the reader (FR-033, FR-037).
 func (d *Desk) Save(s domain.Sighting) (note string, saved bool) {
+	_, note, saved = d.Kept(s)
+	return note, saved
+}
+
+// Kept is Save answering the sighting as it was kept. A new one never takes
+// the number of a notebook left by another.
+func (d *Desk) Kept(s domain.Sighting) (kept domain.Sighting, note string, saved bool) {
 	if s.Date.After(d.Today()) {
-		return NoteFuture, false
+		return s, NoteFuture, false
 	}
 	all := slices.Clone(d.sightings)
 	if s.ID == 0 {
+		s.ID = d.ports.Notebooks.Highest()
 		for _, o := range all {
 			s.ID = max(s.ID, o.ID)
 		}
@@ -115,7 +123,8 @@ func (d *Desk) Save(s domain.Sighting) (note string, saved bool) {
 	} else {
 		all[d.place(s.ID)] = s
 	}
-	return d.keep(all, NoteSaved)
+	note, saved = d.keep(all, NoteSaved)
+	return s, note, saved
 }
 
 func (d *Desk) place(id int) int {
@@ -127,10 +136,16 @@ func RemoveQuestion(s domain.Sighting) string {
 	return fmt.Sprintf(removeForm, NameOf(s), s.Date.Format(LongDate))
 }
 
-// Remove takes a sighting out.
+// Remove takes a sighting out with its notebook.
 func (d *Desk) Remove(s domain.Sighting) (note string, removed bool) {
 	i := d.place(s.ID)
-	return d.keep(slices.Delete(slices.Clone(d.sightings), i, i+1), NoteRemoved)
+	note, removed = d.keep(slices.Delete(slices.Clone(d.sightings), i, i+1), NoteRemoved)
+	if removed {
+		if err := d.ports.Notebooks.Remove(s.ID); err != nil {
+			d.ports.Log.Printf("removing a notebook: %v", err)
+		}
+	}
+	return note, removed
 }
 
 func (d *Desk) keep(all []domain.Sighting, note string) (string, bool) {

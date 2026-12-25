@@ -96,6 +96,8 @@ type Geometry struct {
 	// Page is where a place or a note is written, over its Letters.
 	Page    image.Rectangle
 	Letters []keys.Key
+
+	Notebook Notebook
 }
 
 // Right is the edge everything ends at.
@@ -135,6 +137,7 @@ func base(l surface.Layout) Geometry {
 	g.MenuControl = rect(g.Right()-menuBars, g.NavY, menuBars, screens.FootHeight)
 	g.Reader = g.Paged(Margin, g.NavRule-barUp, 0)
 	g.lists()
+	g.notebook()
 	return g
 }
 

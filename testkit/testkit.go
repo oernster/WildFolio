@@ -3,7 +3,12 @@
 // structural guard refuses it anywhere else.
 package testkit
 
-import "wildfolio/internal/domain"
+import (
+	"sync"
+
+	"wildfolio/internal/domain"
+	"wildfolio/internal/domain/ink"
+)
 
 // The made-up guide's species, by their place in it.
 const (
@@ -134,6 +139,74 @@ func (k *Kept[T]) Write(v T) error {
 		k.Value = v
 	}
 	return k.WriteErr
+}
+
+// Notebooks keeps notebooks in memory. A test changes its errors through Set
+// while an app that writes beside its loop is running.
+type Notebooks struct {
+	mu       sync.Mutex
+	kept     map[int]ink.Book
+	writes   int
+	readErr  error
+	writeErr error
+	dropErr  error
+}
+
+// Set makes reading, writing and removing fail, each with its error when it
+// has one.
+func (n *Notebooks) Set(read, write, remove error) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	n.readErr, n.writeErr, n.dropErr = read, write, remove
+}
+
+// Writes is how many times a notebook was written.
+func (n *Notebooks) Writes() int {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.writes
+}
+
+// Read answers the notebook kept.
+func (n *Notebooks) Read(id int) (ink.Book, error) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.kept[id], n.readErr
+}
+
+// Write keeps b unless it is told to fail.
+func (n *Notebooks) Write(id int, b ink.Book) error {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	if n.writeErr != nil {
+		return n.writeErr
+	}
+	if n.kept == nil {
+		n.kept = map[int]ink.Book{}
+	}
+	n.kept[id] = b
+	n.writes++
+	return nil
+}
+
+// Remove forgets a notebook unless it is told to fail.
+func (n *Notebooks) Remove(id int) error {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	if n.dropErr == nil {
+		delete(n.kept, id)
+	}
+	return n.dropErr
+}
+
+// Highest is the highest number kept.
+func (n *Notebooks) Highest() (most int) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	for id := range n.kept {
+		most = max(most, id)
+	}
+	return most
 }
 
 // Table is a copier that keeps the last copy made.

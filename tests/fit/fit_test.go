@@ -41,7 +41,7 @@ func TestEveryPageOfTheGuideFits(t *testing.T) {
 				log := &commonkit.Log{}
 				noPicture := func(int) (image.Image, error) { return nil, errors.New("not drawn here") }
 				d := application.Open(g, application.Ports{
-					State: &testkit.Kept[application.State]{Value: application.State{Region: domain.Region(r)}}, Journal: &testkit.Kept[[]domain.Sighting]{},
+					State: &testkit.Kept[application.State]{Value: application.State{Region: domain.Region(r)}}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{},
 					Now: func() time.Time { return time.Date(2026, time.December, 22, 0, 0, 0, 0, time.UTC) }, Log: log,
 				})
 				everyPage(t, d, paint.New(geo, fonts, screens.About{Title: "WildFolio"}, paint.NewAlbum(noPicture, log)))

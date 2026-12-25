@@ -3,8 +3,11 @@
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
 are the front page ([landscape](LAYOUT-MOCKUP.svg), [portrait](PORTRAIT-MOCKUP.svg)),
 a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
-[portrait](PORTRAIT-SPECIES-MOCKUP.svg)) and Identify
-([landscape](LAYOUT-IDENTIFY-MOCKUP.svg), [portrait](PORTRAIT-IDENTIFY-MOCKUP.svg)).
+[portrait](PORTRAIT-SPECIES-MOCKUP.svg)), Identify
+([landscape](LAYOUT-IDENTIFY-MOCKUP.svg), [portrait](PORTRAIT-IDENTIFY-MOCKUP.svg)),
+a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
+[portrait](PORTRAIT-NOTEBOOK-MOCKUP.svg)) and its pens
+([landscape](LAYOUT-PENS-MOCKUP.svg), [portrait](PORTRAIT-PENS-MOCKUP.svg)).
 
 ## 1. Invariants
 
@@ -24,6 +27,9 @@ a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
 | I-12 | An article that comes once the reader has moved on never takes the screen | `internal/ui/app/journal_test.go` (`TestAnArticleComesLate`) |
 | I-13 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `journal_test.go` (`TestAFaultIsAScreen`) |
 | I-14 | Every screen draws exactly as its golden image | `cmd/screenshot/main_test.go` |
+| I-15 | A notebook drawn again part by part is the one drawn whole | `internal/ui/paint/notebook_test.go` (`TestPartsMakeTheWhole`) |
+| I-16 | Ink is laid down in its own colour alone, with no smoothed edges, a shader's apart | the same file (`TestInkIsSolid`) |
+| I-17 | Ink that cannot be saved stays on the page and is said to be unsaved | `internal/ui/app/notebook_test.go` (`TestInkThatCannotBeSaved`) |
 
 ## 2. Layers
 
@@ -31,13 +37,18 @@ a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
 internal/domain             the rules: Guide and its Species; the year of a species and
                             its highlights; the front page; the questions of a group and
                             what agrees with the answers; a Sighting and its Date
+internal/domain/ink         the rules of handwriting: pens and how wide each draws; strokes
+                            moved, resized and turned; shapes made straight; a Page of layers
+                            with what is rubbed out or circled; a Book of pages
 internal/application        what the app does: Desk (the month, the region, the lists,
-                            comparing, the journal) and every word a page shows
+                            comparing, the journal) and every word a page shows; Notebook,
+                            what the pen does on a page with undo, selection and saving
 internal/infrastructure/
   guide                     the guide built in: guide.json and one picture a species
   sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
                             that guide; SOURCES.md
   table                     the journal's copy, a CSV file
+  notebooks                 the handwritten pages, a file to a sighting
 internal/ui/
   theme                     one hue or black for each group, from the shared hues
   layout                    where everything sits in each layout; the type sizes
@@ -103,18 +114,40 @@ a tap, so what is drawn and what answers cannot differ.
 
 An article is fetched beside the loop, the tablet held awake until it ends.
 
-### 3.5 What is kept
+### 3.5 Writing with the pen
+
+The notebook is a view like the others, drawn whole when it opens or the tablet
+turns. After that only parts of its frame are drawn: `app.pen` takes a movement of the
+pen with all that wait behind it, `application.Notebook` answers the box of the page
+that is now different and `paint.NotebookPart` draws that box again, paper first, then
+each stroke that meets it. AppLoad is asked to show only that part.
+
+A page has a size of its own, 1620 by 1890, which is the room it has in portrait.
+Landscape shows half of it at a time, a third larger. Points are kept with the width
+the line has there, so a stroke never changes when it is drawn again.
+
+The marker's own device gives pressure and tilt, which AppLoad does not pass on. If it
+cannot be read, then every pen writes as if pressed half way.
+
+A change is saved three seconds later beside the loop, else as the page or the
+notebook is left. Undo keeps whole books; they share the strokes they have in common.
+
+While the notebook is open the pen writes and AppLoad is in its ultra fast mode. A
+question or the menu gives the pen back its taps until it closes.
+
+### 3.6 What is kept
 
 | File | Holds |
 |---|---|
-| `~/.config/wildfolio/state.json` | the region last chosen |
+| `~/.config/wildfolio/state.json` | the region last chosen, the pens as they were last left |
 | `~/.config/wildfolio/journal.json` | the journal |
+| `~/.config/wildfolio/notebooks/` | one file a sighting, named by its number |
 | `~/wildfolio-journal.csv` | the journal's copy, when asked for |
 | `~/.cache/wildfolio/articles/` | one file an article, with an index |
 | `~/.cache/wildfolio/pictures/` | each article's pictures as fetched |
 
 Every file is written whole or not at all. Nothing is ever removed to save space.
-A journal that cannot be read is moved aside and kept.
+A journal or a notebook that cannot be read is moved aside and kept.
 
 ## 4. What comes from the shared module
 
@@ -124,7 +157,8 @@ A journal that cannot be read is moved aside and kept.
 | `domain/letters`, `ui/keys` | finding by the first letters of a word; the keys on the glass |
 | `infrastructure/launch`, `statefile`, `atomic`, `awake`, `genicon` | the start, the files kept, staying awake while fetching, the launcher icon |
 | `infrastructure/wikipedia`, `picture`, `pace`, `webjson` | what `cmd/packguide` asks the sources with |
-| `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
+| `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
+| `infrastructure/marker` | the pen's pressure and tilt |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, buttons and arrows |
 | `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
@@ -140,6 +174,9 @@ A journal that cannot be read is moved aside and kept.
 | Articles | pinned to a revision | the newest | an edit elsewhere cannot change what the guide says |
 | A gap in an article | keeps the species in the list | rules it out | the guide must not hide a species for want of a sentence |
 | Pictures | shown whole | cropped to fill their space | a crop can cut off the feature to look for |
+| Ink on the screen | solid pixels, parts redrawn from the strokes | smoothed edges; a picture drawn over | the panel shows mixed shades as grey; erasing and undoing need what lies beneath |
+| The pen's refresh | AppLoad's ultra fast mode | its other four | chosen by hand on the tablet, all five side by side |
+| Handwriting to text | not offered | a recogniser | none was found that is free, works offline and is written in Go |
 | Taps | answered from the places the frame was drawn with | a second table of places | the two could drift apart |
 | Rare species | no place finer than a nation, anywhere | maps with the finest places blurred | what is not held cannot leak |
 

@@ -133,6 +133,19 @@ func (p drawn) Writing(title, written string) paint.Drawn {
 	return p.said(p.Painter.Writing(title, written), "writing %s %q", title, written)
 }
 
+// Notebook is drawn as it is, since its parts are drawn on its frame; what it
+// says is told beside it.
+func (p drawn) Notebook(n *application.Notebook, l paint.Look) paint.Drawn {
+	return p.said(p.Painter.Notebook(n, l), "notebook %s, %s, %d strokes, open %d, lower %v: %s",
+		n.Title, n.Where(), len(n.Page().Layer().Strokes), l.Open, l.Lower, n.Note())
+}
+
+func (p drawn) NotebookPart(frame *image.RGBA, n *application.Notebook, l paint.Look, part image.Rectangle) paint.Drawn {
+	d := p.Painter.NotebookPart(image.NewRGBA(frame.Rect), n, l, part)
+	p.places.set(d.Spots)
+	return d
+}
+
 func (p drawn) Article(r reading.Reading, l screens.StoryLayout, page int) paint.Drawn {
 	return p.said(p.Painter.Article(r, l, page), "article %s %d/%d", r.Topic.Title, page, l.Pages())
 }
@@ -167,7 +180,9 @@ type rig struct {
 	web     *commonkit.Web
 	state   *testkit.Kept[application.State]
 	journal *journal
+	books   *testkit.Notebooks
 	table   *testkit.Table
+	after   func(time.Duration) <-chan time.Time
 	holds   commonkit.Holds
 	log     *commonkit.Log
 	done    chan struct{}
@@ -175,7 +190,7 @@ type rig struct {
 
 func newRig(t *testing.T) *rig {
 	return &rig{t: t, screen: commonkit.NewScreen(surface.Portrait), places: &places{}, lib: commonkit.NewLibrary(), web: commonkit.NewWeb(),
-		state: &testkit.Kept[application.State]{}, journal: &journal{}, table: &testkit.Table{}, log: &commonkit.Log{}, done: make(chan struct{})}
+		state: &testkit.Kept[application.State]{}, journal: &journal{}, books: &testkit.Notebooks{}, after: time.After, table: &testkit.Table{}, log: &commonkit.Log{}, done: make(chan struct{})}
 }
 
 // start runs the app until the test ends.
@@ -189,12 +204,12 @@ func (r *rig) start() {
 	painter := func(g layout.Geometry) Painter { return drawn{paint.New(g, fonts, screens.About{}, album), r.places} }
 	ctx, cancel := context.WithCancel(context.Background())
 	a := New(Deps{
-		Desk: application.Open(testkit.Guide(), application.Ports{State: r.state, Journal: r.journal, Copier: r.table, Log: r.log,
+		Desk: application.Open(testkit.Guide(), application.Ports{State: r.state, Journal: r.journal, Notebooks: r.books, Copier: r.table, Log: r.log,
 			Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) }}),
 		Stock: reading.Stock{Source: r.web, Library: r.lib, Pictures: r.web, Log: r.log},
 		Has:   paint.Has(fonts), Log: r.log,
 		Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
-		Screen:   r.screen, After: time.After, Awake: r.holds.Hold,
+		Screen:   r.screen, After: r.after, Awake: r.holds.Hold,
 	})
 	go func() {
 		defer close(r.done)

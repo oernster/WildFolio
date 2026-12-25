@@ -93,7 +93,8 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 | What | Where |
 |---|---|
 | The journal | `/home/root/.config/wildfolio/journal.json` |
-| The region last chosen | `/home/root/.config/wildfolio/state.json` |
+| The handwritten pages, a file a sighting | `/home/root/.config/wildfolio/notebooks/` |
+| The region and the pens last chosen | `/home/root/.config/wildfolio/state.json` |
 | The journal's copy, when asked for | `/home/root/wildfolio-journal.csv` |
 | Articles and their pictures | `/home/root/.cache/wildfolio/` |
 | The log | `/home/root/.cache/wildfolio/wildfolio.log` |
@@ -102,10 +103,10 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/wildfolio/wildfolio.log"
 ```
 
-To back up the journal:
+To back up the journal with its handwritten pages:
 
 ```powershell
-scp root@<tablet address>:/home/root/.config/wildfolio/journal.json .
+scp -r root@<tablet address>:/home/root/.config/wildfolio .
 ```
 
 The app's screens can be drawn on a computer:
@@ -149,7 +150,7 @@ Atlas's address and SHA-256 are in `internal/infrastructure/sources/plants.go`.
 ## Removing it
 
 The first deletes the app. The second deletes everything it kept, **the journal
-included**. Neither can be undone.
+and its handwritten pages included**. Neither can be undone.
 
 ```powershell
 ssh root@<tablet address> "rm -r /home/root/xovi/exthome/appload/wildfolio"
@@ -167,6 +168,8 @@ ssh root@<tablet address> "rm -r /home/root/.config/wildfolio /home/root/.cache/
 | "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the guide is not affected |
 | "Not saved: it could not be written." | the journal's file could not be written | the log says why; what you entered stays on the screen |
 | "The old journal is unreadable; it is kept." | `journal.json` is damaged | the old file is beside it, its name ending in `.unread` |
+| "The old pages are unreadable; they are kept." | a notebook's file is damaged | the old file is in `notebooks`, its name ending in `.unread` |
+| "Not saved yet. Done twice leaves it unsaved." | a notebook's file could not be written | the log says why; it is tried again at each change |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close WildFolio, deploy again |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |

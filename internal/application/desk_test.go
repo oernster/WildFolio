@@ -20,19 +20,20 @@ type kit struct {
 	*Desk
 	state   *testkit.Kept[State]
 	journal *testkit.Kept[[]domain.Sighting]
+	books   *testkit.Notebooks
 	table   *testkit.Table
 	log     *commonkit.Log
 }
 
 func (k *kit) open() {
 	k.Desk = Open(testkit.Guide(), Ports{
-		State: k.state, Journal: k.journal, Copier: k.table, Log: k.log,
+		State: k.state, Journal: k.journal, Notebooks: k.books, Copier: k.table, Log: k.log,
 		Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) },
 	})
 }
 
 func newKit() *kit {
-	k := &kit{state: &testkit.Kept[State]{}, journal: &testkit.Kept[[]domain.Sighting]{}, table: &testkit.Table{}, log: &commonkit.Log{}}
+	k := &kit{state: &testkit.Kept[State]{}, journal: &testkit.Kept[[]domain.Sighting]{}, books: &testkit.Notebooks{}, table: &testkit.Table{}, log: &commonkit.Log{}}
 	k.open()
 	return k
 }

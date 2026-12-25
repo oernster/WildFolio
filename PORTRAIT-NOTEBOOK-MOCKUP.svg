@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
+<!-- A page of the journal with something circled, portrait, with sample writing. -->
+<rect width="1620" height="2160" fill="#fff"/>
+<line x1="40" y1="340" x2="1580" y2="340" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="432" x2="1580" y2="432" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="524" x2="1580" y2="524" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="616" x2="1580" y2="616" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="708" x2="1580" y2="708" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="800" x2="1580" y2="800" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="892" x2="1580" y2="892" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="984" x2="1580" y2="984" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1076" x2="1580" y2="1076" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1168" x2="1580" y2="1168" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1260" x2="1580" y2="1260" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1352" x2="1580" y2="1352" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1444" x2="1580" y2="1444" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1536" x2="1580" y2="1536" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1628" x2="1580" y2="1628" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1720" x2="1580" y2="1720" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1812" x2="1580" y2="1812" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1904" x2="1580" y2="1904" stroke="#000" stroke-width="1"/>
+<line x1="40" y1="1996" x2="1580" y2="1996" stroke="#000" stroke-width="1"/>
+<text x="40" y="234" font-size="56" text-anchor="start" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">Waxwing, 22 December 2026</text>
+<path d="M70 590H590" stroke="#ffff00" stroke-width="70"/>
+<text x="70" y="418" font-size="84" fill="#000" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">Seven in the rowan by the gate,</text>
+<text x="70" y="510" font-size="84" fill="#000" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">stripping it of berries.</text>
+<text x="70" y="602" font-size="84" fill="#ff0000" font-weight="bold" style="font-family:'Ink Free','Segoe Print',cursive">Not shy at all!</text>
+<text x="670" y="786" font-size="84" fill="#0000ff" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">a soft trill,</text>
+<text x="660" y="876" font-size="84" fill="#0000ff" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">like a tiny bell</text>
+<rect x="640" y="698" width="520" height="210" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="16 12"/>
+<rect x="622" y="680" width="36" height="36" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="622" y="890" width="36" height="36" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="1142" y="680" width="36" height="36" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="1142" y="890" width="36" height="36" fill="#fff" stroke="#000" stroke-width="4"/>
+<line x1="900" y1="698" x2="900" y2="658" stroke="#000" stroke-width="4"/>
+<circle cx="900" cy="640" r="20" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="580" y="944" width="188" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="674" y="1007" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Copy</text>
+<rect x="784" y="944" width="145" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="856" y="1007" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Cut</text>
+<rect x="945" y="944" width="226" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1058" y="1007" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Delete</text>
+<text x="70" y="1154" font-size="84" fill="#000" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">Crest up when a</text>
+<text x="70" y="1246" font-size="84" fill="#000" font-weight="normal" style="font-family:'Ink Free','Segoe Print',cursive">blackbird came near.</text>
+<line x1="0" y1="2040" x2="1620" y2="2040" stroke="#000" stroke-width="3"/>
+<rect x="40" y="2056" width="88" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<g transform="translate(84 2100)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 -20L-12 0L10 20"/></g>
+<text x="148" y="2118" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Page 1 of 2</text>
+<rect x="463" y="2056" width="88" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<g transform="translate(507 2100)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 -20L12 0L-10 20"/></g>
+<rect x="591" y="2056" width="289" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="735" y="2119" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Add page</text>
+<rect x="900" y="2056" width="401" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1100" y="2119" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Remove page</text>
+<rect x="1516" y="2070" width="64" height="10" fill="#000"/>
+<rect x="1516" y="2094" width="64" height="10" fill="#000"/>
+<rect x="1516" y="2118" width="64" height="10" fill="#000"/>
+<g transform="translate(126 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 2L-8 20L28 -20"/></g>
+<text x="126" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Done</text>
+<g transform="translate(297 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 26L-20 6L14 -28L28 -14L-6 20Z"/></g>
+<text x="297" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Pen</text>
+<g transform="translate(468 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 26H20M-12 14V-4L-6 -26H6L12 -4V14Z"/></g>
+<text x="468" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Highlighter</text>
+<g transform="translate(639 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 8L2 -22L26 2L4 24H-12ZM-14 -6L10 18"/></g>
+<text x="639" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Eraser</text>
+<rect x="724" y="6" width="171" height="138" fill="#000"/>
+<g transform="translate(810 56)" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="10 8" d="M0 -26C34 -26 38 20 2 22C-36 24 -36 -26 0 -26Z"/></g>
+<text x="810" y="128" font-size="30" text-anchor="middle" fill="#fff" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Select</text>
+<g transform="translate(981 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 -8H8C32 -8 32 24 8 24H-10M-26 -8L-10 -24M-26 -8L-10 8"/></g>
+<text x="981" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Undo</text>
+<g transform="translate(1152 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 -8H-8C-32 -8 -32 24 -8 24H10M26 -8L10 -24M26 -8L10 8"/></g>
+<text x="1152" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Redo</text>
+<g transform="translate(1323 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -26L30 -10L0 6L-30 -10ZM-30 4L0 20L30 4M-30 16L0 32L30 16"/></g>
+<text x="1323" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Layers</text>
+<g transform="translate(1494 56)" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -28H22V28H-22ZM-12 -12H12M-12 2H12M-12 16H12"/></g>
+<text x="1494" y="128" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Paper</text>
+<line x1="0" y1="150" x2="1620" y2="150" stroke="#000" stroke-width="3"/>
+</svg>
