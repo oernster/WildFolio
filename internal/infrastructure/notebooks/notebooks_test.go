@@ -3,88 +3,40 @@ package notebooks
 import (
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 
+	"remarkablepro-common/domain/ink"
 	commonkit "remarkablepro-common/testkit"
-
-	"wildfolio/internal/domain/ink"
 )
 
-func folder(t *testing.T) (Folder, *commonkit.Log) {
-	log := &commonkit.Log{}
-	return In(filepath.Join(t.TempDir(), "notebooks"), log), log
-}
-
-// FR-064.
-func TestANotebookIsKeptWhole(t *testing.T) {
+// FR-064, FR-065: each notebook has its number, which one set aside keeps; a
+// file of 1.0.0 is read as it was written.
+func TestNotebooksAreKeptByNumber(t *testing.T) {
 	t.Parallel()
-	f, _ := folder(t)
+	path := t.TempDir()
+	f := In(path, &commonkit.Log{})
 	if b, err := f.Read(1); err != nil || len(b.Pages) != 0 || f.Highest() != 0 {
 		t.Fatalf("with none kept: %+v, %v", b, err)
 	}
-	line := ink.Drawn(ink.Marker, ink.Red, []ink.Point{{X: 100.5, Y: 200, W: 4.2}, {X: 90, Y: 210.7, W: 5}})
-	dot := ink.Drawn(ink.Pencil, ink.Black, []ink.Point{{X: 3, Y: 4, W: 5}})
-	b := ink.NewBook()
-	b = b.With(b.Page().Written(line).Added().Written(dot).Hides(0)).Longer()
-	if err := f.Write(12, b); err != nil {
+	if err := f.Write(9, ink.NewBook()); err != nil {
 		t.Fatal(err)
 	}
-	if got, err := f.Read(12); err != nil || !reflect.DeepEqual(got, b) {
-		t.Errorf("read back %+v, %v; want %+v", got, err, b)
-	}
-	if f.Highest() != 12 {
-		t.Errorf("the highest is %d", f.Highest())
-	}
-	if err := f.Remove(12); err != nil || f.Highest() != 0 {
-		t.Errorf("removing: %v", err)
-	}
-	if err := f.Remove(12); err != nil {
-		t.Errorf("removing none: %v", err)
-	}
-}
-
-// FR-065: a damaged file is set aside, its number not given to another.
-func TestADamagedNotebookIsSetAside(t *testing.T) {
-	t.Parallel()
-	for name, text := range map[string]string{
-		"cut short":  `{"Format":1,"State":{"Pa`,
-		"no pages":   `{"Format":1,"State":{"At":0}}`,
-		"wrong kind": `{"Format":1,"State":{"At":"x"}}`,
-		"no layers":  `{"Format":1,"State":{"Pages":[{"Paper":0}]}}`,
-		"no paper":   `{"Format":1,"State":{"Pages":[{"Paper":9,"Layers":[{}]}]}}`,
-		"no pen":     `{"Format":1,"State":{"Pages":[{"Layers":[{"Strokes":[{"Pen":-1,"Points":[1,2,3]}]}]}]}}`,
-		"no points":  `{"Format":1,"State":{"Pages":[{"Layers":[{"Strokes":[{"Pen":1}]}]}]}}`,
-		"odd points": `{"Format":1,"State":{"Pages":[{"Layers":[{"Strokes":[{"Pen":1,"Points":[1,2]}]}]}]}}`,
-	} {
-		f, _ := folder(t)
-		if err := os.MkdirAll(f.path, 0o755); err != nil {
+	const damaged, before = `{"Format":1,"State":{"Pa`, `{"Format":1,"State":{"At":0,"Pages":[{"Paper":0,"On":0,"Layers":[{"Strokes":[{"Pen":0,"Hue":0,"Points":[1000,2000,42]}]}]}]}}`
+	for name, text := range map[string]string{"12.json": damaged, "3.json": before, "notes.txt": ""} {
+		if err := os.WriteFile(filepath.Join(path, name), []byte(text), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(f.at(7), []byte(text), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		if b, err := f.Read(7); err == nil || len(b.Pages) != 0 {
-			t.Errorf("%s: read as %+v", name, b)
-		}
-		if _, err := f.Read(7); err != nil || f.Highest() != 7 {
-			t.Errorf("%s: then %v with the highest %d", name, err, f.Highest())
-		}
 	}
-}
-
-func TestAFolderThatCannotBeListedIsLogged(t *testing.T) {
-	t.Parallel()
-	path := filepath.Join(t.TempDir(), "file")
-	if err := os.WriteFile(path, nil, 0o644); err != nil {
-		t.Fatal(err)
+	if b, err := f.Read(3); err != nil || len(b.Pages) != 1 || b.Pages[0].Layers[0].Strokes[0].Points[0].X != 100 {
+		t.Errorf("read %+v, %v", b, err)
 	}
-	log := &commonkit.Log{}
-	f := In(path, log)
-	if f.Highest() != 0 || !log.Says("the notebooks") {
-		t.Skip("this system lists a file as an empty folder")
+	if _, err := f.Read(12); err == nil || f.Highest() != 12 {
+		t.Errorf("a damaged one: %v with the highest %d", err, f.Highest())
 	}
-	if err := f.Write(1, ink.NewBook()); err == nil {
-		t.Error("written into a file")
+	if err := f.Remove(9); err != nil {
+		t.Error(err)
+	}
+	if b, err := f.Read(9); err != nil || len(b.Pages) != 0 {
+		t.Errorf("removed it is %+v, %v", b, err)
 	}
 }

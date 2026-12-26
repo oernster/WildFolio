@@ -14,6 +14,7 @@ import (
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
 	"remarkablepro-common/ui/spots"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -61,42 +62,17 @@ const (
 	Write                    // write with the pen
 	Save                     // the sighting
 	Remove                   // the sighting
-
-	Finish        // leave the notebook
-	Tool          // the tool's place along the top
-	Undo          // the last change
-	Redo          // the last undone
-	AddPage       // after the one showing
-	RemovePage    // the one showing
-	Half          // the other half of the page
-	PickPen       // the pen
-	PickThickness // the thickness
-	PickHue       // the colour
-	PickRubber    // the eraser's size
-	RubRound      // erase what is circled
-	EmptyPage     // erase the page
-	CopyInk       // what is selected
-	CutInk        // what is selected
-	DropInk       // what is selected
-	PasteInk      // what was copied
-	Forget        // what was copied
-	OnLayer       // the layer to write on
-	HideLayer     // the layer to hide, else show
-	DoLayer       // what to do with the layer written on
-	PickPaper     // the paper
 )
 
 // Spot is a place on a frame that answers a tap.
 type Spot = spots.Spot[Act]
 
 // Drawn is a frame with the places on it that answer. Cut are the words that
-// had to be shortened to fit; only what a reader wrote may be among them. Panel
-// is where a notebook's open choices are, so that no ink is drawn through them.
+// had to be shortened to fit; only what a reader wrote may be among them.
 type Drawn struct {
 	Frame *image.RGBA
 	Spots []Spot
 	Cut   []string
-	Panel image.Rectangle
 }
 
 // menuButtons are the menu's buttons in their places; Close is named by Menu.
@@ -117,13 +93,14 @@ type Painter struct {
 	reader  *screens.Painter
 	about   screens.About
 	album   *Album
+	pad     *writing.Painter
 	icon    image.Image // the app's icon at the size it is drawn; nil for none
 }
 
 // New is a painter drawing in g with fonts and the pictures of album, for the
 // app about describes.
 func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, album *Album) *Painter {
-	p := &Painter{g: g, fonts: fonts, about: about, album: album,
+	p := &Painter{g: g, fonts: fonts, about: about, album: album, pad: writing.New(g.Notebook, fonts),
 		screens: screens.NewPainter(g.Geometry, fonts), reader: screens.NewPainter(g.Reader, fonts)}
 	if about.Mark != nil {
 		p.icon = canvas.Fit(about.Mark, canvas.Inside(about.Mark.Bounds().Size(), g.Front.Mark.Size()))
@@ -141,6 +118,9 @@ func (p *Painter) Geometry() layout.Geometry { return p.g }
 
 // Shared is where the shared screens' parts sit.
 func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
+
+// Pad draws the notebooks.
+func (p *Painter) Pad() writing.Drawer { return p.pad }
 
 // Menu draws the corner menu (FR-041).
 func (p *Painter) Menu() *image.RGBA {

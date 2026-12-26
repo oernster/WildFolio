@@ -136,7 +136,7 @@ func TestIdentifying(t *testing.T) {
 	r.sees("marked 1, page 0")
 	var second int
 	for i := range testkit.Guide().Species {
-		if _, ok := r.places.find(paint.Mark, i); ok && i != testkit.Robin {
+		if _, ok := r.places.Has(paint.Mark, i); ok && i != testkit.Robin {
 			second = i
 		}
 	}

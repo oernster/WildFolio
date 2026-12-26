@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"image"
 	"strings"
-	"sync"
 	"testing"
 	"time"
 
+	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
@@ -17,6 +17,7 @@ import (
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -25,27 +26,11 @@ import (
 	"wildfolio/testkit"
 )
 
-// places are those the last frame drawn answers taps in.
+// places are those the last frame drawn answers taps in: the guide's own and a
+// notebook's.
 type places struct {
-	mu  sync.Mutex
-	now []paint.Spot
-}
-
-func (p *places) set(spots []paint.Spot) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	p.now = spots
-}
-
-func (p *places) find(act paint.Act, at int) (image.Rectangle, bool) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	for _, s := range p.now {
-		if s.Act == act && s.At == at {
-			return s.Box, true
-		}
-	}
-	return image.Rectangle{}, false
+	commonkit.Places[paint.Act]
+	pad commonkit.Places[writing.Act]
 }
 
 // drawn is the real painter with the places it draws, its frames saying what
@@ -60,7 +45,7 @@ func (p drawn) frame(format string, args ...any) *image.RGBA {
 }
 
 func (p drawn) said(d paint.Drawn, format string, args ...any) paint.Drawn {
-	p.places.set(d.Spots)
+	p.places.Set(d.Spots)
 	d.Frame = p.frame(format, args...)
 	return d
 }
@@ -139,16 +124,25 @@ func (p drawn) Writing(title, written string, board []keys.Key) paint.Drawn {
 	return p.said(p.Painter.Writing(title, written, board), "writing %s %q", title, written)
 }
 
-// Notebook is drawn as it is, since its parts are drawn on its frame; what it
-// says is told beside it.
-func (p drawn) Notebook(n *application.Notebook, l paint.Look) paint.Drawn {
-	return p.said(p.Painter.Notebook(n, l), "notebook %s, %s, %d strokes, open %d, lower %v: %s",
-		n.Title, n.Where(), len(n.Page().Layer().Strokes), l.Open, l.Lower, n.Note())
+// Pad draws notebooks as they are, their frames saying what was drawn.
+func (p drawn) Pad() writing.Drawer { return pad{p.Painter.Pad(), p} }
+
+type pad struct {
+	writing.Drawer
+	on drawn
 }
 
-func (p drawn) NotebookPart(frame *image.RGBA, n *application.Notebook, l paint.Look, part image.Rectangle) paint.Drawn {
-	d := p.Painter.NotebookPart(image.NewRGBA(frame.Rect), n, l, part)
-	p.places.set(d.Spots)
+func (p pad) Page(n *notebook.Notebook, l writing.Look) writing.Drawn {
+	d := p.Drawer.Page(n, l)
+	p.on.places.pad.Set(d.Spots)
+	d.Frame = p.on.frame("notebook %s, %s, %d strokes, open %d, lower %v: %s",
+		n.Title, n.Where(), len(n.Page().Layer().Strokes), l.Open, l.Lower, n.Note())
+	return d
+}
+
+func (p pad) Part(frame *image.RGBA, n *notebook.Notebook, l writing.Look, part image.Rectangle) writing.Drawn {
+	d := p.Drawer.Part(image.NewRGBA(frame.Rect), n, l, part)
+	p.on.places.pad.Set(d.Spots)
 	return d
 }
 
@@ -242,11 +236,13 @@ func (r *rig) sees(parts ...string) commonkit.Shown {
 // does taps the place that does act on the frame showing.
 func (r *rig) does(act paint.Act, at int) {
 	r.t.Helper()
-	box, ok := r.places.find(act, at)
-	if !ok {
-		r.t.Fatalf("nothing showing does %d at %d", act, at)
-	}
-	r.screen.TapIn(box)
+	r.screen.TapIn(r.places.Find(r.t, act, at))
+}
+
+// pens taps the place that does act on the notebook showing.
+func (r *rig) pens(act writing.Act, at int) {
+	r.t.Helper()
+	r.screen.TapIn(r.places.pad.Find(r.t, act, at))
 }
 
 // chooses taps choice i of n on a list of choices; the one after the last is

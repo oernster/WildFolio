@@ -3,12 +3,13 @@ package paint
 import (
 	"image"
 
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/theme"
 )
@@ -51,7 +52,7 @@ func (s *sheet) filled(f domain.Field, sighting domain.Sighting, part image.Rect
 		in.StyledText(words, left, foot-wordsUp-(len(lines)-1-i)*layout.Step, px, canvas.Sans, theme.Black, canvas.Start)
 	}
 	for _, st := range sighting.Ink[f] {
-		in.ink(st, func(p ink.Point) ink.Point { return b.OnScreen(p, false) })
+		writing.Ink(in.Img, st, func(p ink.Point) ink.Point { return b.OnScreen(p, false) })
 	}
 }
 
@@ -74,7 +75,7 @@ func (s *sheet) jotted(f domain.Field, strokes []ink.Stroke, r image.Rectangle) 
 	top := float64(r.Min.Y) + (float64(r.Dy())-tall*by)/2
 	in := s.within(r)
 	for _, st := range strokes {
-		in.ink(st, func(p ink.Point) ink.Point {
+		writing.Ink(in.Img, st, func(p ink.Point) ink.Point {
 			return ink.Point{X: float64(r.Min.X) + (p.X-b.X0)*by, Y: top + (p.Y-b.Y0)*by, W: p.W * by}
 		})
 	}

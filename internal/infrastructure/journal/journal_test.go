@@ -6,8 +6,9 @@ import (
 	"reflect"
 	"testing"
 
+	"remarkablepro-common/domain/ink"
+
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 )
 
 var day = domain.Date{Year: 2026, Month: 12, Day: 22}

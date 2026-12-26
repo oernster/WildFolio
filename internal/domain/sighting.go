@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	"wildfolio/internal/domain/ink"
+	"remarkablepro-common/domain/ink"
 )
 
 // What a sighting may hold (FR-032).

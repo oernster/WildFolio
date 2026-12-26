@@ -15,6 +15,7 @@ import (
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -46,11 +47,8 @@ type Painter interface {
 	Jotted(frame *image.RGBA, f domain.Field, s domain.Sighting, part image.Rectangle)
 	Writing(title, written string, board []keys.Key) paint.Drawn
 
-	Notebook(n *application.Notebook, l paint.Look) paint.Drawn
-	// NotebookPart draws part of a notebook again on a frame drawn before.
-	NotebookPart(frame *image.RGBA, n *application.Notebook, l paint.Look, part image.Rectangle) paint.Drawn
-	// Around is every pixel what is selected takes with its buttons.
-	Around(n *application.Notebook, l paint.Look) image.Rectangle
+	// Pad draws the notebooks.
+	Pad() writing.Drawer
 
 	Lay(v story.View) screens.StoryLayout
 	Article(r reading.Reading, l screens.StoryLayout, page int) paint.Drawn
@@ -75,7 +73,7 @@ type Deps struct {
 	Has      func(rune) bool
 	Log      application.Logger
 	Painters Painters
-	Screen   Screen
+	Screen   writing.Screen
 	// After waits; time.After in production.
 	After func(time.Duration) <-chan time.Time
 	// Awake keeps the tablet from sleeping until release is called.
@@ -101,7 +99,6 @@ const (
 	onJournal
 	onSighting
 	onWriting
-	onNotebook
 	onArticle
 )
 
@@ -130,8 +127,6 @@ type App struct {
 	// views are the screens the reader came through, the one showing last.
 	views []view
 	spots []paint.Spot
-	// book is the notebook being written in; nil when none is.
-	book *open
 	// jots is the sighting showing; nil when none is.
 	jots *jotting
 	// wields says that the pen writes rather than taps.
@@ -166,14 +161,12 @@ func (a *App) pop() { a.views = a.views[:max(1, len(a.views)-1)] }
 func (a *App) Run(ctx context.Context) {
 	ctx, stop := context.WithCancel(ctx)
 	defer stop()
-	defer func() {
-		if a.book != nil {
-			a.flush()
-		}
-	}()
 	a.draw(ctx)
 	for {
-		on := a.waiting()
+		var settling <-chan time.Time
+		if a.jots != nil {
+			settling = a.jots.Settling
+		}
 		select {
 		case <-ctx.Done():
 			return
@@ -185,19 +178,12 @@ func (a *App) Run(ctx context.Context) {
 			a.tookArticle(ctx, f)
 		case b := <-a.pictures.Loaded():
 			a.tookPictures(ctx, b)
-		case <-on.still:
-			a.guard(a.held)
-		case <-on.unsaved:
-			a.save()
-		case <-on.settling:
+		case <-settling:
 			a.guard(a.settle)
-		case err := <-on.saving:
-			a.guard(func() { a.saved(err) })
-		case n := <-a.d.Screen.Hands():
-			a.guard(func() { a.hand(n) })
+		case <-a.d.Screen.Hands(): // they undo in a notebook alone
 		case p := <-a.d.Screen.Pens():
 			gone := false
-			if a.guard(func() { gone = a.pen(ctx, p) }); gone {
+			if a.guard(func() { gone = a.jot(ctx, p) }); gone {
 				return
 			}
 		case p := <-a.d.Screen.Taps():
@@ -214,16 +200,14 @@ func (a *App) draw(ctx context.Context) {
 		a.lift()
 		jots := a.top().kind == onSighting
 		a.colours()
-		a.wield(jots || a.book != nil)
+		a.wield(jots)
 		a.jots = nil
 		if jots {
 			a.jots = &jotting{layout: a.painter().Geometry()}
 		}
 		d := a.frame(ctx)
 		a.show(d)
-		if a.book != nil {
-			a.showing(d)
-		} else if jots {
+		if jots {
 			a.jots.frame = d.Frame
 		}
 	})
@@ -282,8 +266,6 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			title = application.FieldNames[v.at]
 		}
 		return p.Writing(title, v.typed, a.board(v))
-	case onNotebook:
-		return p.Notebook(a.book.n, a.book.look)
 	case onArticle:
 		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
 		return p.Article(a.article.Reading, a.article.Laid, v.page)
@@ -313,12 +295,14 @@ func (a *App) guard(work func()) {
 }
 
 func (a *App) fault(detail string) {
-	a.d.Log.Printf("panic: %s", detail)
-	if a.book != nil {
-		a.book.frame = nil
-	}
 	if a.jots != nil {
-		a.jots = &jotting{inking: inking{quick: a.jots.quick}}
+		a.jots = &jotting{quick: a.jots.quick}
 	}
-	a.show(a.painter().Message(InternalFault, detail))
+	a.show(a.faulted(detail))
+}
+
+// faulted logs that the app itself failed and draws the screen that says so.
+func (a *App) faulted(detail string) paint.Drawn {
+	a.d.Log.Printf("panic: %s", detail)
+	return a.painter().Message(InternalFault, detail)
 }

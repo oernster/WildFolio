@@ -102,7 +102,7 @@ func TestTypingOverWriting(t *testing.T) {
 func TestThePenBesideTheBoxes(t *testing.T) {
 	t.Parallel()
 	r := saw(t)
-	unsure, _ := r.places.find(paint.Unsure, 0)
+	unsure, _ := r.places.Has(paint.Unsure, 0)
 	r.stroke(unsure.Min.Add(unsure.Size().Div(2)))
 	r.sees("sure false")
 	at := layout.Portrait.Boxes[domain.PlaceField].Area.Min.Add(image.Pt(100, 100))

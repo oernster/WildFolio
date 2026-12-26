@@ -50,15 +50,11 @@ month borrowed from the whole kingdom; the highlights and the front page for eac
 day; finding by letters whatever the accents; what agrees with an answer and what
 is not known; the species most alike; dates and what a sighting may hold.
 
-`internal/domain/ink`: how wide each pen draws; a rubber splitting a line in two; what
-is inside a loop; moving, resizing, mirroring and turning; which strokes become a
-shape and which stay as written; layers and pages.
-
 `internal/application`: every way the desk changes, its words and what it saves; why
 a species is shown and why it matches; a sighting that cannot be saved is said to
 be; a species no longer in the guide keeps its name; places are left out of the
-copy unless asked for. For a notebook: every tool, undo and redo of each change, what is
-pasted where and what is said when it cannot be read or saved.
+copy unless asked for. A notebook goes with its sighting. What the pen does in one is
+tested in the shared module.
 
 `internal/infrastructure/guide` reads the guide built in. It is the one the lists in
 `species` make, every species is whole with a picture and its credits, December's
@@ -73,8 +69,8 @@ word about eating, another file in place of the Plant Atlas.
 `internal/infrastructure/table`: a copy of the journal reads back as written, commas
 and quotes included.
 
-`internal/infrastructure/notebooks`: a notebook reads back as written; eight kinds of
-damaged file are each set aside, their numbers never given to another sighting.
+`internal/infrastructure/notebooks`: a notebook is kept under its sighting's number, which
+one set aside keeps. The files themselves are tested in the shared module.
 
 `internal/infrastructure/journal`: the journal reads back as written, ink included; one
 kept before there was ink reads as it did; a damaged one is set aside.
@@ -83,18 +79,17 @@ kept before there was ink reads as it did; a damaged one is set aside.
 answers in its middle, no text is under its size.
 
 `internal/ui/paint`: pictures keep their shape, a page without its picture still
-draws, words that do not fit are told and every message fits. A notebook drawn part by
-part is the one drawn whole; ink is solid; a highlighter lies beneath; nothing is cut
-or overlaps with any tool's choices open. A sighting's box drawn part by part is the one
-drawn whole; in the journal, writing of any size stays in its row, clear of the words.
+draws, words that do not fit are told and every message fits. A sighting's box drawn part
+by part is the one drawn whole; in the journal, writing of any size stays in its row, clear
+of the words.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes,
 finding each place to tap as the painter answers it: every control, going back, a
 turn on each screen, an article fetched, kept, late or refused, faults beside the
-loop and in drawing. Its pen writes, rubs out, circles, is held still and taps the
-tools; ink is saved by itself, on leaving and as the window closes. In a sighting's
-boxes it writes over what was typed and rubs out; beside them it taps. The
-screen is left to settle while the rubber moves. It counts the requests: none before an article is asked for.
+loop and in drawing. Its pen writes in a notebook; ink is saved on leaving and as the
+window closes. In a sighting's boxes it writes over what was typed and rubs out; beside
+them it taps. The screen is left to settle while the rubber moves. It counts the
+requests: none before an article is asked for.
 
 `tests/fit` lays out every page of the real guide: each species, month, list and
 comparison and the answers to each question, for all five regions in both layouts.

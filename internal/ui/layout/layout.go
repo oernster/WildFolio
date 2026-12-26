@@ -6,12 +6,13 @@ package layout
 import (
 	"image"
 
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 )
 
 // The corner menu's buttons, top to bottom (FR-041).
@@ -101,7 +102,7 @@ type Geometry struct {
 	Page            image.Rectangle
 	Letters, Digits []keys.Key
 
-	Notebook Notebook
+	Notebook writing.Geometry
 }
 
 // Right is the edge everything ends at.
@@ -141,7 +142,7 @@ func base(l surface.Layout) Geometry {
 	g.MenuControl = rect(g.Right()-menuBars, g.NavY, menuBars, screens.FootHeight)
 	g.Reader = g.Paged(Margin, g.NavRule-barUp, 0)
 	g.lists()
-	g.notebook()
+	g.Notebook = writing.For(g.Geometry, g.MenuControl)
 	return g
 }
 
@@ -209,7 +210,7 @@ const (
 // Box is where a field of a sighting is written by hand: what it is called, the
 // buttons beside that and the box beneath, whose units are those of boxWide.
 type Box struct {
-	Sheet
+	writing.Sheet
 	Label       image.Point
 	Type, Clear image.Rectangle
 }

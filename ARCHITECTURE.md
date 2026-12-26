@@ -27,8 +27,8 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 | I-12 | An article that comes once the reader has moved on never takes the screen | `internal/ui/app/journal_test.go` (`TestAnArticleComesLate`) |
 | I-13 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `journal_test.go` (`TestAFaultIsAScreen`) |
 | I-14 | Every screen draws exactly as its golden image | `cmd/screenshot/main_test.go` |
-| I-15 | A notebook drawn again part by part is the one drawn whole | `internal/ui/paint/notebook_test.go` (`TestPartsMakeTheWhole`) |
-| I-16 | Ink is laid down in its own colour alone, with no smoothed edges, a shader's apart | the same file (`TestInkIsSolid`) |
+| I-15 | A notebook drawn again part by part is the one drawn whole | the shared `ui/writing` tests (`TestPartsMakeTheWhole`) |
+| I-16 | Ink is laid down in its own colour alone, with no smoothed edges, a shader's apart | the same tests (`TestInkIsSolid`) |
 | I-17 | Ink that cannot be saved stays on the page and is said to be unsaved | `internal/ui/app/notebook_test.go` (`TestInkThatCannotBeSaved`) |
 | I-18 | A box drawn again part by part is the one drawn whole; nothing is drawn past its edge | `internal/ui/paint/boxes_test.go` (`TestABoxPartByPartIsTheWhole`) |
 | I-19 | Writing under way in a box is never lost to a tap or a turn | `internal/ui/app/boxes_test.go` (`TestThePenBesideTheBoxes`) |
@@ -39,12 +39,9 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 internal/domain             the rules: Guide and its Species; the year of a species and
                             its highlights; the front page; the questions of a group and
                             what agrees with the answers; a Sighting and its Date
-internal/domain/ink         the rules of handwriting: pens and how wide each draws; strokes
-                            moved, resized and turned; shapes made straight; a Page of layers
-                            with what is rubbed out or circled; a Book of pages
 internal/application        what the app does: Desk (the month, the region, the lists,
-                            comparing, the journal) and every word a page shows; Notebook,
-                            what the pen does on a page with undo, selection and saving
+                            comparing, the journal, the notebook of each sighting) and every
+                            word a page shows
 internal/infrastructure/
   guide                     the guide built in: guide.json and one picture a species
   sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
@@ -52,7 +49,6 @@ internal/infrastructure/
   table                     the journal's copy, a CSV file
   journal                   the sightings with what is written in their boxes, one file
   notebooks                 the handwritten pages, a file to a sighting
-  strokes                   ink as both of those files hold it
 internal/ui/
   theme                     one hue or black for each group, from the shared hues
   layout                    where everything sits in each layout; the type sizes
@@ -122,11 +118,11 @@ An article is fetched beside the loop, the tablet held awake until it ends.
 
 ### 3.5 Writing with the pen
 
-The notebook is a view like the others, drawn whole when it opens or the tablet
-turns. After that only parts of its frame are drawn: `app.pen` takes a movement of the
-pen with all that wait behind it, `application.Notebook` answers the box of the page
-that is now different and `paint.NotebookPart` draws that box again, paper first, then
-each stroke that meets it. AppLoad is asked to show only that part.
+The notebook is the shared module's: `writing.Pad` runs it until it is left. It is drawn
+whole when it opens or the tablet turns. After that only parts of its frame are drawn: the
+pad takes a movement of the pen with all that wait behind it, `notebook.Notebook` answers
+the box of the page that is now different and `writing.Painter` draws that box again, paper
+first, then each stroke that meets it. AppLoad is asked to show only that part.
 
 A page has a size of its own, 1620 by 1890, which is the room it has in portrait.
 Landscape shows half of it at a time, a third larger. Points are kept with the width
@@ -149,7 +145,7 @@ with one, rubbing out left faint marks that it does not leave without.
 While the notebook is open the pen writes and AppLoad is in its ultra fast mode. A
 question or the menu gives the pen back its taps until it closes.
 
-The boxes of a sighting are written in with the same `application.Notebook`, one page
+The boxes of a sighting are written in with the same `notebook.Notebook`, one page
 with one pen, opened as the pen comes down and put into the sighting as it lifts. A box
 has units of its own, the same both ways up, so turning the tablet only changes the
 scale. The ultra fast mode starts with the first stroke there and ends before the page is
@@ -180,6 +176,8 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | `infrastructure/freepicture`, `ui/album` | which pictures may be built in, with their credits; showing them |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `infrastructure/marker` | the pen's pressure and tilt |
+| `domain/ink`, `application/notebook`, `infrastructure/notebooks`, `strokes`, `ui/writing` | the notebook: strokes, tools, undo, saving, the page written on and its loop |
+| `ui/scrawl` | the sample writing in the pictures |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues |
 | `ui/spots` | the places on a frame that answer a tap, recorded as they are drawn |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, buttons and arrows |

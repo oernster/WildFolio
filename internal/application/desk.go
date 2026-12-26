@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"remarkablepro-common/application/logging"
+	"remarkablepro-common/application/notebook"
 
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 )
 
 // Logger is where failures go.
@@ -21,7 +21,7 @@ type Logger = logging.Logger
 // first are chosen.
 type State struct {
 	Region domain.Region
-	Tools  *Tools `json:",omitempty"`
+	Tools  *notebook.Tools `json:",omitempty"`
 }
 
 // Store keeps one thing between runs. Read answers the zero one when nothing
@@ -57,14 +57,13 @@ type Desk struct {
 	// lost says that the journal kept before could not be read.
 	lost bool
 
-	tools     Tools
-	clipboard []ink.Stroke // kept while the guide is open (FR-058)
+	kit *notebook.Kit // what its notebooks share (FR-052, FR-058)
 }
 
 // Open is the guide with the region and the journal as they were left. What
 // cannot be read is logged; the journal says so on its page too.
 func Open(g *domain.Guide, ports Ports) *Desk {
-	d := &Desk{Guide: g, ports: ports, tools: firstTools}
+	d := &Desk{Guide: g, ports: ports}
 	st, err := ports.State.Read()
 	if err != nil {
 		ports.Log.Printf("the region: %v", err)
@@ -72,9 +71,7 @@ func Open(g *domain.Guide, ports Ports) *Desk {
 	if st.Region.Held() {
 		d.region = st.Region
 	}
-	if st.Tools != nil && st.Tools.valid() {
-		d.tools = *st.Tools
-	}
+	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.remember("the pens") }, ports.Log)
 	if d.sightings, err = ports.Journal.Read(); err != nil {
 		ports.Log.Printf("the journal: %v", err)
 		d.sightings, d.lost = nil, true
@@ -100,7 +97,7 @@ func (d *Desk) SetRegion(r domain.Region) {
 
 // remember keeps the region and the tools; what names the one that changed.
 func (d *Desk) remember(what string) {
-	tools := d.tools
+	tools := d.kit.Tools()
 	if err := d.ports.State.Write(State{Region: d.region, Tools: &tools}); err != nil {
 		d.ports.Log.Printf("keeping %s: %v", what, err)
 	}

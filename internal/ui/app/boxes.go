@@ -4,22 +4,24 @@ import (
 	"context"
 	"image"
 
+	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/writing"
 
-	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 )
 
 // jotting is a sighting showing, whose boxes are written in with the pen
 // (FR-069).
 type jotting struct {
-	inking
+	writing.Inking
+	quick  bool        // the refresh is the one ink needs
 	frame  *image.RGBA // what is showing; nil when it is another screen
 	layout layout.Geometry
 
-	n        *application.Notebook // the box written in while the pen is in it
+	n        *notebook.Notebook // the box written in while the pen is in it
 	field    domain.Field
 	pressing bool // the pen is tapping
 }
@@ -29,6 +31,9 @@ type jotting struct {
 // boxes the pen taps.
 func (a *App) jot(ctx context.Context, p surface.Pen) (gone bool) {
 	j := a.jots
+	if j == nil {
+		return false // it came as the sighting was left
+	}
 	if p.Phase == surface.Down {
 		a.lift()
 		a.begin(p)
@@ -42,7 +47,7 @@ func (a *App) jot(ctx context.Context, p surface.Pen) (gone bool) {
 	}
 	box := j.layout.Boxes[j.field].Sheet
 	for more := true; more; {
-		j.held = j.held.With(j.moves(j.n, box.OnPage(p.At, false), p))
+		j.Held = j.Held.With(j.Moves(j.n, box.OnPage(p.At, false), p))
 		if p.Phase == surface.Up {
 			a.jotted()
 			break
@@ -53,7 +58,7 @@ func (a *App) jot(ctx context.Context, p surface.Pen) (gone bool) {
 			more = false
 		}
 	}
-	if j.now() {
+	if j.Now() {
 		a.settle()
 	}
 	return false
@@ -79,7 +84,7 @@ func (a *App) begin(p surface.Pen) {
 		j.pressing, j.field = false, domain.Field(f)
 		if !p.Nib.Rubber && v.sighting.Typed(j.field) != "" {
 			v.sighting = v.sighting.Typing(j.field, "")
-			j.held = layout.Whole(j.field)
+			j.Held = layout.Whole(j.field)
 		}
 		j.n = a.d.Desk.Jot(v.sighting, j.field)
 	}
@@ -88,7 +93,7 @@ func (a *App) begin(p surface.Pen) {
 // lift ends a stroke in a box as though the pen had been taken up.
 func (a *App) lift() {
 	if j := a.jots; j != nil && j.n != nil {
-		j.held = j.held.With(j.n.Up())
+		j.Held = j.Held.With(j.n.Up())
 		a.jotted()
 		a.settle()
 	}
@@ -101,9 +106,19 @@ func (a *App) jotted() {
 	j.n = nil
 }
 
+// settle shows what the pen changed since it was last shown. After ink is rubbed
+// out, the screen is left alone for a while.
+func (a *App) settle() {
+	j := a.jots
+	box := j.Due()
+	a.rejot(box)
+	if j.Takes && !box.Empty() {
+		j.Settling = a.d.After(writing.SettleFor)
+	}
+}
+
 // rejot shows again an area of the box last written in.
 func (a *App) rejot(box ink.Box) {
-	const edge = 2 // for the pixels at the edge of a line
 	j := a.jots
 	if j.frame == nil || box.Empty() {
 		return
@@ -113,7 +128,7 @@ func (a *App) rejot(box ink.Box) {
 		s = s.Written(j.field, j.n.Strokes())
 	}
 	b := j.layout.Boxes[j.field]
-	part := b.Pixels(box, false).Inset(-edge).Intersect(b.Area)
+	part := b.Pixels(box, false).Inset(-writing.Edge).Intersect(b.Area)
 	a.d.Painters.For(j.layout.Layout).Jotted(j.frame, j.field, s, part)
 	if err := a.d.Screen.ShowPart(j.frame, part); err != nil {
 		a.d.Log.Printf("showing a part: %v", err)

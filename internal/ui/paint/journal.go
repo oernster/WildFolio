@@ -6,6 +6,7 @@ import (
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/spots"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -100,25 +101,25 @@ func (p *Painter) Sighting(title, note string, sighting domain.Sighting) Drawn {
 	s := p.sheet()
 	s.head(title, "", s.g.Right())
 
-	s.buttons(s.field(layout.FieldName, "Species", application.NameOf(sighting)), long, choice{chooseLabel, false, Name, 0})
+	s.Row(s.field(layout.FieldName, "Species", application.NameOf(sighting)), long, buttonApart, choice(chooseLabel, false, Name))
 	date := s.field(layout.FieldDate, "Date", sighting.Date.Format(application.LongDate))
 	s.steppers(date)
-	s.buttons(s.field(layout.FieldSure, "Are you sure of the species?", ""), short,
-		choice{application.Sure, sighting.Sure, Certain, 0}, choice{application.NotSure, !sighting.Sure, Unsure, 0})
+	s.Row(s.field(layout.FieldSure, "Are you sure of the species?", ""), short, buttonApart,
+		choice(application.Sure, sighting.Sure, Certain), choice(application.NotSure, !sighting.Sure, Unsure))
 	for f := range domain.Fields {
 		s.box(f, sighting)
 	}
-	s.buttons(s.field(layout.FieldNote, application.NoteField, sighting.Note), long, choice{typeNote, false, Note, 0}, choice{writeLabel, true, Write, 0})
+	s.Row(s.field(layout.FieldNote, application.NoteField, sighting.Note), long, buttonApart, choice(typeNote, false, Note), choice(writeLabel, true, Write))
 
 	last := s.g.Fields[layout.FieldSave]
 	if note != "" {
 		s.warn(note, last.Min.Add(image.Pt(0, layout.HeadPx)), last.Dx(), 1)
 	}
-	end := []choice{{saveLabel, true, Save, 0}, {screens.BackLabel, false, Back, 0}}
+	end := []spots.Choice[Act]{choice(saveLabel, true, Save), choice(screens.BackLabel, false, Back)}
 	if sighting.ID != 0 {
-		end = append(end, choice{removeLabel, false, Remove, 0})
+		end = append(end, choice(removeLabel, false, Remove))
 	}
-	s.buttons(under(last), short, end...)
+	s.Row(under(last), short, buttonApart, end...)
 	return s.done(layout.NavJournal, "")
 }
 
@@ -144,18 +145,8 @@ func (s *sheet) field(i int, label, value string) image.Rectangle {
 }
 
 // choice is a button of a part.
-type choice struct {
-	label string
-	on    bool
-	act   Act
-	at    int
-}
-
-// buttons draws choices w wide from the left of r.
-func (s *sheet) buttons(r image.Rectangle, w int, of ...choice) {
-	for i, c := range of {
-		s.Button(screens.Rect(r.Min.X+i*(w+buttonApart), r.Min.Y, w, r.Dy()), c.label, c.on, c.act, c.at)
-	}
+func choice(label string, on bool, act Act) spots.Choice[Act] {
+	return spots.Choice[Act]{Label: label, On: on, Act: act}
 }
 
 // steppers draws the arrows that move a date on by a day, a month or a year.

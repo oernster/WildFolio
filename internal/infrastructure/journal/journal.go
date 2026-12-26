@@ -4,9 +4,9 @@ package journal
 
 import (
 	"remarkablepro-common/infrastructure/statefile"
+	"remarkablepro-common/infrastructure/strokes"
 
 	"wildfolio/internal/domain"
-	"wildfolio/internal/infrastructure/strokes"
 )
 
 // format versions the file. One kept before sightings had ink reads as having

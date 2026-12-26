@@ -5,11 +5,13 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/paint"
 	"wildfolio/testkit"
@@ -20,13 +22,13 @@ type waits struct{ still, save, settle, dark chan time.Time }
 
 func (w waits) after(d time.Duration) <-chan time.Time {
 	switch d {
-	case stillFor:
+	case writing.StillFor:
 		return w.still
-	case saveAfter:
+	case writing.SaveAfter:
 		return w.save
-	case settleFor:
+	case writing.SettleFor:
 		return w.settle
-	case darkFor:
+	case writing.DarkFor:
 		return w.dark
 	}
 	return time.After(d)
@@ -34,8 +36,8 @@ func (w waits) after(d time.Duration) <-chan time.Time {
 
 const written = "notebook Winter moth, 22 December 2026, Page 1 of 1, "
 
-// writing is a new sighting of the winter moth with its notebook open.
-func writing(t *testing.T) (*rig, waits) {
+// noting is a new sighting of the winter moth with its notebook open.
+func noting(t *testing.T) (*rig, waits) {
 	r, w := newRig(t), waits{make(chan time.Time), make(chan time.Time), make(chan time.Time), make(chan time.Time)}
 	r.after = w.after
 	r.start()
@@ -87,7 +89,7 @@ func (r *rig) kept() ink.Book {
 // only what changed, is kept by itself and is there when opened again.
 func TestWritingWithThePen(t *testing.T) {
 	t.Parallel()
-	r, w := writing(t)
+	r, w := noting(t)
 	if len(r.journal.Value) != 1 {
 		t.Fatalf("%d sightings kept", len(r.journal.Value))
 	}
@@ -101,14 +103,14 @@ func TestWritingWithThePen(t *testing.T) {
 	}
 	w.save <- time.Time{}
 	commonkit.Eventually(t, "the ink kept", func() bool { return r.books.Writes() == 1 })
-	r.does(paint.Finish, 0)
+	r.pens(writing.Finish, 0)
 	r.sees("sighting Winter moth")
 	if writes, quick := r.screen.Writing(); !writes || quick {
 		t.Errorf("on the sighting the pen writes %v, quickly %v", writes, quick)
 	}
 	r.does(paint.Write, 0)
 	r.sees(written + "1 strokes")
-	r.does(paint.Finish, 0)
+	r.pens(writing.Finish, 0)
 	r.sees("sighting")
 	r.does(paint.Remove, 0)
 	r.sees("choose Remove", "Remove it with its written page")
@@ -119,113 +121,27 @@ func TestWritingWithThePen(t *testing.T) {
 	}
 }
 
-// FR-054: a line drawn and held still is made straight.
-func TestHoldingStillStraightens(t *testing.T) {
-	t.Parallel()
-	r, w := writing(t)
-	r.screen.Pen(surface.Pen{Phase: surface.Down, At: image.Pt(300, 600), Nib: surface.Plain})
-	for x := 320; x <= 900; x += 20 {
-		r.screen.Pen(surface.Pen{Phase: surface.Moved, At: image.Pt(x, 600+x%3), Nib: surface.Plain})
-	}
-	r.settled()
-	w.still <- time.Time{}
-	r.screen.Pen(surface.Pen{Phase: surface.Up, At: image.Pt(900, 600), Nib: surface.Plain})
-	r.again("1 strokes")
-	r.does(paint.Finish, 0)
-	r.sees("sighting")
-	if got := r.kept().Page().Layer().Strokes[0].Points; len(got) != 2 {
-		t.Errorf("the line has %d points", len(got))
-	}
-}
-
-// FR-060 to FR-062: pages, layers and paper; what holds ink is asked about
-// before it goes.
-func TestPagesLayersAndPaper(t *testing.T) {
-	t.Parallel()
-	r, _ := writing(t)
-	r.does(paint.AddPage, 0)
-	r.sees("Page 2 of 2")
-	r.does(paint.Undo, layout.BarUndo)
-	r.again("Page 1 of 1")
-	r.does(paint.Redo, layout.BarRedo)
-	r.again("Page 2 of 2")
-	r.does(paint.RemovePage, 0)
-	r.sees("Page 1 of 1")
-	r.line(600)
-	r.does(paint.AddPage, 0)
-	r.sees("Page 2 of 2, 0 strokes")
-	r.does(paint.Turn, 0)
-	r.sees("Page 1 of 2, 1 strokes")
-	r.does(paint.RemovePage, 0)
-	r.sees("choose "+application.RemovePageAsk, application.RemovePageYes)
-	r.chooses(1, 1)
-	r.sees("Page 1 of 2, 1 strokes")
-
-	r.does(paint.Tool, layout.BarLayers)
-	r.again("open 5")
-	r.does(paint.DoLayer, int(application.LayerAdd))
-	r.sees("0 strokes, open 5")
-	r.does(paint.OnLayer, 0)
-	r.sees("1 strokes, open 5")
-	r.does(paint.HideLayer, 1)
-	r.sees("1 strokes, open 5")
-	r.does(paint.DoLayer, int(application.LayerDrop))
-	r.sees("choose " + application.DropLayerAsk)
-	r.chooses(0, 1)
-	r.sees("0 strokes, open 5")
-	r.does(paint.Tool, layout.BarPaper)
-	r.again("open 6")
-	r.does(paint.PickPaper, int(ink.Dotted))
-	r.sees("open 6")
-	r.does(paint.Finish, 0)
-	r.sees("sighting")
-	if p := r.kept().Pages[0]; p.Paper != ink.Dotted || len(p.Layers) != 1 {
-		t.Errorf("the page kept is %+v", p)
-	}
-}
-
-// FR-063: on its side a half shows at a time; the pen writes where it is put.
-func TestWritingOnItsSide(t *testing.T) {
-	t.Parallel()
-	r, _ := writing(t)
-	r.screen.Turn(t, surface.Landscape)
-	r.sees("lower false")
-	r.does(paint.Half, 0)
-	r.sees("lower true")
-	bottom := layout.Landscape.Notebook.Area.Max
-	r.stroke(image.Pt(100, bottom.Y-1), image.Pt(bottom.X-100, bottom.Y-1))
-	r.does(paint.Finish, 0)
-	r.sees("sighting")
-	const slack = 2
-	if at := r.kept().Page().Layer().Strokes[0].Points[0]; at.Y < ink.Height-slack || at.Y > ink.Height {
-		t.Errorf("written at %v", at)
-	}
-}
-
 // FR-065: ink that cannot be saved is said to be so and stays; leaving takes a
-// second tap. A panic while saving is told the same way.
+// second tap.
 func TestInkThatCannotBeSaved(t *testing.T) {
 	t.Parallel()
-	r, w := writing(t)
+	r, w := noting(t)
 	r.books.Set(nil, errFull, nil)
 	r.line(600)
 	w.save <- time.Time{}
 	commonkit.Eventually(t, "the failure in the log", func() bool { return r.log.Says("saving a notebook: " + errFull.Error()) })
-	r.again("1 strokes", application.BookNotKept)
-	r.does(paint.Finish, 0)
-	r.sees("1 strokes", application.BookNotKept)
-	r.does(paint.Finish, 0)
+	r.again("1 strokes", notebook.NotKept)
+	r.pens(writing.Finish, 0)
+	r.sees("1 strokes", notebook.NotKept)
+	r.pens(writing.Finish, 0)
 	r.sees("sighting")
-	if err := tried(func() error { panic("pen bug") }); err == nil {
-		t.Error("a panic while saving is not told")
-	}
 }
 
 // FR-064: what was written last is kept as the window closes; the menu opens
 // from a notebook by the pen and comes back to it.
 func TestTheEndKeepsTheInk(t *testing.T) {
 	t.Parallel()
-	r, _ := writing(t)
+	r, _ := noting(t)
 	menu := layout.Portrait.MenuControl
 	r.stroke(menu.Min.Add(menu.Size().Div(2)))
 	r.sees("menu")

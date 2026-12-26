@@ -5,8 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/domain/ink"
+
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/testkit"
 )
 

@@ -21,13 +21,10 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	a.lift()
 	s, ok := a.spot(at)
 	if !ok {
-		a.missed(ctx, at)
 		return false
 	}
 	if s.Act == paint.Menu {
 		a.aside(func() { gone = a.menu(ctx) })
-	} else if a.quickly(s) {
-		return false
 	} else {
 		faulted := true
 		a.guard(func() { gone, faulted = a.answer(ctx, s), false })
@@ -51,9 +48,6 @@ func (a *App) spot(at image.Point) (paint.Spot, bool) {
 func (a *App) answer(ctx context.Context, s paint.Spot) (gone bool) {
 	v := a.top()
 	v.note = ""
-	if v.kind == onNotebook {
-		return a.notebook(ctx, s)
-	}
 	switch s.Act {
 	case paint.Go:
 		a.navigate(s.At)
@@ -239,7 +233,7 @@ func (a *App) journal(ctx context.Context, v *view, s paint.Spot) (gone bool) {
 	case paint.Note:
 		a.push(view{kind: onWriting, writing: paint.Note, typed: sighting.Note})
 	case paint.Write:
-		a.write(v)
+		return a.write(ctx, v)
 	case paint.Day:
 		sighting.Date = sighting.Date.AddDays(s.At)
 	case paint.MonthOn:

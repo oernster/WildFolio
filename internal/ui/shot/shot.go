@@ -10,9 +10,11 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
@@ -112,27 +114,28 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		add("counting", p.Writing(application.FieldNames[domain.CountField], seen, geo.Digits))
 		_, book, _ := d.Write(d.Journal().Rows[0].Sighting)
 		write(book)
-		add("notebook", p.Notebook(book, paint.Look{}))
+		page := func(l writing.Look) paint.Drawn { return paint.Drawn{Frame: p.Pad().Page(book, l).Frame} }
+		add("notebook", page(writing.Look{}))
 		if geo.Layout == surface.Landscape {
-			add("notebook-lower", p.Notebook(book, paint.Look{Lower: true}))
+			add("notebook-lower", page(writing.Look{Lower: true}))
 		}
 		for _, tool := range []struct {
 			name string
-			open paint.Panel
-			does application.Tool
+			open writing.Panel
+			does notebook.Tool
 		}{
-			{"pens", paint.Pens, application.Writes}, {"highlighter", paint.Highlighters, application.Highlights},
-			{"eraser", paint.Erasers, application.Rubs}, {"select", paint.Selecting, application.Selects},
-			{"layers", paint.Layers, application.Writes}, {"paper", paint.Papers, application.Writes},
+			{"pens", writing.Pens, notebook.Writes}, {"highlighter", writing.Highlighters, notebook.Highlights},
+			{"eraser", writing.Erasers, notebook.Rubs}, {"select", writing.Selecting, notebook.Selects},
+			{"layers", writing.Layers, notebook.Writes}, {"paper", writing.Papers, notebook.Writes},
 		} {
 			held := book.Tools()
 			held.Tool = tool.does
 			book.Take(held)
-			add(tool.name, p.Notebook(book, paint.Look{Open: tool.open}))
+			add(tool.name, page(writing.Look{Open: tool.open}))
 		}
 		circles(book)
 		book.Copy()
-		add("paste", p.Notebook(book, paint.Look{}))
+		add("paste", page(writing.Look{}))
 		add("plant", p.Species(d.Page(at[flower]), ""))
 	}
 	return out, nil

@@ -5,11 +5,11 @@ import (
 	"slices"
 	"testing"
 
+	"remarkablepro-common/domain/ink"
 	commonkit "remarkablepro-common/testkit"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/theme"
 	"wildfolio/testkit"

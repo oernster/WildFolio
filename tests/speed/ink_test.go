@@ -7,15 +7,16 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/infrastructure/qtfb"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/writing"
 
 	"wildfolio/internal/application"
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/paint"
 	"wildfolio/testkit"
@@ -34,16 +35,16 @@ func BenchmarkTool(b *testing.B) {
 	_, n, _ := d.Write(d.NewSighting(testkit.Moth))
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	shared := make([]byte, qtfb.Bytes(size))
-	g, look := layout.Portrait, paint.Look{Open: paint.Pens}
-	p := paint.New(g, fonts, screens.About{}, paint.NewAlbum(nil, &commonkit.Log{}))
-	whole := p.Notebook(n, look)
+	g, look := layout.Portrait, writing.Look{Open: writing.Pens}
+	p := paint.New(g, fonts, screens.About{}, paint.NewAlbum(nil, &commonkit.Log{})).Pad()
+	whole := p.Page(n, look)
 	for name, parts := range map[string][]image.Rectangle{
 		"tool": {image.Rect(0, 0, g.Width, g.Notebook.Area.Min.Y)}, "choices": {whole.Panel}, "page": {whole.Frame.Rect},
 	} {
 		b.Run(name, func(b *testing.B) {
 			for b.Loop() {
 				for _, part := range parts {
-					p.NotebookPart(whole.Frame, n, look, part)
+					p.Part(whole.Frame, n, look, part)
 					if _, err := qtfb.PackPart(shared, whole.Frame, part, size, qtfb.TurnNone); err != nil {
 						b.Fatal(err)
 					}
@@ -86,8 +87,8 @@ func BenchmarkInk(b *testing.B) {
 		turn qtfb.Turn
 	}{{layout.Portrait, qtfb.TurnNone}, {layout.Landscape, qtfb.TurnLeft}} {
 		b.Run(string(geo.Layout), func(b *testing.B) {
-			p := paint.New(geo.Geometry, fonts, screens.About{}, paint.NewAlbum(nil, &commonkit.Log{}))
-			frame := p.Notebook(n, paint.Look{}).Frame
+			p := paint.New(geo.Geometry, fonts, screens.About{}, paint.NewAlbum(nil, &commonkit.Log{})).Pad()
+			frame := p.Page(n, writing.Look{}).Frame
 			at := func(i int) ink.Point {
 				turn := float64(i) / 40
 				return ink.Point{X: ink.Width/2 + 600*math.Cos(turn), Y: ink.Height/4 + 300*math.Sin(turn)}
@@ -99,7 +100,7 @@ func BenchmarkInk(b *testing.B) {
 				start := time.Now()
 				i++
 				part := geo.Notebook.Pixels(n.Moved(at(i), surface.Plain), false).Inset(-edge)
-				p.NotebookPart(frame, n, paint.Look{}, part)
+				p.Part(frame, n, writing.Look{}, part)
 				if _, err := qtfb.PackPart(shared, frame, part, size, geo.turn); err != nil {
 					b.Fatal(err)
 				}

@@ -5,8 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/ink"
+
 	"wildfolio/internal/domain"
-	"wildfolio/internal/domain/ink"
 	"wildfolio/testkit"
 )
 
