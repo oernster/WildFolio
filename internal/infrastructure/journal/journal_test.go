@@ -6,12 +6,13 @@ import (
 	"reflect"
 	"testing"
 
+	"remarkablepro-common/domain/dates"
 	"remarkablepro-common/domain/ink"
 
 	"wildfolio/internal/domain"
 )
 
-var day = domain.Date{Year: 2026, Month: 12, Day: 22}
+var day = dates.Date{Year: 2026, Month: 12, Day: 22}
 
 // FR-032, FR-069: what was typed and what was written are as they were left.
 func TestTheJournalIsKeptWhole(t *testing.T) {

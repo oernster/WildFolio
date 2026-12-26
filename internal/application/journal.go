@@ -2,9 +2,9 @@ package application
 
 import (
 	"fmt"
-	"slices"
 	"strconv"
 
+	"remarkablepro-common/application/journal"
 	"remarkablepro-common/domain/letters"
 
 	"wildfolio/internal/domain"
@@ -12,13 +12,13 @@ import (
 
 // What the journal says.
 const (
-	NoteSaved     = "Saved in the journal."
-	NoteRemoved   = "Removed from the journal."
-	NoteFuture    = "Not saved: that date is later than today."
-	NoteNotKept   = "Not saved: it could not be written."
-	NoteNotRead   = "The old journal is unreadable; it is kept."
-	NoteCopied    = "A copy is at %s"
-	NoteNotCopied = "The copy could not be written."
+	NoteSaved     = journal.NoteSaved
+	NoteRemoved   = journal.NoteRemoved
+	NoteFuture    = journal.NoteFuture
+	NoteNotKept   = journal.NoteNotKept
+	NoteNotRead   = journal.NoteNotRead
+	NoteCopied    = journal.NoteCopied
+	NoteNotCopied = journal.NoteNotCopied
 	EmptyJournal  = "Nothing is in the journal yet."
 
 	NotNamed = "Not named"
@@ -37,9 +37,6 @@ const (
 var FieldNames = [domain.Fields]string{domain.CountField: "Number seen", domain.PlaceField: "Place"}
 
 const NoteField = "Note"
-
-// Sightings are the journal as it is kept.
-type Sightings = []domain.Sighting
 
 // JournalRow is a line of the journal.
 type JournalRow struct {
@@ -68,15 +65,15 @@ func NameOf(s domain.Sighting) string {
 
 // Journal is the sightings, the latest first.
 func (d *Desk) Journal() Journal {
-	n := domain.SpeciesSeen(d.sightings)
+	n := domain.SpeciesSeen(d.journal.Entries())
 	j := Journal{Summary: fmt.Sprintf(speciesAll, n)}
 	if n == 1 {
 		j.Summary = speciesOne
 	}
-	if d.lost {
+	if d.journal.Lost() {
 		j.Note = NoteNotRead
 	}
-	for _, s := range d.sightings {
+	for _, s := range d.journal.Entries() {
 		row := JournalRow{Sighting: s, Title: NameOf(s), Under: s.Date.Format(LongDate)}
 		if s.Count > 0 {
 			row.Under += fmt.Sprintf(seenForm, s.Count)
@@ -112,26 +109,7 @@ func (d *Desk) Save(s domain.Sighting) (note string, saved bool) {
 // Kept is Save answering the sighting as it was kept. A new one never takes
 // the number of a notebook left by another.
 func (d *Desk) Kept(s domain.Sighting) (kept domain.Sighting, note string, saved bool) {
-	if s.Date.After(d.Today()) {
-		return s, NoteFuture, false
-	}
-	all := slices.Clone(d.sightings)
-	if s.ID == 0 {
-		s.ID = d.ports.Notebooks.Highest()
-		for _, o := range all {
-			s.ID = max(s.ID, o.ID)
-		}
-		s.ID++
-		all = append(all, s)
-	} else {
-		all[d.place(s.ID)] = s
-	}
-	note, saved = d.keep(all, NoteSaved)
-	return s, note, saved
-}
-
-func (d *Desk) place(id int) int {
-	return slices.IndexFunc(d.sightings, func(s domain.Sighting) bool { return s.ID == id })
+	return d.journal.Keep(s, d.Today())
 }
 
 // RemoveQuestion names a sighting and asks (FR-036).
@@ -141,24 +119,7 @@ func RemoveQuestion(s domain.Sighting) string {
 
 // Remove takes a sighting out with its notebook.
 func (d *Desk) Remove(s domain.Sighting) (note string, removed bool) {
-	i := d.place(s.ID)
-	note, removed = d.keep(slices.Delete(slices.Clone(d.sightings), i, i+1), NoteRemoved)
-	if removed {
-		if err := d.ports.Notebooks.Remove(s.ID); err != nil {
-			d.ports.Log.Printf("removing a notebook: %v", err)
-		}
-	}
-	return note, removed
-}
-
-func (d *Desk) keep(all []domain.Sighting, note string) (string, bool) {
-	domain.LatestFirst(all)
-	if err := d.ports.Journal.Write(all); err != nil {
-		d.ports.Log.Printf("saving the journal: %v", err)
-		return NoteNotKept, false
-	}
-	d.sightings, d.lost = all, false
-	return note, true
+	return d.journal.Remove(s)
 }
 
 // dateColumn is how a date is written in a copy, which sorts as it reads.
@@ -172,7 +133,7 @@ func (d *Desk) Copy(withPlaces bool) (note string) {
 		head = append(head, "place")
 	}
 	rows := [][]string{head}
-	for _, s := range d.sightings {
+	for _, s := range d.journal.Entries() {
 		key, certainty := "", NotSure
 		if s.Named() {
 			key = strconv.Itoa(s.Key)
@@ -186,12 +147,7 @@ func (d *Desk) Copy(withPlaces bool) (note string) {
 		}
 		rows = append(rows, row)
 	}
-	path, err := d.ports.Copier.Copy(rows)
-	if err != nil {
-		d.ports.Log.Printf("copying the journal: %v", err)
-		return NoteNotCopied
-	}
-	return fmt.Sprintf(NoteCopied, path)
+	return d.journal.Copy(d.ports.Copier, rows)
 }
 
 // told is a field of a sighting in a copy, which holds no ink.

@@ -49,13 +49,14 @@ passed.
 `internal/domain`: runs of months round the year's end; which months are peaks; a
 month borrowed from the whole kingdom; the highlights and the front page for each
 day; finding by letters whatever the accents; what agrees with an answer and what
-is not known; the species most alike; dates and what a sighting may hold.
+is not known; the species most alike; what a sighting may hold.
 
 `internal/application`: every way the desk changes, its words and what it saves; why
 a species is shown and why it matches; a sighting that cannot be saved is said to
 be; a species no longer in the guide keeps its name; places are left out of the
 copy unless asked for. A notebook goes with its sighting. What the pen does in one is
-tested in the shared module.
+tested in the shared module, as are dates, the order and the numbers of the journal, its
+copy and the files of the notebooks.
 
 `internal/infrastructure/guide` reads the guide built in. It is the one the lists in
 `species` make, every species is whole with a picture and its credits, December's
@@ -66,12 +67,6 @@ exactly what is there.
 the Plant Atlas. Each thing that must stop the guide is planted: a name matched
 loosely, a sentence that changed, a picture with no maker or a closed licence, a
 word about eating, another file in place of the Plant Atlas.
-
-`internal/infrastructure/table`: a copy of the journal reads back as written, commas
-and quotes included.
-
-`internal/infrastructure/notebooks`: a notebook is kept under its sighting's number, which
-one set aside keeps. The files themselves are tested in the shared module.
 
 `internal/infrastructure/journal`: the journal reads back as written, ink included; one
 kept before there was ink reads as it did; a damaged one is set aside.

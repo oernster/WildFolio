@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/domain/dates"
 	"remarkablepro-common/domain/ink"
 
 	"wildfolio/internal/domain"
@@ -134,34 +135,19 @@ func TestTheSpeciesMostAlike(t *testing.T) {
 	}
 }
 
-func TestDates(t *testing.T) {
-	t.Parallel()
-	d := domain.DateOf(time.Date(2026, time.January, 31, 23, 0, 0, 0, time.UTC))
-	if got, want := d.AddMonths(1), (domain.Date{Year: 2026, Month: time.February, Day: 28}); got != want {
-		t.Errorf("a month on is %v, want %v", got, want)
-	}
-	if got, want := d.AddDays(1), (domain.Date{Year: 2026, Month: time.February, Day: 1}); got != want || !got.After(d) || d.After(d) {
-		t.Errorf("a day on is %v, want %v", got, want)
-	}
-	if got := d.Format("2 Jan 2006"); got != "31 Jan 2026" {
-		t.Errorf("written %q", got)
-	}
-}
-
-// FR-032, FR-034, FR-035.
+// FR-032, FR-035.
 func TestSightings(t *testing.T) {
 	t.Parallel()
 	g := testkit.Guide()
-	early, late := domain.Date{Year: 2026, Month: time.May, Day: 1}, domain.Date{Year: 2026, Month: time.May, Day: 14}
+	early, late := dates.Date{Year: 2026, Month: time.May, Day: 1}, dates.Date{Year: 2026, Month: time.May, Day: 14}
 	robin := domain.Sighting{Count: 1}.Of(g.Species[testkit.Robin])
-	at := func(s domain.Sighting, id int, d domain.Date) domain.Sighting {
+	at := func(s domain.Sighting, id int, d dates.Date) domain.Sighting {
 		s.ID, s.Date = id, d
 		return s
 	}
 	all := []domain.Sighting{at(robin, 1, early), at(domain.Sighting{}, 2, early), at(robin, 3, late)}
-	domain.LatestFirst(all)
-	if all[0].ID != 3 || all[1].ID != 2 || all[2].ID != 1 {
-		t.Errorf("the order is %v", all)
+	if s := all[1]; s.Number() != 2 || s.On() != early || s.Numbered(7).ID != 7 {
+		t.Errorf("the journal is told of %+v", s)
 	}
 	if got := domain.SpeciesSeen(all); got != 1 {
 		t.Errorf("%d species seen", got)

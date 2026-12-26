@@ -15,8 +15,10 @@ import (
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
 	"remarkablepro-common/infrastructure/marker"
+	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
+	"remarkablepro-common/infrastructure/table"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -24,8 +26,6 @@ import (
 	"wildfolio/internal/application"
 	"wildfolio/internal/infrastructure/guide"
 	"wildfolio/internal/infrastructure/journal"
-	"wildfolio/internal/infrastructure/notebooks"
-	"wildfolio/internal/infrastructure/table"
 	"wildfolio/internal/ui/app"
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/paint"
@@ -94,7 +94,7 @@ func run() int {
 		Desk: application.Open(kept, application.Ports{
 			State:     statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat),
 			Journal:   journal.At(filepath.Join(session.Config, journalFile)),
-			Notebooks: notebooks.In(filepath.Join(session.Config, notebookDir), log),
+			Notebooks: notebooks.ByNumber(filepath.Join(session.Config, notebookDir), log),
 			Copier:    table.File(filepath.Join(home, copyFile)),
 			Now:       time.Now,
 			Log:       log,

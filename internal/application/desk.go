@@ -8,8 +8,10 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/application/journal"
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/dates"
 
 	"wildfolio/internal/domain"
 )
@@ -31,18 +33,13 @@ type Store[T any] interface {
 	Write(T) error
 }
 
-// Copier writes a copy of the journal as a table and answers where it is.
-type Copier interface {
-	Copy(rows [][]string) (path string, err error)
-}
-
 // Ports are what the desk reaches the tablet through. Now is the tablet's
 // clock.
 type Ports struct {
 	State     Store[State]
 	Journal   Store[[]domain.Sighting]
 	Notebooks Notebooks
-	Copier    Copier
+	Copier    journal.Copier
 	Now       func() time.Time
 	Log       Logger
 }
@@ -53,11 +50,8 @@ type Desk struct {
 	ports  Ports
 	region domain.Region
 
-	sightings []domain.Sighting // the latest first
-	// lost says that the journal kept before could not be read.
-	lost bool
-
-	kit *notebook.Kit // what its notebooks share (FR-052, FR-058)
+	journal *journal.Journal[domain.Sighting]
+	kit     *notebook.Kit // what its notebooks share (FR-052, FR-058)
 }
 
 // Open is the guide with the region and the journal as they were left. What
@@ -72,16 +66,12 @@ func Open(g *domain.Guide, ports Ports) *Desk {
 		d.region = st.Region
 	}
 	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.remember("the pens") }, ports.Log)
-	if d.sightings, err = ports.Journal.Read(); err != nil {
-		ports.Log.Printf("the journal: %v", err)
-		d.sightings, d.lost = nil, true
-	}
-	domain.LatestFirst(d.sightings)
+	d.journal = journal.Open(ports.Journal, ports.Notebooks, ports.Log)
 	return d
 }
 
 // Today is the tablet's day.
-func (d *Desk) Today() domain.Date { return domain.DateOf(d.ports.Now()) }
+func (d *Desk) Today() dates.Date { return dates.Of(d.ports.Now()) }
 
 // ThisMonth is the month of the tablet's day (FR-001).
 func (d *Desk) ThisMonth() domain.Month { return domain.Month(d.Today().Month - 1) }
@@ -174,7 +164,7 @@ func (d *Desk) Page(i int) Page {
 		Item: it, Places: places(it.Habitats), Borrowed: borrowed(it.Year, d.region),
 		Credit: fmt.Sprintf(pictureBy, it.Picture.Maker, it.Picture.Licence), Words: fmt.Sprintf(WordsCredit, it.Article),
 	}
-	if last, ever := domain.LastSeen(d.sightings, it.Key); ever {
+	if last, ever := domain.LastSeen(d.journal.Entries(), it.Key); ever {
 		p.LastSeen = fmt.Sprintf(lastSeen, last.Format(LongDate))
 	}
 	if it.Group.Picked() {

@@ -38,7 +38,7 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 ```
 internal/domain             the rules: Guide and its Species; the year of a species and
                             its highlights; the front page; the questions of a group and
-                            what agrees with the answers; a Sighting and its Date
+                            what agrees with the answers; a Sighting
 internal/application        what the app does: Desk (the month, the region, the lists,
                             comparing, the journal, the notebook of each sighting) and every
                             word a page shows
@@ -46,9 +46,7 @@ internal/infrastructure/
   guide                     the guide built in: guide.json and one picture a species
   sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
                             that guide; SOURCES.md
-  table                     the journal's copy, a CSV file
   journal                   the sightings with what is written in their boxes, one file
-  notebooks                 the handwritten pages, a file to a sighting
 internal/ui/
   theme                     one hue or black for each group, from the shared hues
   layout                    where everything sits in each layout; the type sizes
@@ -177,6 +175,7 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `infrastructure/marker` | the pen's pressure and tilt |
 | `domain/ink`, `application/notebook`, `infrastructure/notebooks`, `strokes`, `ui/writing` | the notebook: strokes, tools, undo, saving, the page written on and its loop |
+| `domain/dates`, `application/journal`, `infrastructure/table` | a sighting's date; keeping, changing and removing sightings with their notebooks; the journal's copy |
 | `ui/scrawl` | the sample writing in the pictures |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues |
 | `ui/spots` | the places on a frame that answer a tap, recorded as they are drawn |

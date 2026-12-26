@@ -140,28 +140,11 @@ func (k *Kept[T]) Write(v T) error {
 	return k.WriteErr
 }
 
-// Notebooks keeps notebooks in memory by their numbers.
-type Notebooks struct{ commonkit.Notebooks[int] }
+// The stand-ins every journal's tests share: notebooks by their numbers and a
+// copier that keeps the last copy made, which says it is at CopyPath.
+type (
+	Notebooks = commonkit.Numbered
+	Table     = commonkit.Table
+)
 
-// Highest is the highest number kept.
-func (n *Notebooks) Highest() (most int) {
-	for _, id := range n.Names() {
-		most = max(most, id)
-	}
-	return most
-}
-
-// Table is a copier that keeps the last copy made.
-type Table struct {
-	Rows [][]string
-	Err  error
-}
-
-// CopyPath is where a Table says its copies are.
-const CopyPath = "/somewhere/journal.csv"
-
-// Copy keeps rows.
-func (t *Table) Copy(rows [][]string) (string, error) {
-	t.Rows = rows
-	return CopyPath, t.Err
-}
+const CopyPath = commonkit.CopyPath

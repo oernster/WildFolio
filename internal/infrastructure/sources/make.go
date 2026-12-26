@@ -21,15 +21,10 @@ var (
 	ErrEating = errors.New("a sentence tells of eating it")
 )
 
-// Articles reads an article at a revision.
-type Articles interface {
-	At(ctx context.Context, t article.Topic, revision int64) (article.Article, error)
-}
-
 // Maker makes the guide from its sources.
 type Maker struct {
 	GBIF     GBIF
-	Articles Articles
+	Articles wikipedia.Revisions
 	// Pictures makes the pictures, none larger than PictureRoom (DATA-003).
 	Pictures freepicture.Maker
 	Plants   map[string]PlantMonths

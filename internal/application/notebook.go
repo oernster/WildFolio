@@ -3,6 +3,7 @@ package application
 import (
 	"fmt"
 
+	"remarkablepro-common/application/journal"
 	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/domain/ink"
 
@@ -11,12 +12,11 @@ import (
 
 // Notebooks keeps the notebook of each sighting by the sighting's ID. Read
 // answers one with no pages when none is kept; Write may be called beside the
-// rest. Highest is the highest ID a notebook has been kept for.
+// rest.
 type Notebooks interface {
 	Read(id int) (ink.Book, error)
 	Write(id int, b ink.Book) error
-	Remove(id int) error
-	Highest() int
+	journal.Notebooks
 }
 
 const (

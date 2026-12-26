@@ -6,6 +6,7 @@ import (
 
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/domain/article"
+	"remarkablepro-common/domain/dates"
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/reader"
@@ -119,7 +120,7 @@ func TestASightingNotSaved(t *testing.T) {
 func TestCopyingTheJournal(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
-	r.journal.Value = []domain.Sighting{{ID: 1, Date: domain.Date{Year: 2026, Month: 3, Day: 2}, Count: 1, Place: "Somewhere"}}
+	r.journal.Value = []domain.Sighting{{ID: 1, Date: dates.Date{Year: 2026, Month: 3, Day: 2}, Count: 1, Place: "Somewhere"}}
 	r.start()
 	r.sees(firstPage)
 	r.does(paint.Go, layout.NavJournal)
