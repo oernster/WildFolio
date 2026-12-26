@@ -656,9 +656,3 @@ A personal reader; FMEA is disproportionate. Two risks shape the rules above:
 | Maps of distribution | Later | See 1.3 |
 | iNaturalist, NBN Atlas and eBird | Not used | Not needed for these counts; many of their records may not be reused |
 | Nature's Calendar for natural events | Plant Atlas 2020 for flowering and leaf | Its licence allows reuse |
-
-## Appendix B: Open questions
-
-| ID | Question | Settled by |
-|---|---|---|
-| OQ-2 | Whether colours show truly in the ultra fast mode. If not, the page is drawn again in the content mode once the pen has rested | The reader's eye on the tablet |
