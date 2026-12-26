@@ -20,6 +20,7 @@ import (
 	"testing"
 
 	"remarkablepro-common/domain/article"
+	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"wildfolio/internal/domain"
@@ -115,7 +116,7 @@ func maker(t *testing.T, g *gbif) (Maker, *wiki) {
 	w.Name = "European robin"
 	w.Parts = []article.Part{{Text: "It is small. It lives in gardens and woods."}, {Text: "It is red: and brown."}}
 	w.Main = article.Picture{Name: "A.jpg", Link: "https://example.com/a.jpg", Author: "Someone", Licence: "CC BY 4.0"}
-	return Maker{GBIF: g.serve(t), Articles: w, Images: w, Within: wide, Plants: map[string]PlantMonths{"Erithacus rubecula": {Leaf: domain.Span(1, 2)}}}, w
+	return Maker{GBIF: g.serve(t), Articles: w, Pictures: freepicture.Maker{Images: w, Room: PictureRoom, Within: wide, Quality: PictureQuality}, Plants: map[string]PlantMonths{"Erithacus rubecula": {Leaf: domain.Span(1, 2)}}}, w
 }
 
 // GBIF refuses to be asked about too many species at once; what it says of each
@@ -171,9 +172,9 @@ func TestWhatStopsASpecies(t *testing.T) {
 		"a likely name":      {func(g *gbif, _ *wiki, _ *Entry) { g.match = strings.Replace(g.match, "EXACT", "FUZZY", 1) }, ErrName},
 		"another article":    {func(_ *gbif, w *wiki, _ *Entry) { w.Name = "Robin" }, wikipedia.ErrSentence},
 		"a changed sentence": {func(_ *gbif, w *wiki, _ *Entry) { w.Parts[1].Text = "It is red and brown." }, wikipedia.ErrSentence},
-		"no maker":           {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Author = "" }, ErrPicture},
-		"a closed licence":   {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Licence = "CC BY-NC 4.0" }, ErrPicture},
-		"no picture":         {func(_ *gbif, w *wiki, _ *Entry) { w.err = errors.New("gone") }, ErrPicture},
+		"no maker":           {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Author = "" }, freepicture.ErrPicture},
+		"a closed licence":   {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Licence = "CC BY-NC 4.0" }, freepicture.ErrPicture},
+		"no picture":         {func(_ *gbif, w *wiki, _ *Entry) { w.err = errors.New("gone") }, freepicture.ErrPicture},
 		"eating a flower": {func(_ *gbif, w *wiki, e *Entry) {
 			const said = "Its leaves are edible."
 			e.Group, e.Looks, w.Parts[1].Text = domain.Flowers, []Told{{Sentence: said}}, said
@@ -212,39 +213,6 @@ func TestTheGuideIsMade(t *testing.T) {
 	_, _, _, err = m.Guide(t.Context(), []Entry{wrong, robin, other}, nil)
 	if !errors.Is(err, ErrName) || !strings.Contains(err.Error(), "Wrong: ") || !strings.Contains(err.Error(), "Other: ") {
 		t.Errorf("two wrong entries say %v", err)
-	}
-}
-
-// DATA-006: a licence that asks for credit is linked where it is published; one
-// that forbids passing a picture on has no address.
-func TestWhereALicenceIsPublished(t *testing.T) {
-	t.Parallel()
-	for licence, want := range map[string]string{
-		"CC0":             "https://creativecommons.org/publicdomain/zero/1.0/",
-		"CC BY 2.0":       "https://creativecommons.org/licenses/by/2.0/",
-		"CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
-		"Public domain":   "",
-	} {
-		if got, free := licenceAddress(licence); !free || got != want {
-			t.Errorf("%s is at %q (%v), want %q", licence, got, free, want)
-		}
-	}
-	for _, closed := range []string{"", "CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY", "GFDL", "CC BY-SA 4.0 or later"} {
-		if got, free := licenceAddress(closed); free {
-			t.Errorf("%q passed, at %q", closed, got)
-		}
-	}
-}
-
-// DATA-006: the credits link a picture's file and its licence, whatever the
-// file is called.
-func TestAPictureIsCredited(t *testing.T) {
-	t.Parallel()
-	g := domain.NewGuide([]domain.Species{{Key: 1, Name: "Robin", Picture: domain.Picture{Maker: "Someone", Licence: "CC BY 4.0"}}}, nil)
-	got := Credits(g, Files{1: "A [b] (c).jpg"})
-	const want = `| [A \[b\] (c).jpg](https://commons.wikimedia.org/wiki/File:A_%5Bb%5D_%28c%29.jpg) | Someone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |`
-	if !strings.Contains(got, want) {
-		t.Errorf("%q is not in %q", want, got)
 	}
 }
 

@@ -19,7 +19,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"image"
 	"io"
 	"log"
 	"net/http"
@@ -29,6 +28,7 @@ import (
 
 	"remarkablepro-common/infrastructure/answers"
 	"remarkablepro-common/infrastructure/atomic"
+	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/pace"
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/wikipedia"
@@ -76,7 +76,8 @@ func run(ctx context.Context, title string) error {
 	}
 	return pack(ctx, sources.Maker{
 		GBIF: sources.NewGBIF(client(wikipedia.Kind), sources.GBIFAPI), Articles: wiki,
-		Images: picture.New(client("image/")), Within: within, Plants: plants,
+		Pictures: freepicture.Maker{Images: picture.New(client("image/")), Room: sources.PictureRoom, Within: canvas.Whole, Quality: sources.PictureQuality},
+		Plants:   plants,
 	})
 }
 
@@ -95,10 +96,6 @@ func plantMonths(ctx context.Context, client *http.Client) (map[string]sources.P
 		return nil, err
 	}
 	return sources.ReadPlants(body, sources.PlantAtlasSum)
-}
-
-func within(img image.Image, room image.Point) image.Image {
-	return canvas.Fit(img, canvas.Inside(img.Bounds().Size(), room))
 }
 
 func pack(ctx context.Context, m sources.Maker) error {

@@ -256,7 +256,7 @@ func held(page, n, per int) (at, pages int) {
 
 // picture gives a species' picture its place r, drawn once the sheet is done.
 func (s *sheet) picture(key int, r image.Rectangle, left bool) {
-	s.hung = append(s.hung, hung{want{key, r.Size()}, r, left})
+	s.hung = append(s.hung, hung{want{Key: key, Room: r.Size()}, r, left})
 }
 
 // hang draws the pictures given places, all made at once.

@@ -1,16 +1,15 @@
 package sources
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
 	"image"
-	"image/jpeg"
 	"slices"
 	"strings"
 
 	"remarkablepro-common/domain/article"
+	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/wikipedia"
 
 	"wildfolio/internal/domain"
@@ -18,8 +17,6 @@ import (
 
 // What stops the guide being made.
 var (
-	// ErrPicture is a picture that may not be passed on (DATA-003).
-	ErrPicture = errors.New("the picture cannot be used")
 	// ErrEating is a sentence about eating something people pick (FR-022).
 	ErrEating = errors.New("a sentence tells of eating it")
 )
@@ -29,19 +26,13 @@ type Articles interface {
 	At(ctx context.Context, t article.Topic, revision int64) (article.Article, error)
 }
 
-// Images fetches and decodes a picture.
-type Images interface {
-	Picture(ctx context.Context, link string) (image.Image, error)
-}
-
 // Maker makes the guide from its sources.
 type Maker struct {
 	GBIF     GBIF
 	Articles Articles
-	Images   Images
-	// Within is a picture scaled whole to the largest size room lets it be.
-	Within func(img image.Image, room image.Point) image.Image
-	Plants map[string]PlantMonths
+	// Pictures makes the pictures, none larger than PictureRoom (DATA-003).
+	Pictures freepicture.Maker
+	Plants   map[string]PlantMonths
 }
 
 // Made is a species with its picture (a JPEG) and the name of the Wikimedia
@@ -53,12 +44,12 @@ type Made struct {
 	File string
 }
 
-// The size a picture is kept within (the largest place it is shown in) and
-// how closely it keeps to the original.
-const (
-	keptWidth, keptHeight = 960, 600
-	quality               = 88
-)
+// PictureRoom is the largest place a picture is shown in; PictureQuality is how
+// closely one keeps to the original.
+var PictureRoom = image.Pt(960, 600)
+
+// PictureQuality is of 100.
+const PictureQuality = 88
 
 // Species makes one species of the guide.
 func (m Maker) Species(ctx context.Context, e Entry) (Made, error) {
@@ -87,7 +78,7 @@ func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
 	if err := holds(a, e); err != nil {
 		return Made{}, err
 	}
-	pic, body, err := m.picture(ctx, a.Main)
+	pic, err := m.Pictures.Make(ctx, a.Main)
 	if err != nil {
 		return Made{}, err
 	}
@@ -99,9 +90,9 @@ func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
 	s := domain.Species{
 		Key: key, Name: e.Name, Scientific: e.Scientific, Also: e.Also, Group: e.Group, Habitats: e.Habitats,
 		Article: e.Article, Revision: e.Revision, Opening: strings.Join(sentences(e.Opening), " "), Looks: sentences(e.Looks), Traits: e.Traits(),
-		Picture: pic, Peers: e.Peers, Records: records, Flowering: plant.Flowering, Leaf: plant.Leaf,
+		Picture: domain.Picture{Width: pic.Size.X, Height: pic.Size.Y, Maker: pic.Maker, Licence: pic.Licence}, Peers: e.Peers, Records: records, Flowering: plant.Flowering, Leaf: plant.Leaf,
 	}
-	return Made{Species: s, JPEG: body, File: a.Main.Name}, nil
+	return Made{Species: s, JPEG: pic.JPEG, File: pic.File}, nil
 }
 
 // eating are the words no sentence about a plant or a fungus may hold, by
@@ -131,25 +122,6 @@ func holds(a article.Article, e Entry) error {
 		}
 	}
 	return nil
-}
-
-// picture fetches p and keeps it whole within its largest place. Encoding it
-// afresh leaves out whatever the camera wrote.
-func (m Maker) picture(ctx context.Context, p article.Picture) (domain.Picture, []byte, error) {
-	if _, free := licenceAddress(p.Licence); !free || !p.Usable() || p.Author == "" {
-		return domain.Picture{}, nil, fmt.Errorf("%w: %q by %q under %q", ErrPicture, p.Name, p.Author, p.Licence)
-	}
-	img, err := m.Images.Picture(ctx, p.Link)
-	if err != nil {
-		return domain.Picture{}, nil, fmt.Errorf("%w: %v", ErrPicture, err)
-	}
-	kept := m.Within(img, image.Pt(keptWidth, keptHeight))
-	size := kept.Bounds().Size()
-	var out bytes.Buffer
-	if err := jpeg.Encode(&out, kept, &jpeg.Options{Quality: quality}); err != nil {
-		return domain.Picture{}, nil, fmt.Errorf("%w: %v", ErrPicture, err)
-	}
-	return domain.Picture{Width: size.X, Height: size.Y, Maker: p.Author, Licence: p.Licence}, out.Bytes(), nil
 }
 
 // Peers counts the records of each class species are measured against.

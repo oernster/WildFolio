@@ -6,9 +6,7 @@ import (
 	"image"
 	"image/color"
 	"image/draw"
-	"slices"
 	"strings"
-	"sync/atomic"
 	"testing"
 	"time"
 
@@ -70,7 +68,7 @@ func TestPicturesKeepTheirShape(t *testing.T) {
 		album := NewAlbum(func(int) (image.Image, error) { return wall(size.X, size.Y), nil }, &commonkit.Log{})
 		for _, g := range both {
 			for _, room := range []image.Point{g.Species.Picture.Size(), g.Front.Lead.Picture.Size(), g.Front.Cards[0].Picture.Size()} {
-				got := album.All([]want{{1, room}})[0].Bounds().Size()
+				got := album.All([]want{{Key: 1, Room: room}})[0].Bounds().Size()
 				if got.X > room.X || got.Y > room.Y || (got.X < room.X-slack && got.Y < room.Y-slack) {
 					t.Errorf("%v is drawn %v in %v", size, got, room)
 				}
@@ -78,42 +76,6 @@ func TestPicturesKeepTheirShape(t *testing.T) {
 					t.Errorf("%v is drawn %v, another shape", size, got)
 				}
 			}
-		}
-	}
-}
-
-// The album reads a picture once for each size, lets the oldest go and says
-// when one cannot be read.
-func TestTheAlbum(t *testing.T) {
-	t.Parallel()
-	var reads atomic.Int32
-	album := NewAlbum(func(int) (image.Image, error) { reads.Add(1); return wall(4, 4), nil }, &commonkit.Log{})
-	room := image.Pt(2, 2)
-	for range 2 {
-		if got := album.All([]want{{0, room}, {0, room}}); got[0] == nil || got[0] != got[1] {
-			t.Errorf("one picture in two places is %v", got)
-		}
-	}
-	if reads.Load() != 1 {
-		t.Errorf("read %d times", reads.Load())
-	}
-	var page []want
-	for key := range albumMost + 1 {
-		page = append(page, want{key, room})
-	}
-	if slices.Contains(album.All(page), nil) {
-		t.Error("a page of more than is held lacks a picture")
-	}
-	if album.All(page[:1]); reads.Load() != albumMost+2 || len(album.held) != albumMost {
-		t.Errorf("read %d times, holding %d", reads.Load(), len(album.held))
-	}
-	for name, read := range map[string]func(int) (image.Image, error){
-		errNoPicture.Error():    noPicture,
-		"a fault: out of paper": func(int) (image.Image, error) { panic("out of paper") },
-	} {
-		log := &commonkit.Log{}
-		if NewAlbum(read, log).All([]want{{7, room}})[0] != nil || !log.Says("picture of 7: "+name) {
-			t.Errorf("a picture that cannot be read is not in the log: %s", name)
 		}
 	}
 }
