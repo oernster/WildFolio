@@ -176,10 +176,12 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
 | `domain/letters`, `ui/keys` | finding by the first letters of a word; the keys on the glass |
 | `infrastructure/launch`, `statefile`, `atomic`, `awake`, `genicon` | the start, the files kept, staying awake while fetching, the launcher icon |
-| `infrastructure/wikipedia`, `picture`, `pace`, `webjson` | what `cmd/packguide` asks the sources with |
+| `infrastructure/wikipedia`, `picture`, `pace`, `webjson`, `answers` | what `cmd/packguide` asks the sources with; their answers kept between runs |
+| `infrastructure/freepicture`, `ui/album` | which pictures may be built in, with their credits; showing them |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `infrastructure/marker` | the pen's pressure and tilt |
 | `ui/canvas`, `ui/theme` | drawing, the pure hues |
+| `ui/spots` | the places on a frame that answer a tap, recorded as they are drawn |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, buttons and arrows |
 | `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
