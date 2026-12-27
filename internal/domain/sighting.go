@@ -69,35 +69,35 @@ func (s Sighting) Typed(f Field) string {
 	return strconv.Itoa(s.Count)
 }
 
+// Words are what is in a field; Holding is s with others there, digits for the count.
+func (s Sighting) Words(f Field) ink.Words {
+	return ink.Words{Typed: s.Typed(f), Strokes: s.Ink[f]}
+}
+
+func (s Sighting) Holding(f Field, w ink.Words) Sighting {
+	s.Ink[f] = w.Strokes
+	if f == PlaceField {
+		s.Place = w.Typed
+	} else {
+		s.Count, _ = strconv.Atoi(w.Typed) // none for no digits
+	}
+	return s
+}
+
 // Typing is s with words, digits for the count, typed in a field in place of
 // anything written there. Nothing typed leaves what was written.
 func (s Sighting) Typing(f Field, words string) Sighting {
-	if words != "" {
-		s.Ink[f] = nil
-	}
-	if f == PlaceField {
-		s.Place = words
-	} else {
-		s.Count, _ = strconv.Atoi(words) // none for no digits
-	}
-	return s
+	return s.Holding(f, s.Words(f).Typing(words))
 }
 
 // Written is s with a field written by hand, in place of anything typed there
 // once there is ink.
 func (s Sighting) Written(f Field, strokes []ink.Stroke) Sighting {
-	if len(strokes) > 0 {
-		s = s.Typing(f, "")
-	}
-	s.Ink[f] = strokes
-	return s
+	return s.Holding(f, s.Words(f).Written(strokes))
 }
 
 // Cleared is s with nothing in a field.
-func (s Sighting) Cleared(f Field) Sighting {
-	s.Ink[f] = nil
-	return s.Typing(f, "")
-}
+func (s Sighting) Cleared(f Field) Sighting { return s.Holding(f, ink.Words{}) }
 
 // SpeciesSeen is how many different species are named.
 func SpeciesSeen(all []Sighting) int {

@@ -18,13 +18,13 @@ import (
 // tap answers a tap; gone reports that the run is over. A tap on nothing is
 // ignored.
 func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
-	a.lift()
+	a.guard(a.boxes.Lift)
 	s, ok := a.spot(at)
 	if !ok {
 		return false
 	}
 	if s.Act == paint.Menu {
-		a.aside(func() { gone = a.menu(ctx) })
+		a.boxes.Aside(func() { gone = a.menu(ctx) })
 	} else {
 		faulted := true
 		a.guard(func() { gone, faulted = a.answer(ctx, s), false })
@@ -246,7 +246,7 @@ func (a *App) journal(ctx context.Context, v *view, s paint.Spot) (gone bool) {
 		a.finish(desk.Save(*sighting))
 	case paint.Remove:
 		var c int
-		a.aside(func() {
+		a.boxes.Aside(func() {
 			c = a.session().Choose(ctx, application.RemoveQuestion(*sighting), []string{desk.RemoveLabel(*sighting)}, screens.NoControl)
 		})
 		if c == 0 {

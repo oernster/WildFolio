@@ -96,7 +96,7 @@ type Geometry struct {
 	// Entries are the journal's rows; Fields those of a sighting, with Boxes
 	// to write in.
 	Entries, Fields []image.Rectangle
-	Boxes           [domain.Fields]Box
+	Boxes           [domain.Fields]writing.Box
 	// Page is where a place or a note is typed, over its Letters; a number has
 	// Digits in their place.
 	Page            image.Rectangle
@@ -207,22 +207,17 @@ const (
 	SightingFields
 )
 
-// Box is where a field of a sighting is written by hand: what it is called, the
-// buttons beside that and the box beneath, whose units are those of boxWide.
-type Box struct {
-	writing.Sheet
-	Label       image.Point
-	Type, Clear image.Rectangle
-}
-
-// The size of the boxes in their own units, the same both ways up so that what
-// is written in one fits the other.
+// The size of the boxes of the fields written by hand in their own units, the same both ways
+// up so that what is written in one fits the other.
 var boxWide = [domain.Fields]int{domain.CountField: 800, domain.PlaceField: 1250}
 
 const boxTall = 250
 
 // Whole is all of a field's box in its own units.
 func Whole(f domain.Field) ink.Box { return ink.Box{X1: float64(boxWide[f]), Y1: boxTall} }
+
+// boxLook is how what is in them is drawn.
+var boxLook = writing.BoxLook{Px: ReadPx, Step: Step, Most: 3, Inside: 24, Rule: 50, Over: 12}
 
 func (g *Geometry) box(f domain.Field, x, y, w int) (foot int) {
 	const under, typeWide, clearWide, labelDrop = 12, 170, 190, 64
@@ -232,6 +227,9 @@ func (g *Geometry) box(f domain.Field, x, y, w int) (foot int) {
 	b.Label = image.Pt(x, y+labelDrop)
 	b.Area = rect(x, y+headButH+under, w, w*boxTall/boxWide[f])
 	b.Scale = float64(w) / float64(boxWide[f])
+	if b.Look = boxLook; f == domain.CountField {
+		b.Look.Px = LeadPx
+	}
 	return b.Area.Max.Y
 }
 

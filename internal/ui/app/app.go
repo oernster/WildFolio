@@ -11,6 +11,7 @@ import (
 
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/reader"
@@ -44,7 +45,7 @@ type Painter interface {
 	Journal(j application.Journal, page int, note string) paint.Drawn
 	Sighting(title, note string, s domain.Sighting) paint.Drawn
 	// Jotted draws part of a field's box again on a frame drawn before.
-	Jotted(frame *image.RGBA, f domain.Field, s domain.Sighting, part image.Rectangle)
+	Jotted(frame *image.RGBA, f domain.Field, w ink.Words, part image.Rectangle)
 	Writing(title, written string, board []keys.Key) paint.Drawn
 
 	// Pad draws the notebooks.
@@ -127,10 +128,8 @@ type App struct {
 	// views are the screens the reader came through, the one showing last.
 	views []view
 	spots []paint.Spot
-	// jots is the sighting showing; nil when none is.
-	jots *jotting
-	// wields says that the pen writes rather than taps.
-	wields bool
+	// boxes are those of the sighting showing, written in with the pen.
+	boxes *writing.Boxes
 
 	pictures *reader.Loader
 	article  reader.Article
@@ -142,7 +141,10 @@ func New(d Deps) *App {
 	read := func(ctx context.Context, w reader.Want) (image.Image, error) {
 		return d.Stock.Pictures.Picture(ctx, w.Link)
 	}
-	a := &App{d: d, pictures: reader.NewLoader(read, d.Awake, d.Log), fetcher: reader.NewFetcher(d.Stock, d.Awake, d.Log)}
+	a := &App{
+		d: d, pictures: reader.NewLoader(read, d.Awake, d.Log), fetcher: reader.NewFetcher(d.Stock, d.Awake, d.Log),
+		boxes: writing.NewBoxes(d.Screen, d.After, d.Log),
+	}
 	a.home(d.Desk.ThisMonth())
 	return a
 }
@@ -163,10 +165,6 @@ func (a *App) Run(ctx context.Context) {
 	defer stop()
 	a.draw(ctx)
 	for {
-		var settling <-chan time.Time
-		if a.jots != nil {
-			settling = a.jots.Settling
-		}
 		select {
 		case <-ctx.Done():
 			return
@@ -178,12 +176,12 @@ func (a *App) Run(ctx context.Context) {
 			a.tookArticle(ctx, f)
 		case b := <-a.pictures.Loaded():
 			a.tookPictures(ctx, b)
-		case <-settling:
-			a.guard(a.settle)
+		case <-a.boxes.Settling:
+			a.guard(a.boxes.Settle)
 		case <-a.d.Screen.Hands(): // they undo in a notebook alone
 		case p := <-a.d.Screen.Pens():
-			gone := false
-			if a.guard(func() { gone = a.jot(ctx, p) }); gone {
+			taps := false
+			if a.guard(func() { taps = a.boxes.Pen(p) }); taps && a.tap(ctx, p.At) {
 				return
 			}
 		case p := <-a.d.Screen.Taps():
@@ -197,19 +195,10 @@ func (a *App) Run(ctx context.Context) {
 // draw shows what is showing in the layout the screen is in.
 func (a *App) draw(ctx context.Context) {
 	a.guard(func() {
-		a.lift()
-		jots := a.top().kind == onSighting
-		a.colours()
-		a.wield(jots)
-		a.jots = nil
-		if jots {
-			a.jots = &jotting{layout: a.painter().Geometry()}
-		}
+		a.boxes.Turn(a.jots())
 		d := a.frame(ctx)
 		a.show(d)
-		if jots {
-			a.jots.frame = d.Frame
-		}
+		a.boxes.Shown(d.Frame)
 	})
 }
 
@@ -295,9 +284,7 @@ func (a *App) guard(work func()) {
 }
 
 func (a *App) fault(detail string) {
-	if a.jots != nil {
-		a.jots = &jotting{quick: a.jots.quick}
-	}
+	a.boxes.Fault()
 	a.show(a.faulted(detail))
 }
 

@@ -46,13 +46,13 @@ func TestABoxPartByPartIsTheWhole(t *testing.T) {
 				frame, area := draw(empty), g.Boxes[f].Area
 				for y := area.Min.Y - step; y < area.Max.Y; y += step {
 					for x := area.Min.X - step; x < area.Max.X; x += step {
-						p.Jotted(frame, f, s, image.Rect(x, y, x+step, y+step))
+						p.Jotted(frame, f, s.Words(f), image.Rect(x, y, x+step, y+step))
 					}
 				}
 				if !slices.Equal(frame.Pix, draw(s).Pix) {
 					t.Errorf("%s: the parts of box %d are not the whole", g.Layout, f)
 				}
-				p.Jotted(frame, f, empty, frame.Rect)
+				p.Jotted(frame, f, empty.Words(f), frame.Rect)
 				if edge := frame.RGBAAt(area.Min.X+1, area.Min.Y+area.Dy()/2); edge != theme.Black {
 					t.Errorf("%s: the edge of box %d is drawn over", g.Layout, f)
 				}

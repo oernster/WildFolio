@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
+	"remarkablepro-common/domain/ink"
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
@@ -116,8 +117,8 @@ func (p drawn) Sighting(title, note string, s domain.Sighting) paint.Drawn {
 }
 
 // Jotted is drawn beside the frame, which says what was drawn whole.
-func (p drawn) Jotted(frame *image.RGBA, f domain.Field, s domain.Sighting, part image.Rectangle) {
-	p.Painter.Jotted(image.NewRGBA(frame.Rect), f, s, part)
+func (p drawn) Jotted(frame *image.RGBA, f domain.Field, w ink.Words, part image.Rectangle) {
+	p.Painter.Jotted(image.NewRGBA(frame.Rect), f, w, part)
 }
 
 func (p drawn) Writing(title, written string, board []keys.Key) paint.Drawn {
