@@ -150,8 +150,8 @@ func (s Season) Peaks() Months {
 	return out
 }
 
-// highlight reports whether a species is worth looking for in month m
-// (FR-004).
+// highlight reports whether a species is worth looking for in month m: a fern's
+// spores do not make it so (FR-004).
 func (s Species) highlight(year Season, m Month) bool {
 	return s.Flowering[m] || year.Bars[m] == Tall && year.Counted[m] >= LeastRecords
 }

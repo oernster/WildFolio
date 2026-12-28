@@ -21,16 +21,19 @@ func (p *Painter) Front(f application.Front) Drawn {
 		s.rule(r)
 	}
 	for i, g := range domain.Groups {
-		s.tile(at.Tiles[i], g, at.TallTiles)
+		s.tile(at.Tiles[i], application.GroupName(g), func(r image.Rectangle) { s.sign(g, r) })
 		s.Spot(at.Tiles[i], Group, i)
 	}
+	last := at.Tiles[len(domain.Groups)]
+	s.tile(last, application.AnyName, s.dieSign)
+	s.Spot(last, Any, 0)
 	for i, it := range f.Items {
 		switch rest := i - 1; {
 		case i == 0:
 			s.lead(at.Lead, it)
 		case rest < len(at.Cards):
 			s.card(at.Cards[rest], it)
-		default:
+		case rest-len(at.Cards) < len(at.Lines):
 			s.short(at.Lines[rest-len(at.Cards)], it)
 		}
 	}
@@ -53,6 +56,8 @@ func (s *sheet) masthead(f application.Front) {
 	s.Spot(at.Month, TheYear, 0)
 	s.Arrow(at.Later, 1, true, Month, 1)
 
+	s.keep(at.Bookmarks, application.BookmarksTitle, false, Bookmarks, 0)
+
 	const side, tall, apart = 40, 24, 56
 	x, y := at.Region.Max.X, at.Region.Min.Y+at.Region.Dy()/2
 	s.Text(f.Region, x-apart, baseline, layout.ReadPx, false, theme.Black, canvas.End)
@@ -60,19 +65,13 @@ func (s *sheet) masthead(f application.Front) {
 	s.Spot(at.Region, Region, 0)
 }
 
-// tile draws a group's tile: its sign over its name when tall, else beside it.
-func (s *sheet) tile(r image.Rectangle, g domain.Group, tall bool) {
-	const edge, signTall, up = 2, 84, 13
+// tile draws a tile: its sign beside its name.
+func (s *sheet) tile(r image.Rectangle, name string, sign func(image.Rectangle)) {
+	const edge = 2
 	s.Panel(r, 0, edge, theme.White, theme.Black)
-	name := application.GroupName(g)
-	if tall {
-		top := image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-(r.Dy()-signTall))
-		s.sign(g, top)
-		s.Text(name, r.Min.X+r.Dx()/2, r.Max.Y-up, layout.ReadPx, false, theme.Black, canvas.Middle)
-		return
-	}
 	side := screens.Rect(r.Min.X, r.Min.Y, r.Dy(), r.Dy())
-	s.sign(g, side)
+	sign(side)
+	s.Fit(name, r.Max.X-side.Max.X, 1, layout.ReadPx, canvas.SansBold)
 	s.Text(name, side.Max.X+(r.Max.X-side.Max.X)/2, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx), layout.ReadPx, true, theme.Black, canvas.Middle)
 }
 

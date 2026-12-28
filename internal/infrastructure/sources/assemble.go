@@ -15,12 +15,13 @@ const atOnce = 4
 
 // Guide makes the whole guide from the lists, with each species' picture and
 // the name of the file it is of, both by its key.
-func (m Maker) Guide(ctx context.Context, entries []Entry, taxa map[string][]Taxon) (*domain.Guide, map[int][]byte, Files, error) {
-	peers, err := m.Peers(ctx, taxa)
+func (m Maker) Guide(ctx context.Context, from Lists) (*domain.Guide, map[int][]byte, Files, error) {
+	m.Countries = from.Countries
+	peers, err := m.Peers(ctx, from.Peers)
 	if err != nil {
 		return nil, nil, nil, err
 	}
-	made, err := m.all(ctx, entries)
+	made, err := m.all(ctx, from.Entries)
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -30,6 +31,7 @@ func (m Maker) Guide(ctx context.Context, entries []Entry, taxa map[string][]Tax
 		species[i], keys[i], pictures[s.Key], files[s.Key] = s.Species, s.Key, s.JPEG, s.File
 	}
 	g := domain.NewGuide(species, peers)
+	g.Countries = from.Countries.Names()
 	if g.Datasets, err = m.GBIF.Datasets(ctx, keys); err != nil {
 		return nil, nil, nil, err
 	}

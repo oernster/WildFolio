@@ -26,8 +26,9 @@ type Maker struct {
 	GBIF     GBIF
 	Articles wikipedia.Revisions
 	// Pictures makes the pictures, none larger than PictureRoom (DATA-003).
-	Pictures freepicture.Maker
-	Plants   map[string]PlantMonths
+	Pictures  freepicture.Maker
+	Plants    map[string]PlantMonths
+	Countries Countries
 }
 
 // Made is a species with its picture (a JPEG) and the name of the Wikimedia
@@ -81,18 +82,26 @@ func (m Maker) species(ctx context.Context, e Entry) (Made, error) {
 	if err != nil {
 		return Made{}, err
 	}
+	where, err := m.Where(ctx, key, e.Group)
+	if err != nil {
+		return Made{}, err
+	}
 	plant := m.Plants[e.Scientific]
 	s := domain.Species{
 		Key: key, Name: e.Name, Scientific: e.Scientific, Also: e.Also, Group: e.Group, Habitats: e.Habitats,
 		Article: e.Article, Revision: e.Revision, Opening: strings.Join(sentences(e.Opening), " "), Looks: sentences(e.Looks), Traits: e.Traits(),
-		Picture: domain.Picture{Width: pic.Size.X, Height: pic.Size.Y, Maker: pic.Maker, Licence: pic.Licence}, Peers: e.Peers, Records: records, Flowering: plant.Flowering, Leaf: plant.Leaf,
+		Picture: domain.Picture{Width: pic.Size.X, Height: pic.Size.Y, Maker: pic.Maker, Licence: pic.Licence}, Peers: e.Peers, Records: records, Where: where, Flowering: plant.Flowering, Leaf: plant.Leaf,
+	}
+	if e.Group == domain.Ferns {
+		// What the Plant Atlas calls the flowering of a fern is its spores (FR-089).
+		s.Flowering, s.Spores = domain.Months{}, plant.Flowering
 	}
 	return Made{Species: s, JPEG: pic.JPEG, File: pic.File}, nil
 }
 
 // eating are the words no sentence about a plant or a fungus may hold, by
-// their beginnings.
-var eating = []string{"edib", "eat", "eaten", "culinar", "cook", "cuisin", "delicac", "tast", "flavour", "food", "recipe", "jam", "wine", "tea"}
+// their beginnings: of eating, of drinking and of taking it as a medicine.
+var eating = []string{"edib", "eat", "eaten", "culinar", "cook", "cuisin", "delicac", "tast", "flavour", "food", "recipe", "jam", "wine", "tea", "medicin", "remed"}
 
 // TellsOfEating reports whether a sentence uses a word about eating.
 func TellsOfEating(sentence string) bool {

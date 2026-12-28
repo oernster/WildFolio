@@ -31,9 +31,11 @@ const (
 	allYear    = "Recorded all year"
 	inFlower   = "In flower"
 	mostSeen   = "Most recorded"
-	onAndOff   = mostSeen + " at times, %s to %s"
+	atTimes    = mostSeen + " at times"
+	onAndOff   = atTimes + ", %s to %s"
 	fewMonths  = "Too few records in %s in some months: these are for the whole United Kingdom."
 	fewRecords = "Too few records in %s %s: these are for the whole United Kingdom."
+	besideForm = "Beside all %s recorded in the same month."
 	pictureBy  = "Picture: %s, %s"
 	lastSeen   = "Last seen %s"
 	noneFound  = "No species has a word starting with %s."
@@ -70,8 +72,12 @@ var YearNotes = [2]string{
 // groupNames are the groups' names as the tiles have them.
 var groupNames = map[domain.Group]string{
 	domain.Birds: "Birds", domain.Mammals: "Mammals", domain.Herps: "Frogs, snakes", domain.Invertebrates: "Invertebrates",
-	domain.Flowers: "Flowers", domain.Trees: "Trees, shrubs", domain.Fungi: "Fungi", domain.Seashore: "Seashore",
+	domain.Flowers: "Flowers", domain.Trees: "Trees, shrubs", domain.Ferns: "Ferns", domain.Mosses: "Mosses",
+	domain.Fungi: "Fungi", domain.Lichens: "Lichens", domain.Seashore: "Seashore",
 }
+
+// AnyName is the tile beside the groups' that opens a species by chance.
+const AnyName = "Any species"
 
 // GroupName is what a group is called.
 func GroupName(g domain.Group) string { return groupNames[g] }
@@ -155,6 +161,7 @@ func why(s domain.Species, year domain.Season, m domain.Month) Said {
 			said.Least = strings.TrimPrefix(when(peaks).Short, "in ")
 			said.Short = mostSeen + " " + said.Least
 		default:
+			said.Least = atTimes
 			said.Short = fmt.Sprintf(onAndOff, monthShort(runs[0].First), monthShort(runs[len(runs)-1].Last))
 		}
 		return said

@@ -5,6 +5,7 @@
 package sources
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -224,31 +225,40 @@ func ReadPeers(text string) (map[string][]Taxon, error) {
 	return out, nil
 }
 
-// The files of the lists: one a group by its name; one of the peers.
+// The files of the lists: one a group by its name; one of the peers; one of the
+// countries.
 const (
-	listExt  = ".txt"
-	peerList = "peers"
+	listExt     = ".txt"
+	peerList    = "peers"
+	countryList = "countries"
 )
 
-// ReadLists reads every species, group by group, with the classes they are
-// measured against.
-func ReadLists(files fs.FS) ([]Entry, map[string][]Taxon, error) {
-	var out []Entry
+// Lists are what the guide is made from: every species, group by group, the
+// classes they are measured against and the countries they are counted by.
+type Lists struct {
+	Entries   []Entry
+	Peers     map[string][]Taxon
+	Countries Countries
+}
+
+// ReadLists reads them all.
+func ReadLists(files fs.FS) (out Lists, err error) {
+	read := func(name string) string {
+		text, failed := fs.ReadFile(files, name+listExt)
+		if failed != nil && err == nil {
+			err = fmt.Errorf("%w: %v", ErrList, failed)
+		}
+		return string(text)
+	}
 	for _, g := range domain.Groups {
-		text, err := fs.ReadFile(files, string(g)+listExt)
-		if err != nil {
-			return nil, nil, fmt.Errorf("%w: %v", ErrList, err)
+		some, wrong := ReadList(g, read(string(g)))
+		if err = cmp.Or(err, wrong); err != nil {
+			return Lists{}, err
 		}
-		some, err := ReadList(g, string(text))
-		if err != nil {
-			return nil, nil, err
-		}
-		out = append(out, some...)
+		out.Entries = append(out.Entries, some...)
 	}
-	text, err := fs.ReadFile(files, peerList+listExt)
-	if err != nil {
-		return nil, nil, fmt.Errorf("%w: %v", ErrList, err)
-	}
-	peers, err := ReadPeers(string(text))
-	return out, peers, err
+	var one, other error
+	out.Peers, one = ReadPeers(read(peerList))
+	out.Countries, other = ReadCountries(read(countryList))
+	return out, cmp.Or(err, one, other)
 }

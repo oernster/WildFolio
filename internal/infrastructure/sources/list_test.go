@@ -91,29 +91,27 @@ func TestAListThatIsWrong(t *testing.T) {
 
 func TestEveryListIsRead(t *testing.T) {
 	t.Parallel()
-	files := fstest.MapFS{"peers.txt": {Data: []byte("# a comment\nbirds = class Aves\nherps = class Amphibia, class Squamata\n")}}
+	files := fstest.MapFS{"countries.txt": {Data: []byte("GB = United Kingdom; Great Britain\n")}, "peers.txt": {Data: []byte("# a comment\nbirds = class Aves\nherps = class Amphibia, class Squamata\n")}}
 	for _, g := range domain.Groups {
 		files[string(g)+".txt"] = &fstest.MapFile{}
 	}
 	files["birds.txt"].Data = []byte(robin)
-	entries, peers, err := ReadLists(files)
-	if err != nil || len(entries) != 1 || !slices.Equal(peers["herps"], []Taxon{{"CLASS", "Amphibia"}, {"CLASS", "Squamata"}}) {
-		t.Errorf("read %v and %v: %v", entries, peers, err)
+	got, err := ReadLists(files)
+	if err != nil || len(got.Entries) != 1 || len(got.Countries) != 1 || !slices.Equal(got.Peers["herps"], []Taxon{{"CLASS", "Amphibia"}, {"CLASS", "Squamata"}}) {
+		t.Errorf("read %+v: %v", got, err)
 	}
-	for name, body := range map[string]string{"peers.txt": "birds = Aves", "fungi.txt": "  key: 1"} {
+	for name, body := range map[string]string{"peers.txt": "birds = Aves", "fungi.txt": "  key: 1", "countries.txt": "GB: United Kingdom"} {
 		whole := files[name].Data
 		files[name].Data = []byte(body)
-		if _, _, err := ReadLists(files); !errors.Is(err, ErrList) {
+		if _, err := ReadLists(files); !errors.Is(err, ErrList) {
 			t.Errorf("%s with %q: %v", name, body, err)
 		}
 		files[name].Data = whole
 	}
-	delete(files, "peers.txt")
-	if _, _, err := ReadLists(files); !errors.Is(err, ErrList) {
-		t.Errorf("without peers: %v", err)
-	}
-	delete(files, "birds.txt")
-	if _, _, err := ReadLists(files); !errors.Is(err, ErrList) {
-		t.Errorf("without birds: %v", err)
+	for _, name := range []string{"countries.txt", "peers.txt", "birds.txt"} {
+		delete(files, name)
+		if _, err := ReadLists(files); !errors.Is(err, ErrList) {
+			t.Errorf("without %s: %v", name, err)
+		}
 	}
 }

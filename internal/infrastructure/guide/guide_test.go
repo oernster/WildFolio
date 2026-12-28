@@ -6,9 +6,11 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"maps"
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -34,15 +36,16 @@ func built(t *testing.T) *domain.Guide {
 // guide being packed again fails here.
 func TestTheGuideIsThatOfTheLists(t *testing.T) {
 	t.Parallel()
-	entries, peers, err := sources.ReadLists(os.DirFS(lists))
+	from, err := sources.ReadLists(os.DirFS(lists))
 	if err != nil {
 		t.Fatal(err)
 	}
 	g := built(t)
-	if len(entries) != len(g.Species) || len(peers) != len(g.Peers) {
-		t.Fatalf("the lists have %d species and %d peers, the guide %d and %d", len(entries), len(peers), len(g.Species), len(g.Peers))
+	if len(from.Entries) != len(g.Species) || len(from.Peers) != len(g.Peers) || !maps.Equal(from.Countries.Names(), g.Countries) {
+		t.Fatalf("the lists have %d species, %d peers and %d countries, the guide %d, %d and %d or other names",
+			len(from.Entries), len(from.Peers), len(from.Countries), len(g.Species), len(g.Peers), len(g.Countries))
 	}
-	for i, e := range entries {
+	for i, e := range from.Entries {
 		s := g.Species[i]
 		var said []string
 		for _, l := range e.Looks {
@@ -130,7 +133,8 @@ func TestTheHighlightsOfDecember(t *testing.T) {
 	}
 }
 
-// NFR-PLACE-001: the guide has no field for a place but the five regions.
+// NFR-PLACE-001: the guide has no field for a place but the five regions; the
+// file of where has no more than countries, by their letters.
 func TestTheGuideKnowsNoPlaces(t *testing.T) {
 	t.Parallel()
 	raw, err := data.ReadFile(folder + "/" + words)
@@ -144,7 +148,7 @@ func TestTheGuideKnowsNoPlaces(t *testing.T) {
 		t.Fatal(err)
 	}
 	known := []string{"Key", "Name", "Scientific", "Also", "Group", "Habitats", "Article", "Revision", "Opening", "Looks",
-		"Traits", "Picture", "Peers", "Records", "Flowering", "Leaf"}
+		"Traits", "Picture", "Peers", "Records", "Flowering", "Spores", "Leaf"}
 	for _, s := range f.Species {
 		for field := range s {
 			if !slices.Contains(known, field) {
@@ -156,14 +160,65 @@ func TestTheGuideKnowsNoPlaces(t *testing.T) {
 			t.Fatalf("records are by %d regions: %v", len(regions), err)
 		}
 	}
+	told, err := data.ReadFile(folder + "/" + lands)
+	if err != nil {
+		t.Fatal(err)
+	}
+	line := regexp.MustCompile(`^([A-Z]{2} [\p{L}][\p{L} .,'-]+|[0-9]+( [A-Z]{2}[0-9]+\*?)*)$`)
+	for l := range strings.Lines(string(told)) {
+		if l = strings.TrimSpace(l); !line.MatchString(l) {
+			t.Fatalf("%.60q is neither a country's name nor counts by country", l)
+		}
+	}
+}
+
+// FR-074, FR-075, FR-089, DATA-009: counts are the most first, only a plant is
+// introduced and only a fern has spores, never flowers.
+func TestWhereTheSpeciesAre(t *testing.T) {
+	t.Parallel()
+	g := built(t)
+	of := func(name string) domain.Species {
+		return g.Species[slices.IndexFunc(g.Species, func(s domain.Species) bool { return s.Name == name })]
+	}
+	for _, s := range g.Species {
+		if len(s.Where) == 0 {
+			t.Errorf("%s is recorded nowhere", s.Name)
+		}
+		for i, r := range s.Where {
+			if i > 0 && r.Records > s.Where[i-1].Records {
+				t.Errorf("%s has more records in %s than in the country before it", s.Name, r.Country)
+			}
+			if r.Introduced && !slices.Contains([]domain.Group{domain.Flowers, domain.Trees, domain.Ferns}, s.Group) {
+				t.Errorf("%s is said to be introduced in %s", s.Name, r.Country)
+			}
+		}
+		if fern := s.Group == domain.Ferns; fern && s.Flowering.Any() || !fern && s.Spores.Any() {
+			t.Errorf("%s flowers in %v and has spores in %v", s.Name, s.Flowering, s.Spores)
+		}
+	}
+	var brought []string
+	for _, r := range of("Snowdrop").Where {
+		if r.Introduced {
+			brought = append(brought, r.Country)
+		}
+	}
+	slices.Sort(brought)
+	if want := strings.Fields("BE CA EE GB IE IM LT LU LV NL NO SE US"); !slices.Equal(brought, want) {
+		t.Errorf("the snowdrop is introduced in %v, want %v", brought, want)
+	}
 }
 
 func TestAGuideThatCannotBeRead(t *testing.T) {
 	t.Parallel()
-	for name, raw := range map[string]string{
-		"not JSON": "{", "no peers": `{"Species":[{"Name":"Robin","Peers":"birds"}]}`,
+	const robin = `{"Species":[{"Key":7,"Name":"Robin","Peers":"birds"}],"Peers":{"birds":[]}}`
+	if _, err := read([]byte(robin), []byte("GB United Kingdom\n7 GB3*\n")); err != nil {
+		t.Fatalf("a whole guide: %v", err)
+	}
+	for name, raw := range map[string][2]string{
+		"not JSON": {"{"}, "no peers": {`{"Species":[{"Name":"Robin","Peers":"birds"}]}`}, "a key of no species": {robin, "8 GB3"}, "no key": {robin, "robin GB3"},
+		"a country not named": {robin, "7 GB3"}, "no number": {robin, "GB United Kingdom\n7 GB"}, "no count": {robin, "GB United Kingdom\n7 GBx"}, "none": {robin, "GB United Kingdom\n7 GB0"},
 	} {
-		if _, err := read([]byte(raw)); !errors.Is(err, ErrBroken) {
+		if _, err := read([]byte(raw[0]), []byte(raw[1])); !errors.Is(err, ErrBroken) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
@@ -196,7 +251,11 @@ func TestAGuideWrittenIsReadBack(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := read(raw)
+	told, err := os.ReadFile(filepath.Join(into, folder, lands))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := read(raw, told)
 	if err != nil || !reflect.DeepEqual(got, g) {
 		t.Errorf("read back differently: %v", err)
 	}

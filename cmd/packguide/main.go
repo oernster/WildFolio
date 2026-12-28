@@ -1,12 +1,12 @@
 // Command packguide makes the guide built into the app from the list of
-// species in species\ and what GBIF, the Plant Atlas and Wikipedia publish
-// (REQUIREMENTS.md C-7 and 3.4):
+// species in species\ and what GBIF, Kew's checklist of plants, the Plant Atlas
+// and Wikipedia publish (REQUIREMENTS.md C-7 and 3.4):
 //
 //	go run ./cmd/packguide
 //
 // It writes internal/infrastructure/guide/data, species\pictures.json and
-// SOURCES.md, stopping at the first thing wrong. Answers from the sources are kept in build/sources: delete that folder
-// to count afresh.
+// SOURCES.md, stopping at the first thing wrong. Answers from the sources are
+// kept in build/sources: delete that folder to count afresh.
 //
 //	go run ./cmd/packguide -article "Common frog"
 //
@@ -99,11 +99,11 @@ func plantMonths(ctx context.Context, client *http.Client) (map[string]sources.P
 }
 
 func pack(ctx context.Context, m sources.Maker) error {
-	entries, taxa, err := sources.ReadLists(os.DirFS(lists))
+	from, err := sources.ReadLists(os.DirFS(lists))
 	if err != nil {
 		return err
 	}
-	g, pictures, files, err := m.Guide(ctx, entries, taxa)
+	g, pictures, files, err := m.Guide(ctx, from)
 	if err != nil {
 		return err
 	}

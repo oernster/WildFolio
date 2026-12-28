@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"slices"
 
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
@@ -19,22 +20,35 @@ const (
 	lookTitle  = "What to look for"
 	yearTitle  = "Its year"
 	bloomLabel = "Flower"
+	sporeLabel = "Spores"
 	leafLabel  = "Leaf"
 	yearLabel  = "Records"
+	whereLabel = "Where"
+	keepLabel  = "Bookmark"
+	keptLabel  = "Kept"
 )
 
-// Species draws a species' page (FR-012 to FR-016, FR-022, FR-035). says, when
-// there is anything to say, takes the place of its habitats.
+// Species draws a species' page (FR-012 to FR-016, FR-022, FR-035, FR-079).
+// says, when there is anything to say, takes the place of its habitats.
 func (p *Painter) Species(pg application.Page, says string) Drawn {
 	s := p.sheet()
 	at := s.g.Species
-	s.names(pg.Item)
+	head := s.g.Back().Min.X
+	if at.Buttons.Keep.Min.Y == s.g.Back().Min.Y {
+		head = at.Buttons.Keep.Min.X
+	}
+	s.names(pg.Item, pg.Scientific, head)
 	s.Button(s.g.Back(), screens.BackLabel, false, Back, 0)
 	s.picture(pg.Key, at.Picture, true)
 	s.Block(pg.Credit, image.Pt(at.Picture.Min.X, at.CreditY), at.Picture.Dx(), layout.NoteStep, layout.CreditLines, layout.CreditPx, canvas.Sans)
 
-	why := s.whole(pg.Why, at.Why.Room, at.Why.Lines, layout.ReadPx, canvas.SansBold)
-	next := s.Block(why, at.Why.At, at.Why.Room, layout.Step, at.Why.Lines, layout.ReadPx, canvas.SansBold)
+	under := pg.Places
+	if says != "" {
+		under = says
+	}
+	lines := s.reasonLines(at, pg.Why, under)
+	why := s.whole(pg.Why, at.Why.Room, lines, layout.ReadPx, canvas.SansBold)
+	next := s.Block(why, at.Why.At, at.Why.Room, layout.Step, lines, layout.ReadPx, canvas.SansBold)
 	// What is below the reason moves up into the lines it left.
 	spare := at.Why.At.Y + at.Why.Lines*layout.Step - next
 	words := at.Text
@@ -43,17 +57,15 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	} else {
 		at.Places.At.Y -= spare
 	}
+	if where := at.Buttons.Where; pg.Recorded && where.Min.Y < at.Places.At.Y && where.Max.X == at.Places.At.X+at.Places.Room {
+		at.Places.Room = where.Min.X - gap - at.Places.At.X
+	}
 	if says != "" {
 		s.warn(says, at.Places.At, at.Places.Room, at.Places.Lines)
 	} else {
 		s.Block(pg.Places, at.Places.At, at.Places.Room, layout.Close, at.Places.Lines, layout.ReadPx, canvas.Sans)
 	}
-	for i, b := range []struct {
-		label string
-		act   Act
-	}{{sawLabel, Saw}, {alikeLabel, Alike}, {readLabel, Read}} {
-		s.Button(at.Buttons[i], b.label, i == 0, b.act, pg.At)
-	}
+	s.speciesButtons(at.Buttons, pg)
 
 	if pg.Warning != "" {
 		words.Max.Y = at.WarnY - layout.Step
@@ -64,36 +76,72 @@ func (p *Painter) Species(pg application.Page, says string) Drawn {
 	left, right := at.Year.Bars.Min.X, at.Year.Bars.Max.X
 	s.Words(yearTitle, image.Pt(left, at.YearY), right-left, layout.HeadPx, canvas.SerifBold)
 	s.Text(pg.LastSeen, right, at.YearY, layout.ReadPx, false, theme.Black, canvas.End)
-	s.year(at.Year, pg.Item)
-	notes := application.YearNotes[:]
+	notes := append(slices.Clone(application.YearNotes[:]), pg.Beside)
 	if pg.Borrowed.Full != "" {
-		notes = append(notes[:len(notes):len(notes)], s.whole(pg.Borrowed, right-left, at.BorrowedLines, layout.CreditPx, canvas.Sans))
+		notes = append(notes, s.whole(pg.Borrowed, right-left, at.BorrowedLines, layout.CreditPx, canvas.Sans))
 	}
-	y := at.NotesY
+	notes = slices.DeleteFunc(notes, func(n string) bool { return n == "" })
+	// A note more than there is room for takes it from the bars.
+	taken := 0
+	for _, n := range notes {
+		taken += len(s.Wrapped(n, right-left, at.BorrowedLines, layout.CreditPx, canvas.Sans))
+	}
+	up := max(0, taken-at.NoteLines) * layout.NoteStep
+	at.Year.Bars.Max.Y -= up
+	y := at.NotesY - up
+	s.year(at.Year, pg.Item)
 	for _, n := range notes {
 		y = s.Block(n, image.Pt(left, y), right-left, layout.NoteStep, at.BorrowedLines, layout.CreditPx, canvas.Sans)
 	}
 	return s.done(screens.NoControl, pg.Words)
 }
 
-// names draws a species' names in the head: side by side, else one above the
-// other.
-func (s *sheet) names(it application.Item) {
+// reasonLines is how many lines the reason may take over what is under it.
+func (s *sheet) reasonLines(at layout.Species, why application.Said, under string) int {
+	tall := len(s.Wrapped(why.Full, at.Why.Room, at.Why.Lines, layout.ReadPx, canvas.SansBold))*layout.Step +
+		len(s.Wrapped(under, at.Places.Room, at.Places.Lines, layout.ReadPx, canvas.Sans))*layout.Close
+	if at.Beside > 0 && tall > at.Beside {
+		return at.Why.Lines - 1
+	}
+	return at.Why.Lines
+}
+
+// speciesButtons draws the buttons of a species' page; "Where" only where there
+// is something to show (FR-071).
+func (s *sheet) speciesButtons(at layout.SpeciesButtons, pg application.Page) {
+	s.Button(at.Saw, sawLabel, true, Saw, pg.At)
+	alike := at.AlikeAlone
+	if pg.Recorded {
+		alike = at.Alike
+		s.Button(at.Where, whereLabel, false, Where, pg.At)
+	}
+	s.Button(alike, alikeLabel, false, Alike, pg.At)
+	s.Button(at.Read, readLabel, false, Read, pg.At)
+	if pg.Kept {
+		s.keep(at.Keep, keptLabel, true, Forget, pg.At)
+	} else {
+		s.keep(at.Keep, keepLabel, false, Keep, pg.At)
+	}
+}
+
+// names draws a species' name in the head with what is under it, stopping
+// before end: side by side, else one above the other.
+func (s *sheet) names(it application.Item, under string, end int) {
 	const (
 		apart  = 36
 		wideY  = 100
-		upperY = 76
-		lowerY = 132
+		upperY = 72
+		lowerY = 126
 	)
-	x, right := layout.Margin+layout.SignRoom, s.g.Back().Min.X-apart
+	x, right := layout.Margin+layout.SignRoom, end-apart
 	s.sign(it.Group, screens.Rect(layout.Margin, layout.SignTop, layout.SignSide, layout.SignSide))
 	name := s.StyledWidth(it.Name, layout.TitlePx, canvas.SerifBold)
-	if x+name+apart+s.StyledWidth(it.Scientific, layout.ReadPx, canvas.SerifItalic) <= right {
+	if x+name+apart+s.StyledWidth(under, layout.ReadPx, canvas.SerifItalic) <= right {
 		s.Words(it.Name, image.Pt(x, wideY), right-x, layout.TitlePx, canvas.SerifBold)
-		s.Words(it.Scientific, image.Pt(x+name+apart, wideY), right-x-name-apart, layout.ReadPx, canvas.SerifItalic)
+		s.Words(under, image.Pt(x+name+apart, wideY), right-x-name-apart, layout.ReadPx, canvas.SerifItalic)
 	} else {
 		s.Words(it.Name, image.Pt(x, upperY), right-x, layout.LeadPx, canvas.SerifBold)
-		s.Words(it.Scientific, image.Pt(x, lowerY), right-x, layout.ReadPx, canvas.SerifItalic)
+		s.Words(under, image.Pt(x, lowerY), right-x, layout.ReadPx, canvas.SerifItalic)
 	}
 	s.headRule()
 }
@@ -148,22 +196,33 @@ func (s *sheet) told(r image.Rectangle, it application.Item) {
 }
 
 // year draws a species' year under its heading: a plant's with a label beside
-// each row.
+// each row, of which there are only those with a month (FR-013, FR-089, FR-090).
 func (s *sheet) year(at layout.Year, it application.Item) {
-	if !it.Flowering.Any() && !it.Leaf.Any() {
+	rows := []struct {
+		label  string
+		months domain.Months
+	}{{bloomLabel, it.Flowering}, {sporeLabel, it.Spores}, {leafLabel, it.Leaf}}
+	n := 0
+	for _, r := range rows {
+		if r.months.Any() {
+			rows[n] = r
+			n++
+		}
+	}
+	if n == 0 {
 		s.bars(at.Bars, it)
 		return
 	}
-	at = at.Plant()
+	at = at.Plant(n)
 	s.bars(at.Bars, it)
 	label := func(words string, r image.Rectangle) {
 		s.Words(words, image.Pt(at.Label, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), layout.PlantLabel, layout.ReadPx, canvas.Sans)
 	}
 	label(yearLabel, at.Bars)
-	label(bloomLabel, at.Bloom)
-	label(leafLabel, at.Leaf)
-	s.row(at.Bloom, it.Flowering, it.Group)
-	s.row(at.Leaf, it.Leaf, it.Group)
+	for i, r := range rows[:n] {
+		label(r.label, at.Rows[i])
+		s.row(at.Rows[i], r.months, it.Group)
+	}
 }
 
 const barEdge = 2
@@ -171,7 +230,7 @@ const barEdge = 2
 // row draws the months of a plant's flowering or leaf.
 func (s *sheet) row(r image.Rectangle, months domain.Months, g domain.Group) {
 	const side = 2
-	hue, _ := theme.Group(g)
+	hue := theme.Group(g).Ground
 	for m, on := range months {
 		cell := layout.Month(r, domain.Month(m))
 		cell.Min.X, cell.Max.X = cell.Min.X+side, cell.Max.X-side
@@ -187,7 +246,7 @@ func (s *sheet) row(r image.Rectangle, months domain.Months, g domain.Group) {
 // (FR-015): what they say is in their height alone.
 func (s *sheet) bars(r image.Rectangle, it application.Item) {
 	const base = 3
-	hue, _ := theme.Group(it.Group)
+	hue := theme.Group(it.Group).Ground
 	low := r.Dy() / 10
 	for m := range domain.Month(domain.Year) {
 		cell := layout.Month(r, m)

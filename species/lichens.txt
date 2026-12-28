@@ -1,0 +1,280 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# See fungi.txt for how a species is written.
+
+Candleflame lichen
+  scientific: Candelaria concolor
+  key: 8732724
+  peers: lichens
+  also: Lemon lichen
+  article: Candelaria concolor @ 1303146432
+  open: Candelaria concolor, commonly known as the candleflame lichen or the lemon lichen, is an ascomycete of the genus Candelaria.
+  look [form=leafy;colours=yellow,green]: The vegetative body, or thallus, of the lichen is foliose, and its color ranges from bright-yellow to yellow-green.
+  look: Thallus is minute (less than 1cm wide), but aggregates to form extensive colonies.
+  look: Lobes of the thallus are flattened and divided.
+
+Cartilage lichen
+  scientific: Ramalina fraxinea
+  key: 2608090
+  peers: lichens
+  article: Ramalina fraxinea @ 1389716556
+  picture: Ramalina fraxinea 101954899.jpg
+  open: Ramalina fraxinea, the cartilage lichen, is a fruticose lichen with erect or pendulous thalli and branches that are flattened.
+  look [colours=white,grey,yellow,green]: Colour varies from pale green though yellow-grey to white-grey; apothecia are frequent and soralia may also be present.
+  look [form=shrubby]: This genus is a shrubby or fruticose group with erect or pendulous thalli.
+  look: The branches are flattened and rather stiff.
+
+Common greenshield
+  scientific: Flavoparmelia caperata
+  key: 2606178
+  peers: lichens
+  article: Flavoparmelia caperata @ 1391311508
+  open: Flavoparmelia caperata, the common greenshield lichen, is a foliose lichen that grows on the bark of trees, and occasionally on rock.
+  look [form=leafy;colours=yellow,green]: Flavoparmelia caperata is a medium to large foliose lichen that has a very distinctive pale yellow green upper cortex when dry.
+  look [colours=black,brown]: The lower surface is black except for a brown margin; rhizoids attached to the lower surface are black and unbranched.
+
+Common orange lichen
+  scientific: Xanthoria parietina
+  key: 8197849
+  peers: lichens
+  also: Yellow wall lichen, maritime sunburst lichen
+  habitats: coast, gardens
+  article: Xanthoria parietina @ 1369822395
+  picture: 2022-03-12 Gewöhnliche Gelbflechte 01.jpg
+  open: Xanthoria parietina is a common and widespread lichen-forming fungus in the family Teloschistaceae.
+  lives: Unlike many lichens that are sensitive to pollution, X. parietina grows in diverse habitats—including coastal rocks, urban walls, and tree bark—even in areas with high levels of air pollution and excess nitrogen.
+  look [form=leafy;colours=orange,yellow]: Commonly known as the yellow wall lichen, common orange lichen, or maritime sunburst lichen, this leafy lichen is known for its vibrant yellow to orange coloration and environmental adaptability.
+
+Dog lichen
+  scientific: Peltigera canina
+  key: 2601144
+  peers: lichens
+  habitats: woodland, farmland
+  article: Peltigera canina @ 1391155921
+  open: Peltigera canina, commonly known as the dog lichen, is a widely distributed species of foliose lichen in the family Peltigeraceae.
+  lives: The lichen typically grows on soil, in woodlands, fields, and sandy areas The cyanobiont Nostoc associates with Peltigera canina, and resembles the species N. sphaericum and N. punctiforme.
+  look [colours=grey,brown]: Peltigera canina has a brown to brownish-grey thallus when dry.
+  look: The upper surface of the lobes, which generally measure 10–25 mm (0.4–1.0 in) across, have a fuzzy tomentum, especially near the margins.
+
+Elegant sunburst lichen
+  scientific: Xanthoria elegans
+  key: 2609967
+  peers: lichens
+  article: Rusavskia elegans @ 1392290696
+  open: Rusavskia elegans (formerly Xanthoria elegans), commonly known as the elegant sunburst lichen, is a lichenized species of fungus in the genus Rusavskia, family Teloschistaceae.
+  look [colours=red,orange]: Recognized by its bright orange or red pigmentation, this species grows on rocks, often near bird or rodent perches.
+  look [form=leafy]: The thallus of this lichen is described as foliose, having the aspect of leaves, although the central portions of the thallus may appear nearly crustose.
+
+Farinose cartilage lichen
+  scientific: Ramalina farinacea
+  key: 2608167
+  peers: lichens
+  habitats: woodland
+  article: Ramalina farinacea @ 1349049380
+  open: Ramalina farinacea is a species of fruticose lichen in the family Ramalinaceae.
+  lives: It appears as small, shrub-like tufts typically 3–6 cm (1.2–2.4 in) long that hang from tree branches and trunks, particularly in woodland areas and on isolated trees.
+  look [form=shrubby;colours=white,grey,yellow,green]: Distinguished by its flattened, yellow-green to grey-green branches with powdery white spots along the edges, this lichen is widespread throughout temperate regions, especially in coastal areas with oceanic climates.
+
+Finger cup lichen
+  scientific: Cladonia digitata
+  key: 12242676
+  peers: lichens
+  article: Cladonia digitata @ 1330476928
+  open: Cladonia digitata, commonly known as the finger cup lichen, is a cup lichen species in the family Cladoniaceae.
+  look [form=cups]: The cups are medium-sized, 10–15 mm. in diameter and 2–5 mm. high.
+  look [colours=red]: The apothecium, reddish in color, is usually medium-sized, or rarely small, .5-5mm. in diameter.
+
+Gold dust lichen
+  scientific: Chrysothrix candelaris
+  key: 5258337
+  peers: lichens
+  also: Mustard powder lichen
+  article: Chrysothrix candelaris @ 1330474586
+  open: Chrysothrix candelaris, commonly known as the mustard powder lichen or gold dust lichen, is a species of leprose (powdery) lichen in the family Chrysothricaceae.
+  look [colours=orange,yellow,green]: As suggested by its name, C. candelaris is bright yellow, orange-yellow, or greenish-yellow.
+  look [form=crust]: Because its thallus is made entirely of powdery soredia that covers the substrate like a crust, Chrysothrix candelaris is a leprose lichen.
+
+Hammered shield lichen
+  scientific: Parmelia sulcata
+  key: 2605963
+  peers: lichens
+  also: Cracked-shield lichen
+  article: Parmelia sulcata @ 1360382831
+  open: Parmelia sulcata, commonly known as the hammered shield lichen or cracked-shield lichen, is a foliose lichen in the family Parmeliaceae.
+  look [form=leafy;colours=black,white,grey]: Parmelia sulcata is a foliose lichen with a generally circular thallus that can range in color from glaucous white to gray on the upper cortex; the lower surface is black.
+  look: Each lobe measures between 2–5 mm (1⁄16–3⁄16 in) in width, and lobes are overlapping.
+
+Iceland moss
+  scientific: Cetraria islandica
+  key: 2605272
+  peers: lichens
+  also: True Iceland lichen
+  article: Cetraria islandica @ 1330478753
+  picture: Cetraria islandica 300808.jpg
+  open: Cetraria islandica, also known as true Iceland lichen or Iceland moss, is an Arctic-alpine lichen whose erect or upright, leaflike habit gives it the appearance of a moss, where its name likely comes from.
+  look [colours=white,grey,brown]: It is often of a pale chestnut color, but varies considerably, being sometimes almost entirely grayish-white; and grows to a height of from 7.6 to 10.2 centimetres (3 to 4 inches), the branches being channeled into flattened lobes with fringed edges.
+
+Lipstick cup lichen
+  scientific: Cladonia macilenta
+  key: 7246716
+  peers: lichens
+  habitats: woodland, heath
+  article: Cladonia macilenta @ 1342780302
+  open: Cladonia macilenta or the lipstick cup lichen is a species of cup lichen in the family Cladoniaceae.
+  lives: Typically, Cladonia macilenta is found in open or well-lit wooded areas and heathlands growing on strongly acidic wood and soil.
+  look: Cladonia macilenta is small- to medium-sized amongst other Cladonia species and lacks cups even at maturity.
+  look [colours=white,grey]: But C. macilenta can be differentiated by coloration (C. macilenta is typically white or grey, while C. polydactyla is typically blue-grey) or by the reproductive structures (soredia) which are granular in C. polydactyla and more mealy (farinose) in C. macilenta.
+
+Madame's cup lichen
+  scientific: Cladonia coccifera
+  key: 7246653
+  peers: lichens
+  article: Cladonia coccifera @ 1342777912
+  open: Cladonia coccifera or madame's cup lichen is a species of fruticose, cup lichen in the family Cladoniaceae.
+  look [form=cups;colours=grey,red,yellow,green]: The lichen has apothecia and bright red pycnidia atop of yellowish to grey-green podetia that are 1–2 cm (0.4–0.8 in) high.
+  look [colours=brown,orange,yellow]: The base of the thallus comprises rounded squamules (scales) with a yellow to orange-brown undersurface.
+
+Map lichen
+  scientific: Rhizocarpon geographicum
+  key: 2600423
+  peers: lichens
+  also: Yellow map lichen
+  habitats: moor
+  article: Rhizocarpon geographicum @ 1369625756
+  open: Rhizocarpon geographicum (the map lichen or yellow map lichen) is a species of lichen, which grows on rocks in mountainous areas of low air pollution.
+  lives: Rhizocarpon geographicum (the map lichen or yellow map lichen) is a species of lichen, which grows on rocks in mountainous areas of low air pollution.
+  look [form=crust;colours=black,yellow,green]: The lichen forms a yellow-green crust with a black prothallus, and its medulla reacts blue-green with iodine.
+  look: Each lichen is a flat patch bordered by a black line of fungal hyphae.
+  look: These patches grow adjacent to each other, leading to the appearance of a map or a patchwork field.
+
+Monk's-hood lichen
+  scientific: Hypogymnia physodes
+  key: 7247635
+  peers: lichens
+  habitats: woodland
+  article: Hypogymnia physodes @ 1330479140
+  open: Hypogymnia physodes, commonly known as the monk's-hood lichen, is a species of foliose lichen in the family Parmeliaceae.
+  lives: It is a common and widespread species in boreal and temperate forests of the Northern Hemisphere.
+  look [colours=grey,yellow,green]: It has a grey to yellowish-green thallus that is loosely attached to its substrate and forms large irregular patches.
+  look [colours=white]: The outer edge turns up and is frequently covered with white powdery soredia underneath.
+  look [colours=black,brown]: Its lower surface is black, wrinkled and has some browning toward the lobe margins.
+
+Oakmoss
+  scientific: Evernia prunastri
+  key: 2605261
+  peers: lichens
+  habitats: woodland
+  article: Oakmoss @ 1346841105
+  picture: Eichenmoos - Evernia prunastri.jpg
+  open: Oakmoss (scientific name Evernia prunastri) is a species of lichen.
+  open: Oakmoss grows primarily on the trunk and branches of oak trees, but is also commonly found on the bark of other deciduous trees and conifers such as fir and pine.
+  lives: It can be found in many mountainous temperate forests throughout the Northern Hemisphere.
+  look [form=shrubby]: The thalli of oakmoss are short and bushy, and grow together on bark to form large clumps.
+  look: They are also highly branched, resembling the form of antlers.
+  look [colours=white,yellow,green]: The colour of oakmoss ranges from green to a greenish-white when dry, and dark olive-green to yellow-green when wet.
+
+Orange sea lichen
+  scientific: Caloplaca marina
+  key: 7746130
+  peers: lichens
+  habitats: coast
+  article: Caloplaca marina @ 1333249658
+  picture: Caloplaca marina Sweden.jpg
+  open: Caloplaca marina, the orange sea lichen, is a crustose, placodioid lichen.
+  lives: It has wide distribution, and can be found near the shore on rocks or walls.
+  look [colours=red,orange]: The vegetative body of the lichen, the thallus, is orange or orange-red in colour and may be continuous or fragmented.
+  look: The orange disc (a deeper colour than the thallus) surface is concave initially but matures to convex; the apothecium rim also narrows giving the effect that the convex disc is spilling over it.
+
+Reindeer lichen
+  scientific: Cladonia portentosa
+  key: 3390030
+  peers: lichens
+  also: Cream cup lichen
+  article: Cladonia portentosa @ 1374733325
+  open: Cladonia portentosa, also known as reindeer lichen or the cream cup lichen, is a light-coloured, fruticose, cup lichen in the family Cladoniaceae.
+  look: Cladonia portentosa forms compact interwoven mats up to 6 cm tall.
+  look: It is richly branched, each branch usually dividing into three but with the penultimate sometimes dividing into two.
+
+Salted shield lichen
+  scientific: Parmelia saxatilis
+  key: 2605955
+  peers: lichens
+  also: Crottle
+  article: Parmelia saxatilis @ 1364492404
+  open: Parmelia saxatilis, commonly known as the salted shield lichen or crottle, is a species of foliose lichen in the family Parmeliaceae.
+  look [colours=grey,brown,green,blue]: The lichen has a greenish-gray to bluish-gray thallus that can turn brown in exposed locations.
+  look: It typically grows on rock, although it is sometimes found on bark or wood.
+
+Scaly dog pelt lichen
+  scientific: Peltigera praetextata
+  key: 2601162
+  peers: lichens
+  article: Peltigera praetextata @ 1362306234
+  open: Peltigera praetextata, or the scaly dog pelt lichen, is a foliose lichen native to North America, Europe, and Asia.
+  look: It is defined by small belly-button-like growths called phyllidia on its edges and centre.
+  look [colours=grey,red,green]: It is dark green when wet, often with a reddish centre, and greyish when dry.
+  look [colours=red]: It is often fertile as well, with round to saddle-shaped red apothecial discs.
+
+Script lichen
+  scientific: Graphis scripta
+  key: 7249709
+  peers: lichens
+  also: Secret writing lichen
+  article: Graphis scripta @ 1354263181
+  picture: Graphis scripta 111110427.jpg
+  open: Graphis scripta is a crustose lichen in the family Graphidaceae.
+  open: It is commonly called script lichen, secret writing lichen, or similar names, because its growth pattern makes it look like writing.
+  look [colours=white,grey,yellow,green]: The thallus (the main lichen body) is smooth or only slightly uneven, and is usually whitish green to green-grey, sometimes with a yellowish tinge.
+  look: The apothecia (spore-producing structures) are typically elongate and script-like, either unbranched or branched, measuring about 5–25 mm long and 1–2 mm wide.
+
+Sea ivory
+  scientific: Ramalina siliquosa
+  key: 7247205
+  peers: lichens
+  habitats: coast
+  article: Ramalina siliquosa @ 1389940403
+  picture: Ramaline des rochers.JPG
+  open: Ramalina siliquosa, also known as sea ivory, is a tufted and branched lichen which is widely found on siliceous rocks and stone walls on coastlands round the British Isles and Western Europe, occasionally slightly inland.
+  lives: Ramalina siliquosa, also known as sea ivory, is a tufted and branched lichen which is widely found on siliceous rocks and stone walls on coastlands round the British Isles and Western Europe, occasionally slightly inland.
+  look [colours=grey]: The branches are flattened and grey, and bear disc-like spore-producing bodies.
+  look: It grows well above the high-tide mark but is still very tolerant of salt spray.
+
+Stonewall rim lichen
+  scientific: Protoparmeliopsis muralis
+  key: 8622852
+  peers: lichens
+  article: Lecanora muralis @ 1369625725
+  open: Lecanora muralis (Protoparmeliopsis muralis), the stonewall rim lichen, is a waxy-looking, pale yellowish-green crustose lichen that usually grows in rosettes radiating from a center (placodioid) filled with disc-like yellowish-tan fruiting bodies (apothecia).
+  look: The fruiting body parts have rims of tissue similar to that of the main nonfruiting body (thallus), which is called lecanorine.
+  look: It grows on rock including basalt, pumice, rhyolite, granite, sandstone, and limestone.
+
+String-of-sausage lichen
+  scientific: Usnea articulata
+  key: 2606028
+  peers: lichens
+  article: Usnea articulata @ 1334325326
+  open: Usnea articulata, commonly known as the string-of-sausage lichen, is a pale greenish-grey, densely branched lichen with a prostrate or pendant growth form.
+  look [form=shrubby]: The thallus (vegetative tissue) of this fruticose (bush-like) lichen is densely branched, and forms tangled masses of stems which are prostrate or pendulous.
+  look: The larger stems become articulated, dividing into inflated, sausage-like segments.
+
+Tar lichen
+  scientific: Hydropunctaria maura
+  key: 5894842
+  peers: lichens
+  habitats: coast
+  article: Hydropunctaria maura @ 1369640006
+  picture: Verrucaria maura ceinture.jpg
+  open: Hydropunctaria maura, still often called by the older name Verrucaria maura and commonly known as tar lichen, is a species of saxicolous (rock-dwelling), crustose lichen belonging to the family Verrucariaceae.
+  lives: Hydropunctaria maura is commonly found on hard rocks in the intertidal zone.
+  look [form=crust;colours=black]: It forms thin, matte-black crusts with the algae genus Dilabifilum as a photobiont.
+  look: The black band formed by H. maura can often be seen at a distance as a marker of the high water point.
+
+Tree lungwort
+  scientific: Lobaria pulmonaria
+  key: 5260693
+  peers: lichens
+  also: Lung lichen, oak lungs
+  article: Lobaria pulmonaria @ 1379063250
+  open: Lobaria pulmonaria is a large epiphytic lichen consisting of an ascomycete fungus and a green algal partner living together in a symbiotic relationship with a cyanobacterium—a symbiosis involving members of three kingdoms of organisms.
+  look [form=leafy;colours=green]: It is a foliose lichen and its leaf-like thallus is green, leathery and lobed with a pattern of ridges and depressions on the upper surface.
+  look [colours=brown,green]: Bright green under moist conditions, it becomes brownish and papery when dry.

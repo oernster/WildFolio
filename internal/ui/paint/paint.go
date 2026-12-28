@@ -36,11 +36,17 @@ const (
 	OneMonth                 // the month
 	Region                   // the regions
 	Group                    // the group's place among them
+	Any                      // a species by chance
+	Bookmarks                // the species kept
 	Habitat                  // the habitat's place among them
 	Species                  // the species' place in the guide
 	Saw                      // a sighting of the species showing
 	Alike                    // compare the species showing with those most like it
 	Read                     // its article
+	Keep                     // a bookmark on the species
+	Forget                   // the species' bookmark, on its page or in the list
+	Where                    // where the species is recorded
+	Country                  // the country tapped, of the map At
 	Option                   // the option's place among all a group is asked
 	Mark                     // the species to compare
 	Compare                  // those marked
@@ -74,6 +80,9 @@ type Drawn struct {
 	Spots []Spot
 	Cut   []string
 }
+
+// gap is between things side by side.
+const gap = 20
 
 // menuButtons are the menu's buttons in their places; Close is named by Menu.
 var menuButtons = []string{

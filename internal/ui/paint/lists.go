@@ -16,6 +16,7 @@ import (
 const (
 	listEdge  = 2
 	thisMonth = 8 // the edge of the month the reader came from
+	rowInset  = 10
 )
 
 // List draws a page of a group's or a habitat's species (FR-014, FR-017).
@@ -64,22 +65,31 @@ func (s *sheet) rows(rows []image.Rectangle, items []application.Item, page int)
 // species draws a species in a row: its picture, its names and its year.
 func (s *sheet) species(r image.Rectangle, it application.Item) {
 	const (
-		inset         = 10
-		pictureW      = 260
-		textX         = 290
-		nameY, latinY = 78, 146
-		barTop        = 24
-		barFoot       = 54
+		textX   = 290
+		barTop  = 24
+		barFoot = 54
 	)
 	yearW := r.Dx() / 4 // the longest names need the rest
 	years := image.Rect(r.Max.X-yearW, r.Min.Y+barTop, r.Max.X, r.Max.Y-barFoot)
-	s.picture(it.Key, screens.Rect(r.Min.X, r.Min.Y+inset, pictureW, r.Dy()-inset-inset), false)
-	room := years.Min.X - r.Min.X - textX - inset
-	s.name(it.Name, r.Min.Add(image.Pt(textX, nameY)), room, 1)
-	s.Words(it.Scientific, r.Min.Add(image.Pt(textX, latinY)), room, layout.ReadPx, canvas.SerifItalic)
+	s.rowPicture(r, it)
+	s.rowNames(r, it, textX, years.Min.X-rowInset)
 	s.bars(years, it)
 	s.underline(r)
 	s.Spot(r, Species, it.At)
+}
+
+// rowPicture draws a species' picture at the left of a row.
+func (s *sheet) rowPicture(r image.Rectangle, it application.Item) {
+	const wide = 260
+	s.picture(it.Key, screens.Rect(r.Min.X, r.Min.Y+rowInset, wide, r.Dy()-rowInset-rowInset), false)
+}
+
+// rowNames draws a species' names in a row, from its left edge up to end.
+func (s *sheet) rowNames(r image.Rectangle, it application.Item, from, end int) {
+	const nameY, latinY = 78, 146
+	room := end - r.Min.X - from
+	s.name(it.Name, r.Min.Add(image.Pt(from, nameY)), room, 1)
+	s.Words(it.Scientific, r.Min.Add(image.Pt(from, latinY)), room, layout.ReadPx, canvas.SerifItalic)
 }
 
 // name draws a species' name in most lines of room, smaller when one line at
@@ -136,7 +146,7 @@ func (s *sheet) tileName(r image.Rectangle, name string) image.Rectangle {
 func (p *Painter) Groups(title string) Drawn {
 	s := p.sheet()
 	s.head(title, "", s.g.Right())
-	for i, r := range s.g.Tiles {
+	for i, r := range s.g.Groups {
 		g := domain.Groups[i]
 		room := s.tileName(r, application.GroupName(g))
 		side := min(room.Dx(), room.Dy())
@@ -151,7 +161,7 @@ func (p *Painter) Groups(title string) Drawn {
 func (p *Painter) Habitats(title string, of []application.Place) Drawn {
 	s := p.sheet()
 	s.head(title, "", s.g.Right())
-	for i, r := range s.g.Tiles {
+	for i, r := range s.g.Habitats {
 		room := s.tileName(r, of[i].Name)
 		if of[i].Any {
 			s.picture(of[i].Key, room, false)

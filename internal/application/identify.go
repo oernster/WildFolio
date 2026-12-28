@@ -26,6 +26,7 @@ const (
 var asking = map[domain.Group]string{
 	domain.Birds: "Which bird did you see?", domain.Mammals: "Which mammal was it?", domain.Herps: "Which frog or snake?",
 	domain.Invertebrates: "Which invertebrate?", domain.Flowers: "Which flower was it?", domain.Trees: "Which tree or shrub?",
+	domain.Ferns: "Which fern was it?", domain.Mosses: "Which moss was it?", domain.Lichens: "Which lichen was it?",
 	domain.Fungi: "Which fungus was it?", domain.Seashore: "What was on the shore?",
 }
 
@@ -38,6 +39,7 @@ var (
 	questionNames = map[string]string{
 		"size": "Size: nearest to a", domain.ColourKey: "Colours", domain.HabitatKey: "Seen in", "legs": "Legs", "kind": "Kind",
 		"flower": "Flower", "leaves": "Leaves", "shape": "Shape", "body": "It has",
+		"frond": "Frond", "growth": "It grows as", "form": "Form",
 	}
 	featureNames = map[string]string{
 		domain.ColourKey: "colour", domain.HabitatKey: "habitat", "body": "form",

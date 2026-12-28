@@ -94,7 +94,7 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 |---|---|
 | The journal | `/home/root/.config/wildfolio/journal.json` |
 | The handwritten pages, a file a sighting | `/home/root/.config/wildfolio/notebooks/` |
-| The region and the pens last chosen | `/home/root/.config/wildfolio/state.json` |
+| The region and the pens last chosen, the bookmarks | `/home/root/.config/wildfolio/state.json` |
 | The journal's copy, when asked for | `/home/root/wildfolio-journal.csv` |
 | Articles and their pictures | `/home/root/.cache/wildfolio/` |
 | The log | `/home/root/.cache/wildfolio/wildfolio.log` |
@@ -131,7 +131,8 @@ its lines mean.
    something else again. `picture:` names a better one from the article.
 3. Write the species into its group's file. Copy each sentence whole; choose
    only those that are true and clear. In brackets go the answers it gives to the
-   group's questions. For flowers, trees and fungi, no sentence about eating.
+   group's questions. For flowers, trees, ferns, mosses, fungi and lichens, no sentence about eating
+   or medicine.
    `author:` is needed only where GBIF knows two of a scientific name.
 4. Make the guide:
 
@@ -147,6 +148,8 @@ its lines mean.
 
 GBIF and Wikipedia are asked one thing at a time with a pause between. The Plant
 Atlas's address and SHA-256 are in `internal/infrastructure/sources/plants.go`.
+`species\countries.txt` names the countries and says which areas of Kew's checklist lie
+in each: a country GBIF counts by that is not there stops the guide.
 
 ## Removing it
 

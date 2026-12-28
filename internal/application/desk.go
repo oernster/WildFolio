@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/application/journal"
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/countries"
 	"remarkablepro-common/domain/dates"
 
 	"wildfolio/internal/domain"
@@ -21,10 +22,12 @@ import (
 type Logger = logging.Logger
 
 // State is what the guide remembers beside the journal. Tools is nil until the
-// first are chosen.
+// first are chosen; Bookmarks are the keys of the species kept, the last kept
+// first.
 type State struct {
-	Region domain.Region
-	Tools  *notebook.Tools `json:",omitempty"`
+	Region    domain.Region
+	Tools     *notebook.Tools `json:",omitempty"`
+	Bookmarks []int           `json:",omitempty"`
 }
 
 // Store keeps one thing between runs. Read answers the zero one when nothing
@@ -35,13 +38,16 @@ type Store[T any] interface {
 }
 
 // Ports are what the desk reaches the tablet through. Now is the tablet's
-// clock.
+// clock; Pick answers a random number from 0 up to below the one it is given.
+// Outlines are the countries of the maps.
 type Ports struct {
 	State     Store[State]
 	Journal   Store[[]domain.Sighting]
 	Notebooks Notebooks
 	Copier    journal.Copier
 	Now       func() time.Time
+	Pick      func(below int) (int, error)
+	Outlines  *countries.Outlines
 	Log       Logger
 }
 
@@ -50,23 +56,26 @@ type Desk struct {
 	Guide  *domain.Guide
 	ports  Ports
 	region domain.Region
+	marks  []int        // the keys of the species kept, the last kept first
+	drawn  domain.Drawn // the species opened by chance
 
 	journal *journal.Journal[domain.Sighting]
 	kit     *notebook.Kit // what its notebooks share (FR-052, FR-058)
 }
 
-// Open is the guide with the region and the journal as they were left. What
+// Open is the guide with the region, the bookmarks and the journal as they were left. What
 // cannot be read is logged; the journal says so on its page too.
 func Open(g *domain.Guide, ports Ports) *Desk {
 	d := &Desk{Guide: g, ports: ports}
 	st, err := ports.State.Read()
 	if err != nil {
-		ports.Log.Printf("the region: %v", err)
+		ports.Log.Printf("what is remembered: %v", err)
 	}
+	d.bookmarks(st.Bookmarks)
 	if st.Region.Held() {
 		d.region = st.Region
 	}
-	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { d.remember("the pens") }, ports.Log)
+	d.kit = notebook.NewKit(st.Tools, func(notebook.Tools) { _ = d.remember("the pens") }, ports.Log)
 	d.journal = journal.Open(ports.Journal, ports.Notebooks, ports.Log)
 	return d
 }
@@ -83,15 +92,18 @@ func (d *Desk) Region() domain.Region { return d.region }
 // SetRegion shows and remembers a region (FR-010).
 func (d *Desk) SetRegion(r domain.Region) {
 	d.region = r
-	d.remember("the region")
+	_ = d.remember("the region")
 }
 
-// remember keeps the region and the tools; what names the one that changed.
-func (d *Desk) remember(what string) {
+// remember keeps the region, the tools and the bookmarks; what names the one
+// that changed. A failure is logged.
+func (d *Desk) remember(what string) error {
 	tools := d.kit.Tools()
-	if err := d.ports.State.Write(State{Region: d.region, Tools: &tools}); err != nil {
+	err := d.ports.State.Write(State{Region: d.region, Tools: &tools, Bookmarks: d.marks})
+	if err != nil {
 		d.ports.Log.Printf("keeping %s: %v", what, err)
 	}
+	return err
 }
 
 // Item is a species as the front page and the lists have it.
@@ -147,15 +159,19 @@ func (d *Desk) Year() [domain.Year]MonthNames {
 	return out
 }
 
-// Page is a species' page (FR-012 to FR-016, FR-022, FR-035).
+// Page is a species' page (FR-012 to FR-016, FR-022, FR-035). Kept says that it
+// has a bookmark; Recorded that there is a page of where.
 type Page struct {
 	Item
 	Places   string // its habitats
 	Credit   string // of its picture: the maker and the licence
 	Words    string // the credit of its words
 	Borrowed Said
+	Beside   string // what its year is measured against
 	LastSeen string
 	Warning  string
+
+	Kept, Recorded bool
 }
 
 // Page is the page of species i.
@@ -164,6 +180,10 @@ func (d *Desk) Page(i int) Page {
 	p := Page{
 		Item: it, Places: places(it.Habitats), Borrowed: borrowed(it.Year, d.region),
 		Credit: fmt.Sprintf(pictureBy, it.Picture.Maker, it.Picture.Licence), Words: fmt.Sprintf(WordsCredit, it.Article),
+		Kept: slices.Contains(d.marks, it.Key), Recorded: d.Recorded(i),
+	}
+	if peers, told := beside[it.Group]; told {
+		p.Beside = fmt.Sprintf(besideForm, peers)
 	}
 	if last, ever := domain.LastSeen(d.journal.Entries(), it.Key); ever {
 		p.LastSeen = fmt.Sprintf(lastSeen, last.Format(LongDate))

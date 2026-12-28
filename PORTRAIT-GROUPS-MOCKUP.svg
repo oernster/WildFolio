@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
+<!-- Drawn to REQUIREMENTS-DRAFT.md. -->
+<rect width="1620" height="2160" fill="#fff"/>
+<text x="40" y="98" font-size="68" text-anchor="start" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">What did you see?</text>
+<path d="M40 143L1580 143" stroke="#000000" stroke-width="3" fill="none"/>
+<rect x="40" y="160" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="120.75" y="176" width="338.5" height="338.5" fill="#0000ff"/>
+<rect x="120.75" y="176" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(290 345.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-34 6C-20 -14 0 -22 14 -14C18 -26 32 -24 34 -12L44 -8L34 -4C32 16 8 28 -14 18L-38 24Z" fill="#ffffff"/>
+</g>
+<text x="290" y="578.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Birds</text>
+<rect x="560" y="160" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="640.75" y="176" width="338.5" height="338.5" fill="#ff8000"/>
+<rect x="640.75" y="176" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(810 345.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-26 -30L-14 -14L14 -14L26 -30L28 4L0 32L-28 4Z" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="-11" cy="0" r="6" fill="#000000"/>
+<circle cx="11" cy="0" r="6" fill="#000000"/>
+</g>
+<text x="810" y="578.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Mammals</text>
+<rect x="1080" y="160" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="1160.75" y="176" width="338.5" height="338.5" fill="#ffff00"/>
+<rect x="1160.75" y="176" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(1330 345.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-32 22C-32 4 -8 6 -8 -8C-8 -24 -30 -20 -30 -8" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-32 22C-10 34 30 30 30 6C30 -8 14 -8 14 4" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="1330" y="578.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Frogs, snakes</text>
+<rect x="40" y="628.5" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="120.75" y="644.5" width="338.5" height="338.5" fill="#ff0000"/>
+<rect x="120.75" y="644.5" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(290 813.75) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -20L0 26" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 -8C-14 -34 -38 -26 -34 -8C-32 4 -12 4 0 0" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 -8C14 -34 38 -26 34 -8C32 4 12 4 0 0" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 4C-20 6 -26 24 -14 26C-6 26 0 14 0 8" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 4C20 6 26 24 14 26C6 26 0 14 0 8" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="290" y="1047" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Invertebrates</text>
+<rect x="560" y="628.5" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="640.75" y="644.5" width="338.5" height="338.5" fill="#8000ff"/>
+<rect x="640.75" y="644.5" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(810 813.75) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="0" cy="0" r="11" fill="#ffffff"/>
+<circle cx="0" cy="-20" r="11" fill="none" stroke="#ffffff" stroke-width="6"/>
+<circle cx="19" cy="-6" r="11" fill="none" stroke="#ffffff" stroke-width="6"/>
+<circle cx="12" cy="16" r="11" fill="none" stroke="#ffffff" stroke-width="6"/>
+<circle cx="-12" cy="16" r="11" fill="none" stroke="#ffffff" stroke-width="6"/>
+<circle cx="-19" cy="-6" r="11" fill="none" stroke="#ffffff" stroke-width="6"/>
+</g>
+<text x="810" y="1047" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Flowers</text>
+<rect x="1080" y="628.5" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="1160.75" y="644.5" width="338.5" height="338.5" fill="#00ff00"/>
+<rect x="1160.75" y="644.5" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(1330 813.75) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 34L0 4" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 14L12 4" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="0" cy="-12" r="22" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="1330" y="1047" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Trees, shrubs</text>
+<rect x="40" y="1097" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="120.75" y="1113" width="338.5" height="338.5" fill="#00ff00"/>
+<path d="M120.8 1451.5L459.2 1451.5L459.2 1113.0" fill="#ffffff" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="120.75" y="1113" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(290 1282.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 38L0 -36" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-30 12L0 24L30 12" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-25 -3L0 9L25 -3" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-18 -18L0 -6L18 -18" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-10 -33L0 -21L10 -33" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="290" y="1515.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Ferns</text>
+<rect x="560" y="1097" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="640.75" y="1113" width="338.5" height="338.5" fill="#00ff00"/>
+<path d="M640.8 1451.5L979.2 1451.5L979.2 1113.0" fill="#ffff00" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="640.75" y="1113" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(810 1282.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-38 34C-34 2 34 2 38 34Z" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M-18 12L-22 -18" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 8L0 -28" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M18 12L22 -18" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="-22" cy="-22" r="7" fill="#000000"/>
+<circle cx="0" cy="-32" r="7" fill="#000000"/>
+<circle cx="22" cy="-22" r="7" fill="#000000"/>
+</g>
+<text x="810" y="1515.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Mosses</text>
+<rect x="1080" y="1097" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="1160.75" y="1113" width="338.5" height="338.5" fill="#000000"/>
+<rect x="1160.75" y="1113" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(1330 1282.25) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-34 0C-30 -36 30 -36 34 0Z" fill="none" stroke="#ffffff" stroke-width="6"/>
+<path d="M-9 2L-12 32L12 32L9 2" fill="none" stroke="#ffffff" stroke-width="6"/>
+</g>
+<text x="1330" y="1515.5" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Fungi</text>
+<rect x="40" y="1565.5" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="120.75" y="1581.5" width="338.5" height="338.5" fill="#aaaaaa"/>
+<rect x="120.75" y="1581.5" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(290 1750.75) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 0L35.0949 2.45408L32.594 4.58079L29.082 6.18157L25.3559 7.27069L22.2122 8.08457L20.2377 9.01042L19.6643 10.4557L20.3232 12.6993L21.7115 15.7743L23.1464 19.4222L23.9609 23.1388L23.6838 26.3035L22.1533 28.355L19.5362 28.9635L16.25 28.1458L12.8199 26.2846L9.71407 24.0432L7.21149 22.1947L5.33876 21.4126L3.89357 22.0815L2.54172 24.1829L0.952985 27.2899L-1.07119 30.6748L-3.52093 33.4994L-6.17803 35.0373L-8.69271 34.8645L-10.7115 32.9666L-12.0131 29.7335L-12.6057 25.8455L-12.75 22.0836L-12.897 19.1206L-13.5551 17.3497L-15.1258 16.7989L-17.7608 17.1514L-21.2841 17.8595L-25.2115 18.3172L-28.8636 18.036L-31.5467 16.7737L-32.7479 14.5803L-32.29 11.7526L-30.3973 8.71627L-27.6506 5.87731L-24.8415 3.49125L-22.7638 1.5918L-22 2.69422e-15L-22.7638 -1.5918L-24.8415 -3.49125L-27.6506 -5.87731L-30.3973 -8.71627L-32.29 -11.7526L-32.7479 -14.5803L-31.5467 -16.7737L-28.8636 -18.036L-25.2115 -18.3172L-21.2841 -17.8595L-17.7608 -17.1514L-15.1258 -16.7989L-13.5551 -17.3497L-12.897 -19.1206L-12.75 -22.0836L-12.6057 -25.8455L-12.0131 -29.7335L-10.7115 -32.9666L-8.69271 -34.8645L-6.17803 -35.0373L-3.52093 -33.4994L-1.07119 -30.6748L0.952985 -27.2899L2.54172 -24.1829L3.89357 -22.0815L5.33876 -21.4126L7.21149 -22.1947L9.71407 -24.0432L12.8199 -26.2846L16.25 -28.1458L19.5362 -28.9635L22.1533 -28.355L23.6838 -26.3035L23.9609 -23.1388L23.1464 -19.4222L21.7115 -15.7743L20.3232 -12.6993L19.6643 -10.4557L20.2377 -9.01042L22.2122 -8.08457L25.3559 -7.27069L29.082 -6.18157L32.594 -4.58079L35.0949 -2.45408Z" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="-10" cy="-6" r="7" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="11" cy="-9" r="6" fill="none" stroke="#000000" stroke-width="6"/>
+<circle cx="3" cy="13" r="8" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="290" y="1984" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Lichens</text>
+<rect x="560" y="1565.5" width="500" height="448.5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<rect x="640.75" y="1581.5" width="338.5" height="338.5" fill="#00ffff"/>
+<rect x="640.75" y="1581.5" width="338.5" height="338.5" fill="none" stroke="#000000" stroke-width="2"/>
+<g transform="translate(810 1750.75) scale(3.385)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 26L-32 -2C-26 -34 26 -34 32 -2Z" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 26L-14 -22" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 26L0 -26" fill="none" stroke="#000000" stroke-width="6"/>
+<path d="M0 26L14 -22" fill="none" stroke="#000000" stroke-width="6"/>
+</g>
+<text x="810" y="1984" font-size="56" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Seashore</text>
+<path d="M0 2034L1620 2034" stroke="#000000" stroke-width="3" fill="none"/>
+<g transform="translate(68 2085)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 0L0 -26L26 0V26H9V8H-9V26H-26Z" fill="none"/></g>
+<text x="112" y="2103" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Home</text>
+<g transform="translate(340.27 2085)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4" cy="-6" r="21"/><path d="M11 9L28 26"/></g>
+<text x="384.27" y="2103" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Find</text>
+<g transform="translate(568.477 2085)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="26"/><path d="M-9 -7C-9 -20 10 -20 10 -7C10 2 0 2 0 9M0 16V18"/></g>
+<text x="612.477" y="2103" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Identify</text>
+<g transform="translate(914.746 2085)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 24L-8 -14L4 8L12 -4L28 24Z"/><circle cx="16" cy="-18" r="7"/></g>
+<text x="958.746" y="2103" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Habitats</text>
+<g transform="translate(1250.02 2085)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 -26H20V26H-20ZM-10 -12H10M-10 0H10M-10 12H4"/></g>
+<text x="1294.02" y="2103" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Journal</text>
+<rect x="1516" y="2054" width="64" height="8" fill="#000000"/>
+<rect x="1516" y="2074" width="64" height="8" fill="#000000"/>
+<rect x="1516" y="2094" width="64" height="8" fill="#000000"/>
+<text x="40" y="2144" font-size="30" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">A possible match is not a certain one: this guide holds only some of the species living here.</text>
+</svg>

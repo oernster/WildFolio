@@ -301,5 +301,8 @@ footer { border-top: 1px solid var(--line); padding: 3rem 2rem; }
 .swatch.invertebrates { background: #ff0000; } /* theme.Red */
 .swatch.flowers { background: #8000ff; } /* theme.Purple */
 .swatch.trees { background: #00ff00; } /* theme.Green */
+.swatch.ferns { background: linear-gradient(to bottom right, #00ff00 50%, #ffffff 50%); } /* theme.Green, theme.White */
+.swatch.mosses { background: linear-gradient(to bottom right, #00ff00 50%, #ffff00 50%); } /* theme.Green, theme.Yellow */
 .swatch.fungi { background: #000000; } /* theme.Black */
+.swatch.lichens { background: #aaaaaa; } /* theme.Idle */
 .swatch.seashore { background: #00ffff; } /* theme.Cyan */

@@ -11,9 +11,13 @@ replace them.
 - **Pictures:** each has its own licence. They are made smaller and otherwise as
   they were. Anyone who passes one on needs to follow that picture's licence,
   not the GPL.
-- **Flowering and leaf months:** Plant Atlas 2020 is under
+- **Flowering, spore and leaf months:** Plant Atlas 2020 is under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Counts:** they come from records published through GBIF under CC0 or CC BY 4.0.
+- **Where a plant was introduced:** worked out from the World Checklist of Vascular
+  Plants, Royal Botanic Gardens, Kew, which is under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Outlines of the countries:** Natural Earth's, in the public domain.
+- **Counts by month and by country:** they come from records published through GBIF under CC0 or CC BY 4.0.
 
 [SOURCES.md](SOURCES.md) names every article, every picture with its maker, its
 file and its licence and the datasets that gave most. All of it comes with no

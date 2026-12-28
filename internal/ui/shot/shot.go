@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"remarkablepro-common/application/notebook"
+	"remarkablepro-common/domain/countries"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
@@ -40,17 +41,19 @@ const (
 	seen         = "14"
 	written      = "Rowans by the lake"
 	place        = "Hyde Park"
+	fern, moss   = "Bracken", "Common haircap"
+	lichen       = "Oakmoss"
 	remark       = "A flock in the rowan trees beside the lake, feeding on the berries."
 )
 
 // Draw draws the screens over a guide with the pictures read answers.
-func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screens.About, log application.Logger) ([]shots.Shot, error) {
+func Draw(g *domain.Guide, outlines *countries.Outlines, read func(key int) (image.Image, error), about screens.About, log application.Logger) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
 	at := map[string]int{}
-	for _, name := range []string{bird, flower, other, third} {
+	for _, name := range []string{bird, flower, other, third, fern, moss, lichen} {
 		i := slices.IndexFunc(g.Species, func(s domain.Species) bool { return s.Name == name })
 		if i < 0 {
 			return nil, fmt.Errorf("the guide has no %s to draw", name)
@@ -62,7 +65,7 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		p := paint.New(geo, fonts, about, paint.NewAlbum(read, log))
 		d := application.Open(g, application.Ports{
 			State: &memory[application.State]{}, Journal: &memory[[]domain.Sighting]{}, Notebooks: shelf{},
-			Now: func() time.Time { return today }, Log: log,
+			Outlines: outlines, Now: func() time.Time { return today }, Log: log,
 		})
 		add := func(name string, drawn paint.Drawn) {
 			out = append(out, shots.Shot{Name: "wildfolio-" + name + "-" + string(geo.Layout) + ".png", Image: drawn.Frame})
@@ -132,6 +135,31 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		book.Copy()
 		add("paste", page(writing.Look{}))
 		add("plant", p.Species(d.Page(at[flower]), ""))
+		later(p, d, at, add)
 	}
 	return out, nil
+}
+
+// later draws the pages of ferns, mosses and lichens, of where a species is
+// recorded and of the bookmarks.
+func later(p *paint.Painter, d *application.Desk, at map[string]int, add func(string, paint.Drawn)) {
+	add("bookmarks-empty", p.Bookmarks(d.Bookmarks(), 0, ""))
+	for _, name := range []string{lichen, moss, fern, flower, bird} {
+		d.Bookmark(at[name])
+	}
+	add("bookmarks", p.Bookmarks(d.Bookmarks(), 0, ""))
+	add("where", p.Where(d.Where(at[bird]), 0, ""))
+	add("where-plant", p.Where(d.Where(at[flower]), 0, ""))
+	add("where-picked", p.Where(d.Where(at[flower]), 0, "GB"))
+	add("where-fern", p.Where(d.Where(at[fern]), 1, ""))
+	for _, plant := range []struct {
+		name, of string
+		group    domain.Group
+	}{{"fern", fern, domain.Ferns}, {"moss", moss, domain.Mosses}, {"lichen", lichen, domain.Lichens}} {
+		add(plant.name, p.Species(d.Page(at[plant.of]), ""))
+		add("list-"+plant.name, p.List(application.GroupName(plant.group), plant.group, d.Group(plant.group), 0, screens.NoControl))
+		add("identify-"+plant.name, p.Identify(paint.Asked{
+			Group: plant.group, Questions: application.Questions(plant.group, nil), Matches: d.Matches(plant.group, nil),
+		}))
+	}
 }

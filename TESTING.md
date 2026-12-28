@@ -49,10 +49,12 @@ passed.
 `internal/domain`: runs of months round the year's end; which months are peaks; a
 month borrowed from the whole kingdom; the highlights and the front page for each
 day; finding by letters whatever the accents; what agrees with an answer and what
-is not known; the species most alike; what a sighting may hold.
+is not known; the species most alike; a species by chance, none twice until all have
+come; what a sighting may hold.
 
 `internal/application`: every way the desk changes, its words and what it saves; why
-a species is shown and why it matches; a sighting that cannot be saved is said to
+a species is shown and why it matches; a bookmark kept, let go, not saved or of a species
+no longer there; where a species is recorded and what a tap on a country says; a sighting that cannot be saved is said to
 be; a species no longer in the guide keeps its name; places are left out of the
 copy unless asked for. A notebook goes with its sighting. What the pen does in one is
 tested in the shared module, as are dates, the order and the numbers of the journal, its
@@ -60,13 +62,16 @@ copy and the files of the notebooks.
 
 `internal/infrastructure/guide` reads the guide built in. It is the one the lists in
 `species` make, every species is whole with a picture and its credits, December's
-highlights are those REQUIREMENTS.md names and no place is held. SOURCES.md credits
+highlights are those REQUIREMENTS.md names, no fern has flowers, the countries a snowdrop
+was introduced in are those Kew's checklist gives and no place finer than a country is
+held. SOURCES.md credits
 exactly what is there.
 
-`internal/infrastructure/sources` makes a guide from stand-ins for GBIF, Wikipedia and
-the Plant Atlas. Each thing that must stop the guide is planted: a name matched
+`internal/infrastructure/sources` makes a guide from stand-ins for GBIF, Kew's checklist,
+Wikipedia and the Plant Atlas. Each thing that must stop the guide is planted: a name matched
 loosely, a sentence that changed, a picture with no maker or a closed licence, a
-word about eating, another file in place of the Plant Atlas.
+word about eating, a country or an area with no name, another file in place of the Plant
+Atlas.
 
 `internal/infrastructure/journal`: the journal reads back as written, ink included; one
 kept before there was ink reads as it did; a damaged one is set aside.
@@ -75,7 +80,8 @@ kept before there was ink reads as it did; a damaged one is set aside.
 answers in its middle, no text is under its size.
 
 `internal/ui/paint`: pictures keep their shape, a page without its picture still
-draws, words that do not fit are told and every message fits. A sighting's box drawn part
+draws, words that do not fit are told and every message fits. Countries are shaded by their
+records, a country picked has a thick line and an arrow is drawn only where it leads. A sighting's box drawn part
 by part is the one drawn whole; in the journal, writing of any size stays in its row, clear
 of the words.
 
@@ -88,10 +94,12 @@ them it taps. The screen is left to settle while the rubber moves. It counts the
 requests: none before an article is asked for.
 
 `tests/fit` lays out every page of the real guide: each species, month, list and
-comparison and the answers to each question, for all five regions in both layouts.
+comparison and the answers to each question, for all five regions in both layouts; then
+every page of where each species is recorded, every country named and the bookmarks with the
+whole guide kept.
 No word may be cut and no two places to tap may overlap.
 
-`cmd/screenshot` compares 55 screens over the real guide with their golden images.
+`cmd/screenshot` compares 85 screens over the real guide with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.
@@ -118,8 +126,8 @@ go test ./cmd/screenshot/ -update
 
 ## Timing the screens on the tablet
 
-`tests/speed` times seven screens in each layout from the desk to the frame handed to
-AppLoad, every picture read afresh, then the loading of the guide and a pen on a page
+`tests/speed` times ten screens in each layout from the desk to the frame handed to
+AppLoad, every picture read afresh, then the loading of the guide with its maps and a pen on a page
 of 2,000 strokes. It holds no checks, so read the times against the 2 seconds of
 NFR-SPEED-001 and the 10 ms of NFR-INK-001. Close every other
 app first:

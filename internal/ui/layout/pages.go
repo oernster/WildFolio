@@ -12,13 +12,14 @@ import (
 type Front struct {
 	// Mark is the app's icon; NameY and TagY the baselines of its name and of
 	// the line beneath, in the middle.
-	Mark             image.Rectangle
-	NameY, TagY      int
-	Earlier, Later   image.Rectangle // either side of the month
-	Month, Region    image.Rectangle
-	Rules            []Rule
+	Mark           image.Rectangle
+	NameY, TagY    int
+	Earlier, Later image.Rectangle // either side of the month
+	Month, Region  image.Rectangle
+	Bookmarks      image.Rectangle
+	Rules          []Rule
+	// Tiles are the groups' with that of any species after them.
 	Tiles            []image.Rectangle
-	TallTiles        bool // a tile's sign over its name rather than beside it
 	Lead             Lead
 	Cards            []Card
 	Lines            []image.Rectangle
@@ -60,7 +61,6 @@ type Card struct {
 
 const (
 	frontCards = 3
-	frontLines = domain.FrontSize - 1 - frontCards
 	rule       = 3
 	cardSign   = 56
 	lineSign   = 50
@@ -81,7 +81,8 @@ func (g *Geometry) masthead() Front {
 		month         = 330
 		apart         = 12
 		monthRule     = 312
-		region        = 700
+		region        = 500
+		bookmarks     = 420
 	)
 	across := func(y int) Rule { return Rule{image.Pt(Margin, y), image.Pt(g.Right(), y), rule} }
 	f := Front{
@@ -92,20 +93,21 @@ func (g *Geometry) masthead() Front {
 	}
 	f.Month = rect(f.Earlier.Max.X+apart, arrowTop, month, arrow)
 	f.Later = rect(f.Month.Max.X+apart, arrowTop, arrow, arrow)
+	f.Bookmarks = rect((f.Later.Max.X+f.Region.Min.X-bookmarks)/2, arrowTop, bookmarks, arrow)
 	return f
 }
 
-// tiles places the groups in two rows of four.
-func (f *Front) tiles(g *Geometry, top, height int) {
-	const across, apart = 4, 12
+// tiles places the groups with any species after them, across in a row.
+func (f *Front) tiles(g *Geometry, across int) {
+	const top, height, apart, under = 326, 70, 12, 10
 	w := (g.Room() - (across-1)*apart) / across
-	for i := range domain.Groups {
-		f.Tiles = append(f.Tiles, rect(Margin+i%across*(w+apart), top+i/across*(height+apart), w, height))
+	for i := range len(domain.Groups) + 1 {
+		f.Tiles = append(f.Tiles, rect(Margin+i%across*(w+apart), top+i/across*(height+under), w, height))
 	}
 }
 
 // lines places the species told of in a line each.
-func (f *Front) lines(g *Geometry, firstBaseline int) {
+func (f *Front) lines(g *Geometry, firstBaseline, frontLines int) {
 	const drop, signDrop = 48, 6
 	f.LineDrop, f.LineUp = drop, signDrop
 	for i := range frontLines {
@@ -121,17 +123,27 @@ type Species struct {
 	// Why is where the reason starts and how many lines it has; Places the
 	// same for its habitats.
 	Why, Places Words // Places in lines Close apart
-	// Buttons are "I saw this", "Compare" and "Read more".
-	Buttons []image.Rectangle
+	// Beside is how tall the reason and the habitats may be together before the
+	// reason takes its shorter form; 0 where they are not one above the other.
+	Beside  int
+	Buttons SpeciesButtons
 	// Text is where the opening is with what to look for beneath it.
 	Text image.Rectangle
 	// YearY is the baseline of the year's heading; NotesY of the first note.
 	YearY, NotesY int
-	// BorrowedLines are what a note on borrowed months may take.
-	BorrowedLines int
-	Year          Year
+	// BorrowedLines are what a note on borrowed months may take; NoteLines all
+	// the notes before the year gives up room for one more.
+	BorrowedLines, NoteLines int
+	Year                     Year
 	// WarnY is the baseline of the first line of a warning in Text's column.
 	WarnY, WarnLines int
+}
+
+// SpeciesButtons are the buttons of a species' page: "I saw this", "Compare",
+// "Read more", "Where" and "Bookmark". AlikeAlone is that of "Compare" for a
+// species with no page of where.
+type SpeciesButtons struct {
+	Saw, Alike, AlikeAlone, Read, Where, Keep image.Rectangle
 }
 
 // Words is a place for a few lines.
@@ -180,28 +192,29 @@ var Landscape = landscape()
 
 func landscape() Geometry {
 	const (
-		tilesTop, tileH   = 326, 84
-		leadTop           = 520
-		leadW, leadH      = 630, 420
+		leadTop           = 574
+		leadW, leadH      = 630, 410
 		wordsX, wordsEnd  = 694, 1270
-		openTop           = 958
+		openTop           = 990
 		openLines         = 4
-		divide, divideEnd = 1285, 1210
+		divide, divideEnd = 1285, 1266
 		cardX, cardStep   = 1300, 232
 		cardPicW          = 176
 		cardPicH          = 212
-		lineRule          = 1226
-		linesY            = 1284
+		lineRule          = 1282
+		linesY, linesN    = 1342, 3
 		half              = 960
 		textX             = 1050
 		buttonH           = 88
-		buttonGap         = 15
-		buttonTop         = 796
+		buttonGap         = 12
+		buttonTop         = 738
+		whereTop, whereW  = 842, 230
+		keepW, keepGap    = 410, 16
 	)
 	g := base(surface.Landscape)
 	r := g.Right()
 	f := g.masthead()
-	f.tiles(&g, tilesTop, tileH)
+	f.tiles(&g, 4)
 	f.Rules = append(f.Rules, Rule{image.Pt(divide, leadTop), image.Pt(divide, divideEnd), 2}, Rule{image.Pt(Margin, lineRule), image.Pt(r, lineRule), rule})
 	f.Lead = lead(image.Rect(Margin, leadTop, wordsEnd, divideEnd), rect(Margin, leadTop, leadW, leadH), image.Rect(wordsX, leadTop, wordsEnd, openTop))
 	f.Lead.Opening, f.Lead.OpeningLines = image.Rect(Margin, openTop, wordsEnd, divideEnd), openLines
@@ -218,22 +231,26 @@ func landscape() Geometry {
 			f.Rules = append(f.Rules, Rule{image.Pt(cardX, y-over), image.Pt(r, y-over), 2})
 		}
 	}
-	f.lines(&g, linesY)
+	f.lines(&g, linesY, linesN)
 	g.Front = f
 
 	s := Species{
-		Picture: rect(Margin, 164, half, 538), CreditY: 736,
+		Picture: rect(Margin, 164, half, 480), CreditY: 678,
 		Why:    Words{image.Pt(textX, 212), r - textX, 2},
-		Places: Words{image.Pt(Margin, 944), half, 2},
+		Places: Words{image.Pt(Margin, 886), half, 3},
 		Text:   image.Rect(textX, 296, r, 1470),
-		YearY:  1074, NotesY: 1372, BorrowedLines: 2, Year: Year{Bars: rect(Margin, 1098, half, 200)},
+		YearY:  1074, NotesY: 1372, BorrowedLines: 2, NoteLines: 4, Year: Year{Bars: rect(Margin, 1098, half, 200)},
 		WarnY: 1390, WarnLines: 2,
 	}
-	x := Margin
-	for _, w := range [speciesButtons]int{300, 290, 340} {
-		s.Buttons = append(s.Buttons, rect(x, buttonTop, w, buttonH))
+	x, back := Margin, g.Back()
+	button := func(w int) image.Rectangle {
+		at := rect(x, buttonTop, w, buttonH)
 		x += w + buttonGap
+		return at
 	}
+	s.Buttons = SpeciesButtons{Saw: button(310), Alike: button(285), Read: button(341), Where: rect(Margin+half-whereW, whereTop, whereW, buttonH)}
+	s.Buttons.AlikeAlone = s.Buttons.Alike
+	s.Buttons.Keep = rect(back.Min.X-keepGap-keepW, back.Min.Y, keepW, back.Dy())
 	g.Species = s
 
 	const askW, askRule, matchX, buttonsY, warnY = 960, 1030, 1060, 1290, 1446
@@ -243,12 +260,11 @@ func landscape() Geometry {
 		Rule:      Rule{image.Pt(askRule, BodyTop), image.Pt(askRule, warnY-Step), 2},
 		Buttons:   image.Rect(matchX, buttonsY, r, buttonsY+buttonH), WarnY: warnY, WarnLines: 1,
 	}
-	g.Months, g.Tiles = g.grid(domain.Year, 4), g.grid(len(domain.Groups), 4)
+	g.Months, g.Groups, g.Habitats = g.grid(domain.Year, 4), g.grid(len(domain.Groups), 4), g.grid(len(domain.Habitats), 4)
+	g.whereLandscape()
 	g.fields()
 	return g
 }
-
-const speciesButtons = 3
 
 // lead places the words beside the leading picture.
 func lead(tap, picture, words image.Rectangle) Lead {
@@ -263,7 +279,6 @@ var Portrait = portrait()
 
 func portrait() Geometry {
 	const (
-		tilesTop, tileH  = 330, 144
 		leadTop          = 650
 		leadW, leadH     = 750, 500
 		wordsX           = 814
@@ -272,17 +287,18 @@ func portrait() Geometry {
 		cardStep, cardW  = 520, 500
 		cardPicH         = 210
 		lineRule         = 1760
-		linesY           = 1822
+		linesY, linesN   = 1822, 4
 		pictureW         = 900
 		sideX            = 970
 		buttonH          = 84
-		buttonTop, below = 540, 94
+		tall, below      = 70, 78 // of a species' buttons
+		buttonTop        = 520
+		whereW, whereGap = 250, 10
 	)
 	g := base(surface.Portrait)
 	r := g.Right()
 	f := g.masthead()
-	f.TallTiles = true
-	f.tiles(&g, tilesTop, tileH)
+	f.tiles(&g, 3)
 	f.Rules = append(f.Rules, Rule{image.Pt(Margin, cardRule), image.Pt(r, cardRule), rule}, Rule{image.Pt(Margin, lineRule), image.Pt(r, lineRule), rule})
 	f.Lead = lead(image.Rect(Margin, leadTop, r, cardRule), rect(Margin, leadTop, leadW, leadH), image.Rect(wordsX, leadTop, r, cardRule-gap))
 	f.Lead.OpeningAfter, f.Lead.OpeningLines = true, 5
@@ -295,20 +311,21 @@ func portrait() Geometry {
 			Why: image.Pt(x, whyY), WhyRoom: cardW, WhyStep: Close, WhyLines: 3,
 		})
 	}
-	f.lines(&g, linesY)
+	f.lines(&g, linesY, linesN)
 	g.Front = f
 
 	s := Species{
 		Picture: rect(Margin, 164, pictureW, 566), CreditY: 764,
 		Why:    Words{image.Pt(sideX, 212), r - sideX, 3},
-		Places: Words{image.Pt(sideX, 404), r - sideX, 3},
-		Text:   image.Rect(Margin, 834, r, 1610),
-		YearY:  1656, NotesY: 1958, BorrowedLines: 1, Year: Year{Bars: rect(Margin, 1680, g.Room(), 194)},
+		Places: Words{image.Pt(sideX, 400), r - sideX, 3}, Beside: 340,
+		Text:  image.Rect(Margin, 834, r, 1610),
+		YearY: 1656, NotesY: 1958, BorrowedLines: 1, NoteLines: 3, Year: Year{Bars: rect(Margin, 1680, g.Room(), 194)},
 		WarnY: 1530, WarnLines: 2,
 	}
-	for i := range speciesButtons {
-		s.Buttons = append(s.Buttons, rect(sideX, buttonTop+i*below, r-sideX, buttonH))
-	}
+	row := func(i int) image.Rectangle { return rect(sideX, buttonTop+i*below, r-sideX, tall) }
+	s.Buttons = SpeciesButtons{Saw: row(0), Alike: row(1), AlikeAlone: row(1), Where: row(1), Read: row(2), Keep: row(3)}
+	s.Buttons.Where.Min.X = r - whereW
+	s.Buttons.Alike.Max.X = r - whereW - whereGap
 	g.Species = s
 
 	const buttonsY, warnY = 1810, 1956
@@ -317,7 +334,8 @@ func portrait() Geometry {
 		Matches: image.Rect(Margin, BodyTop, r, buttonsY-gap),
 		Buttons: image.Rect(Margin, buttonsY, r, buttonsY+buttonH), WarnY: warnY, WarnLines: 2,
 	}
-	g.Months, g.Tiles = g.grid(domain.Year, 2), g.grid(len(domain.Groups), 2)
+	g.Months, g.Groups, g.Habitats = g.grid(domain.Year, 2), g.grid(len(domain.Groups), 3), g.grid(len(domain.Habitats), 2)
+	g.wherePortrait()
 	g.fields()
 	return g
 }

@@ -14,24 +14,23 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-In scope for version 1: a front page for the month, eight groups of species, a page
-for each species, its year month by month, habitats, finding a species by name,
+In scope for version 1: a front page for the month, eleven groups of species, a page
+for each species, its year month by month, the countries it is recorded in, habitats,
+bookmarks, a species by chance, finding a species by name,
 narrowing down a sighting by what was seen, comparing species, a private journal
 written in by hand
 and the Wikipedia article of a species, as an application launched from AppLoad.
 
-Version 1 holds about five upright pages of each group, over 300 species, save reptiles
-and amphibians, which have few kinds. Building starts with 40 across all eight groups
-and grows in batches, each looked at on the tablet before the next.
+It holds about five upright pages of most groups, over 400 species. Reptiles and amphibians
+have few kinds; ferns, mosses and lichens have the 90 whose article, picture and records
+passed every rule here.
 
 Won't this time (later versions):
 
-- Maps of where a species lives.
+- Maps of the areas a species lives in: no free source makes that claim for all of them.
 - Other countries, separate packs of species and downloads of newer ones.
 - Conservation status, which differs by authority, place and year.
 - Pictures in the journal.
-- Bookmarks and a random species.
-- Ferns, mosses and lichens.
 
 Out of scope (decided, not deferred):
 
@@ -50,13 +49,17 @@ Out of scope (decided, not deferred):
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
 | Guide | The species, words, pictures and counts built into the application |
-| Group | One of eight: birds, mammals, reptiles and amphibians, invertebrates, flowers, trees and shrubs, fungi, seashore |
+| Group | One of eleven: birds, mammals, reptiles and amphibians, invertebrates, flowers, trees and shrubs, ferns, mosses, fungi, lichens, seashore |
 | Region | The United Kingdom, England, Scotland, Wales or Northern Ireland |
 | Record | One person's report of a species on a date, in GBIF |
 | Peers | The larger class of living things a species' records are measured against: a bird's are all birds |
 | Share | A species' records in a month divided by its peers' records in that month |
 | Season figure | A month's share divided by the average of the species' twelve monthly shares |
 | Peak month | A month whose season figure is at least 1.5 |
+| Country | A country or territory with its own two letters at GBIF |
+| Recorded in | GBIF holds at least one record from that country that passes DATA-007 |
+| Introduced | Kew's checklist says so for every area of that country that lists the plant |
+| Kept | Said of a species with a bookmark |
 | Highlight | A species worth looking for in the month shown (FR-004) |
 | Feature | Something seen, such as a size, a colour or a shape, recorded for a species with the sentence it comes from |
 | Sighting | One entry in the journal |
@@ -70,6 +73,9 @@ Out of scope (decided, not deferred):
 - GBIF, the Global Biodiversity Information Facility: <https://www.gbif.org>
 - Plant Atlas 2020, flowering and leafing months:
   <https://zenodo.org/records/11092846>
+- The World Checklist of Vascular Plants, Royal Botanic Gardens, Kew:
+  <https://doi.org/10.48580/d4nz>
+- Natural Earth, the outlines of the countries: <https://www.naturalearthdata.com>
 - CurioVault: REQUIREMENTS.md, whose front page and article reader this follows
 - InkEpoch: REQUIREMENTS.md, whose search by letters this follows
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
@@ -80,7 +86,12 @@ Out of scope (decided, not deferred):
   something circled; LAYOUT-PENS-MOCKUP.svg and PORTRAIT-PENS-MOCKUP.svg, the pens;
   LAYOUT-SIGHTING-MOCKUP.svg and PORTRAIT-SIGHTING-MOCKUP.svg, a sighting's boxes;
   LAYOUT-JOURNAL-MOCKUP.svg and PORTRAIT-JOURNAL-MOCKUP.svg, the journal with what was
-  written in them
+  written in them;
+  LAYOUT-WHERE-MOCKUP.svg and PORTRAIT-WHERE-MOCKUP.svg, where a species is recorded, with a
+  plant's and a fern's beside them; LAYOUT-BOOKMARKS-MOCKUP.svg and
+  PORTRAIT-BOOKMARKS-MOCKUP.svg, the bookmarks; LAYOUT-GROUPS-MOCKUP.svg and
+  PORTRAIT-GROUPS-MOCKUP.svg, the groups; the page, list and questions of the ferns, mosses
+  and lichens under their own names
 - reMarkable's descriptions of its notebooks: writing tools, selection tool, eraser with
   undo and redo, layers and templates, under <https://support.remarkable.com/s/>
 
@@ -158,20 +169,22 @@ month between two arrows and the region.
 Acceptance: inspection of the golden images; no two parts touch.
 
 **FR-003 Groups on the front page** (Must)
-WildFolio shall show the eight groups on the front page, each with its sign, its
-colour and its name; a tap on one opens its list (FR-014).
+WildFolio shall show the eleven groups on the front page, each with its sign, its
+colour and its name; a tap on one opens its list (FR-014). The twelfth tile is "Any
+species" (FR-083).
 Acceptance: a tap on Birds opens the list of birds.
 
 **FR-004 Highlights** (Must)
 WildFolio shall count a species as a highlight of a month in a region when either
 the Plant Atlas has it flowering in that month or the month is a peak month in
-which it has at least 20 records and its peers at least 1,000.
+which it has at least 20 records and its peers at least 1,000. The months of a fern's
+spores make no highlight.
 Acceptance: with the counts in 2.3, winter moth and waxwing are highlights of
 December; swallow is not; nor is smooth newt, whose peers have 512 records.
 
 **FR-005 Choosing what to show** (Must)
-WildFolio shall show eight highlights on the front page, one leading, three as cards
-and four as lines, taking one from every group that has one before a second from any.
+WildFolio shall show highlights on the front page, one leading, three as cards and the
+rest as lines, seven in all in landscape and eight in portrait, taking one from every group that has one before a second from any.
 The next highlight in the month's order leads on each day of the month.
 Acceptance: the same date gives the same page after a restart; no species leads
 twice in a month until every highlight has led.
@@ -180,7 +193,7 @@ twice in a month until every highlight has led.
 If a month in a region has fewer than eight highlights, then WildFolio shall fill
 the rest with species that have records there in that month, those with the highest
 season figures first.
-Acceptance: a guide with three highlights shows eight species.
+Acceptance: a guide with three highlights shows eight species in portrait.
 
 **FR-007 Why it is shown** (Must)
 WildFolio shall say beside each species on the front page why it is there: "In flower
@@ -238,7 +251,7 @@ WildFolio shall draw a species' year as twelve bars under the months' initials: 
 for a peak month, middling for a season figure of at least 0.5, low for a smaller
 one, a question mark where peers have fewer than 1,000 records in the United
 Kingdom. A plant the Plant Atlas covers also has a row for the months it flowers and
-one for those it is in leaf.
+one for those it is in leaf; for a fern the first is of its spores (FR-089).
 Acceptance: waxwing is tall in January, February, November and December.
 
 **FR-016 What the bars mean** (Must)
@@ -274,8 +287,8 @@ species' page whether Wi-Fi is needed or Wikipedia is busy.
 Acceptance: with the network off, the page stays and says Wi-Fi is needed.
 
 **FR-022 Not for eating** (Must)
-WildFolio shall say on the page of each flower, tree, shrub and fungus and on each
-Identify screen for those groups: "Never eat a wild plant or fungus on the strength
+WildFolio shall say on the page of each flower, tree, shrub, fern, moss, fungus and lichen
+and on each Identify screen for those groups: "Never eat a wild plant or fungus on the strength
 of this guide."
 Acceptance: inspection of the golden images; a test that no built-in sentence uses a
 word about eating these species.
@@ -535,6 +548,139 @@ Not offered: turning handwriting into typed text. The tablet's own notebooks use
 licensed recogniser; none was found that is free, works without a network and is
 written in Go. A notebook is not in the copy of FR-038.
 
+#### Where a species is recorded
+
+**FR-070 Where** (Must)
+When "Where" is tapped on a species' page, WildFolio shall show a map of the world with each
+country shaded by its number of records of that species, a closer map of Europe and a list of the
+countries.
+Acceptance: Waxwing shows 62 countries, Sweden first with 348,078 records.
+
+**FR-071 No record** (Must; the failure path of FR-070)
+If a species has no country with a record, then its page shall not show "Where".
+Acceptance: a test species with no counts has no such button and the others share its room.
+
+**FR-072 Steps of shade** (Must)
+WildFolio shall shade 1 to 9 records yellow, 10 to 999 orange and 1,000 or more red, leave the rest
+white and show the key on the same page, with 1 to 9 named "Few".
+Acceptance: Snowdrop in a country with 9 records is yellow; with 10 it is orange.
+
+**FR-073 Honest words** (Must)
+The page shall be headed "Where it is recorded" and shall say that these are records from 2005 to
+2025, not how many there are and that some may be strays or mistakes. No page shall say from these
+counts that a species lives in a country, is native to it or is absent from it.
+Acceptance: a test over the page's words for every species finds none of "lives", "native" and
+"absent".
+
+**FR-074 The list** (Must)
+WildFolio shall list every country with a record, most records first and by name where equal, with
+its shade and its number; the arrows turn its pages. A number of a million or more is given in
+millions to one place.
+Acceptance: every page of the list is laid out for every species with no word cut.
+
+**FR-075 Introduced** (Should)
+Where Kew's checklist calls a plant introduced in a listed country, WildFolio shall mark that
+country with a black diamond and give the diamond's meaning, the source and the number of such
+countries on the page.
+Acceptance: Snowdrop has thirteen; Sweden is one; Germany is not.
+
+**FR-076 Nothing said of introduction** (Must; the failure path of FR-075)
+If a species is not a vascular plant or Kew has no entry for it, then the page shall say nothing of
+introduction.
+Acceptance: Waxwing and Fir clubmoss have neither a diamond nor its key.
+
+**FR-077 Lands counted apart** (Must)
+WildFolio shall shade each land by its own count where GBIF counts it apart from the country that
+governs it, though the outlines join them. A land GBIF counts with another is shaded with it:
+Somaliland as Somalia, Northern Cyprus as Cyprus. The Siachen Glacier has no letters and stays
+white.
+Acceptance: a species recorded in France and not in French Guiana leaves French Guiana white.
+
+**FR-078 Lands with no outline** (Must; the failure path of FR-077)
+If a country with a record has no outline on the map, then it shall still stand in the list.
+Acceptance: the robin's list holds Gibraltar.
+
+#### Bookmarks
+
+**FR-079 Keep a species** (Must)
+When "Bookmark" is tapped on a species' page, WildFolio shall keep that species, save it and show the
+button as "Kept", white on black; a tap on "Kept" lets it go.
+Acceptance: a kept species is still kept after a restart.
+
+**FR-080 Not saved** (Must; the failure path of FR-079)
+If the bookmark cannot be saved, then WildFolio shall leave the button as it was and say so.
+Acceptance: with a state file that cannot be written, "Bookmark" stays and the words are shown.
+
+**FR-081 The list of bookmarks** (Must)
+When "Bookmarks" is tapped on the front page, WildFolio shall list the kept species, last kept
+first, each with its picture, sign, names and "Remove"; a tap on a row opens the species, whose Back
+returns to the list. When none is kept the list shall say so and how to keep one.
+Acceptance: keeping Waxwing then Hart's-tongue fern lists the fern first; removing both shows the
+empty page.
+
+**FR-082 A bookmark whose species is gone** (Must; the failure path of FR-081)
+If a kept key is not in the guide, then WildFolio shall leave it out of the list, log it and keep the
+others.
+Acceptance: a state file with a key of no species lists the rest.
+
+#### Any species
+
+**FR-083 Any species** (Must)
+When "Any species" is tapped, WildFolio shall open the page of a species chosen at random from the
+whole guide, never the one opened that way last and none twice until every one has come. Back
+returns to the front page.
+Acceptance: with an order given from outside, 415 taps open 415 different species.
+
+**FR-084 No chance to be had** (Must; the failure path of FR-083)
+If no random number can be had, then WildFolio shall open the next species in the guide's order.
+Acceptance: with a source that fails, two taps open two species.
+
+#### Ferns, mosses and lichens
+
+**FR-085 Three more groups** (Must)
+WildFolio shall hold the groups Ferns (with horsetails and clubmosses), Mosses (with liverworts) and
+Lichens, each with a sign, a list, habitats, a year, comparing, narrowing down and the journal as the
+other groups have. The groups stand in one order everywhere: Birds, Mammals, Frogs and snakes,
+Invertebrates, Flowers, Trees and shrubs, Ferns, Mosses, Fungi, Lichens, Seashore.
+Acceptance: 30 ferns, 34 mosses and 26 lichens are listed; each opens.
+
+**FR-086 First questions** (Must)
+WildFolio shall ask first of a fern its frond (undivided, once divided, feathery, stems only), of a
+moss how it grows (cushion or tuft, mat, flat lobes) and of a lichen its form (leafy, shrubby, crust,
+cups).
+Acceptance: "Feathery" with "Woodland" lists Soft shield fern among the possible matches.
+
+**FR-087 A feature the source does not tell** (Must; the failure path of FR-086)
+If a species' article does not tell the answer, then WildFolio shall say it is not recorded and shall
+not leave the species out for it.
+Acceptance: "Leafy" with "Yellow" lists Monk's-hood lichen with "Form not recorded".
+
+**FR-088 Never eat** (Must)
+The page and the narrowing down of a fern, a moss or a lichen shall carry the warning that fungi and
+flowers carry. No word about eating, medicine or tea shall stand in their text.
+Acceptance: the app's check for such words passes over all 90; each page has the warning.
+
+**FR-089 The months of a fern** (Must)
+WildFolio shall show the months the Plant Atlas gives for a fern's spores in a row named "Spores" and
+never call them flowering.
+Acceptance: Common polypody nowhere says "In flower".
+
+**FR-090 A fern with no such months** (Must; the failure path of FR-089)
+If the Plant Atlas gives a fern no spore months or no leaf months, then that row shall not be shown.
+Acceptance: a horsetail with leaf months alone has the rows "Records" and "Leaf".
+
+**FR-091 What the year is measured against** (Should)
+Beneath the year of a fern, a moss or a lichen WildFolio shall say "Beside all ferns recorded in the
+same month", with the name of the group.
+Acceptance: inspection of the golden images.
+
+**FR-092 A country alone** (Could)
+When a country is tapped on a map, WildFolio shall name it with its number of records in place of
+the number of countries and draw a thick line round its largest piece. A tap at sea finds a
+country with records close by.
+Acceptance: France names itself with its number; Brazil, with none, says "none"; the open sea
+changes nothing.
+
 #### Moving about and turning
 
 **FR-040 Foot of the page** (Must)
@@ -577,7 +723,8 @@ new layout.
 | NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader or the journal | A test of the request; review of every request |
 | NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is; a log line never holds a place, a note or the points of a stroke | The shared runtime's test; a test of the journal's messages |
 
-Not claimed: that a species is or is not near the reader, how many there are or that a
+Not claimed: that a species is or is not near the reader or lives in a country it is
+recorded in, how many there are or that a
 possible match is right. Records show where and when people looked. The guide holds a
 small part of the species living in the United Kingdom and About says so.
 
@@ -590,7 +737,7 @@ On the tablet:
 
 On the maintainer's computer, by the packing command:
 
-- GBIF's species match and occurrence search.
+- GBIF's species match and occurrence search; Kew's checklist through GBIF.
 - The Plant Atlas file, checked by its SHA-256.
 - Wikipedia and Wikimedia Commons.
 
@@ -615,9 +762,20 @@ On the maintainer's computer, by the packing command:
 - **DATA-006 Credits:** the packing command shall write in SOURCES.md, for each
   picture, its maker and links to its Wikimedia Commons file and to its licence. The
   file's name can say where the picture was taken, so it stays out of the app.
+- **DATA-007 Records by country:** the packing command shall count records under CC0 or CC BY 4.0,
+  from 2005 to 2025, present, neither fossil nor a living collection, with no known fault of position,
+  by country alone. Records of an unknown country are left out.
+- **DATA-008 Refused:** if a count cannot be had for a species, then the command shall name it and
+  write no file.
+- **DATA-009 Introduced:** the command shall mark a country only when every area of Kew's checklist
+  within it that lists the plant says introduced. Doubtful entries are left out.
+- **DATA-010 Country names:** each code shall have one name; if two outlines share a code, then the
+  larger gives the name. Acceptance: AU is Australia.
+- **DATA-011 Areas to countries:** the table from Kew's areas to countries shall be the app's own,
+  since none with a licence was found.
 - **Notebooks:** a file for each sighting beside the journal, holding its pages, layers
   and strokes, each stroke with its pen, its colour and its points, each point with its width.
-- **State kept on the tablet:** the region, the journal, its notebooks and articles read. They stay
+- **State kept on the tablet:** the region, the bookmarks, the journal, its notebooks and articles read. They stay
   until the reader removes them; there is no storage limit.
 
 ## 4. Other requirements
@@ -626,7 +784,8 @@ On the maintainer's computer, by the packing command:
 
 The app's own code is GPL-3.0. The built-in guide carries its sources' licences:
 Wikipedia's words are CC BY-SA 4.0; each picture has its own licence, shown with it;
-the Plant Atlas is CC BY 4.0; GBIF's counts are drawn from records under CC0 and CC
+the Plant Atlas and Kew's checklist are CC BY 4.0; the outlines of the countries are in the
+public domain; GBIF's counts are drawn from records under CC0 and CC
 BY, credited by the datasets that gave most. About and Licence say which is which;
 NOTICE.md says what the GPL covers here.
 Decision: words and pictures are built in, unlike in CurioVault and InkEpoch,
@@ -642,7 +801,10 @@ A personal reader; FMEA is disproportionate. Two risks shape the rules above:
 
 - **A wrong name believed.** Someone eats or handles something on the strength of the
   guide. FR-022, FR-026 and the lack of any word about eating answer it.
-- **A rare species disturbed.** NFR-PLACE-001 answers it: the guide knows no places.
+- **A rare species disturbed.** NFR-PLACE-001 answers it: the guide knows no place finer than
+  a nation.
+- **A record taken for a home.** A stray, a garden plant or a mistake is counted like any
+  other record. FR-073 answers it: the page says so and claims nothing more.
 
 ## Appendix A: Where this differs from the original plan
 
@@ -653,6 +815,34 @@ A personal reader; FMEA is disproportionate. Two risks shape the rules above:
 | GBIF bulk downloads | GBIF's own monthly counts | One small request a species; no record is ever held |
 | Raw counts by month | Shares of the peers' records | People record far more in some months: see 2.3 |
 | Packs with checksums, signatures and rollback | The guide built into the app | One guide that comes with its app needs none of it |
-| Maps of distribution | Later | See 1.3 |
+| Maps of distribution | Countries shaded by their number of records | A count is free to use and says only what was recorded (FR-073) |
 | iNaturalist, NBN Atlas and eBird | Not used | Not needed for these counts; many of their records may not be reused |
 | Nature's Calendar for natural events | Plant Atlas 2020 for flowering and leaf | Its licence allows reuse |
+
+## Appendix B: What proves the rules of the maps, the bookmarks and the three groups
+
+The tests of the other rules name them in their comments.
+
+| Rule | Test |
+|---|---|
+| FR-070 | `tests/fit` (`TestWhereOverTheGuide`), `internal/ui/paint` (`TestTheMapsAreShaded`) |
+| FR-071 | `internal/ui/paint` (`TestTheButtonsOfASpecies`) |
+| FR-072 | `internal/ui/theme` (`TestTheShadesOfTheMaps`), `internal/ui/paint` (`TestTheMapsAreShaded`) |
+| FR-073 | `tests/fit` (`TestThePagesOfWhereClaimNothing`) |
+| FR-074 | `internal/ui/paint` (`TestTheListOfCountriesTurns`), `tests/fit` (`TestEveryPageOfWhereFits`) |
+| FR-075, FR-076 | `tests/fit` (`TestWhereOverTheGuide`), `internal/infrastructure/guide` (`TestWhereTheSpeciesAre`) |
+| FR-077, FR-078 | `tests/fit` (`TestLandsCountedApart`); the shared module's `infrastructure/countries` |
+| FR-079 | `internal/application` (`TestKeepingABookmark`) |
+| FR-080 | `internal/application` (`TestABookmarkThatCannotBeSaved`), `internal/ui/app` (`TestBookmarks`) |
+| FR-081 | `internal/ui/app` (`TestBookmarks`), `internal/ui/paint` (`TestThePageOfBookmarks`) |
+| FR-082 | `internal/application` (`TestTheBookmarksOfAnotherGuide`) |
+| FR-083 | `tests/fit` (`TestAnySpeciesOpensThemAll`), `internal/domain` (`TestASpeciesByChance`), `internal/ui/app` (`TestAnySpecies`) |
+| FR-084 | `internal/application` (`TestAnySpecies`) |
+| FR-085 to FR-087 | `tests/fit` (`TestTheThreeGroups`) |
+| FR-088 | `tests/fit` (`TestTheThreeGroups`), `internal/infrastructure/guide` (`TestEverySpeciesIsWhole`) |
+| FR-089, FR-090 | `tests/fit` (`TestTheThreeGroups`), `internal/ui/paint` (`TestTheRowsOfAPlantsYear`) |
+| FR-091 | `internal/application` (`TestWhatAYearIsBeside`) |
+| FR-092 | `internal/application` (`TestACountryTapped`), `internal/ui/paint` (`TestACountryPickedIsMarked`) |
+| DATA-007, DATA-008 | `internal/infrastructure/sources` (`TestTheRecordsOfEachCountry`, `TestWhereASpeciesIs`) |
+| DATA-009 | `internal/infrastructure/sources` (`TestWhereAPlantIsIntroduced`) |
+| DATA-010, DATA-011 | `internal/infrastructure/sources` (`TestTheListOfCountries`) |

@@ -1,6 +1,6 @@
-// Package guide holds the guide built into the app: its words and counts in
-// one file and each species' picture in one of its own. The packing command
-// writes them through Write.
+// Package guide holds the guide built into the app: its words and counts by
+// month in one file, its counts by country in another and each species' picture
+// in one of its own. The packing command writes them through Write.
 package guide
 
 import (
@@ -26,6 +26,7 @@ var data embed.FS
 const (
 	folder  = "data"
 	words   = "guide.json"
+	lands   = "where.txt"
 	picture = "%d.jpg"
 )
 
@@ -44,10 +45,14 @@ func Load() (*domain.Guide, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrBroken, err)
 	}
-	return read(raw)
+	where, err := data.ReadFile(path.Join(folder, lands))
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrBroken, err)
+	}
+	return read(raw, where)
 }
 
-func read(raw []byte) (*domain.Guide, error) {
+func read(raw, where []byte) (*domain.Guide, error) {
 	var f file
 	if err := json.Unmarshal(raw, &f); err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrBroken, err)
@@ -59,6 +64,9 @@ func read(raw []byte) (*domain.Guide, error) {
 	}
 	g := domain.NewGuide(f.Species, f.Peers)
 	g.Datasets = f.Datasets
+	if err := readWhere(string(where), g); err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrBroken, err)
+	}
 	return g, nil
 }
 
@@ -92,6 +100,9 @@ func Write(into string, g *domain.Guide, pictures map[int][]byte) error {
 		if err := atomic.Write(filepath.Join(into, folder, fmt.Sprintf(picture, key)), body); err != nil {
 			return err
 		}
+	}
+	if err := atomic.Write(filepath.Join(into, folder, lands), []byte(writtenWhere(g))); err != nil {
+		return err
 	}
 	return atomic.Write(filepath.Join(into, folder, words), append(raw, '\n'))
 }

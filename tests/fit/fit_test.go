@@ -42,7 +42,7 @@ func TestEveryPageOfTheGuideFits(t *testing.T) {
 				noPicture := func(int) (image.Image, error) { return nil, errors.New("not drawn here") }
 				d := application.Open(g, application.Ports{
 					State: &testkit.Kept[application.State]{Value: application.State{Region: domain.Region(r)}}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{},
-					Now: func() time.Time { return time.Date(2026, time.December, 22, 0, 0, 0, 0, time.UTC) }, Log: log,
+					Now: now, Log: log,
 				})
 				everyPage(t, d, paint.New(geo, fonts, screens.About{Title: "WildFolio"}, paint.NewAlbum(noPicture, log)))
 			})
@@ -50,23 +50,29 @@ func TestEveryPageOfTheGuideFits(t *testing.T) {
 	}
 }
 
-func everyPage(t *testing.T, d *application.Desk, p *paint.Painter) {
-	geo := p.Geometry()
-	check := func(what string, drawn paint.Drawn) {
-		for _, words := range drawn.Cut {
-			t.Errorf("%s cuts %q", what, words)
+func now() time.Time { return time.Date(2026, time.December, 22, 0, 0, 0, 0, time.UTC) }
+
+// check fails when a page cuts any words or has two places to tap over each
+// other or one off the frame.
+func check(t *testing.T, what string, drawn paint.Drawn) {
+	for _, words := range drawn.Cut {
+		t.Errorf("%s cuts %q", what, words)
+	}
+	for i, s := range drawn.Spots {
+		if !s.Box.In(drawn.Frame.Bounds()) {
+			t.Errorf("%s has a place to tap at %v, off the frame", what, s.Box)
 		}
-		for i, s := range drawn.Spots {
-			if !s.Box.In(drawn.Frame.Bounds()) {
-				t.Errorf("%s has a place to tap at %v, off the frame", what, s.Box)
-			}
-			for _, o := range drawn.Spots[:i] {
-				if s.Box.Overlaps(o.Box) {
-					t.Errorf("%s has two places to tap over each other: %+v and %+v", what, s, o)
-				}
+		for _, o := range drawn.Spots[:i] {
+			if s.Box.Overlaps(o.Box) {
+				t.Errorf("%s has two places to tap over each other: %+v and %+v", what, s, o)
 			}
 		}
 	}
+}
+
+func everyPage(t *testing.T, d *application.Desk, p *paint.Painter) {
+	geo := p.Geometry()
+	check := func(what string, drawn paint.Drawn) { check(t, what, drawn) }
 	for m := range domain.Month(domain.Year) {
 		check("the front page of "+application.MonthName(m), p.Front(d.Front(m)))
 	}

@@ -54,7 +54,7 @@ func painterIn(t *testing.T, g layout.Geometry, album *Album) *Painter {
 
 func desk() *application.Desk {
 	return application.Open(testkit.Guide(), application.Ports{
-		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Copier: &testkit.Table{}, Log: &commonkit.Log{},
+		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Copier: &testkit.Table{}, Log: &commonkit.Log{}, Outlines: testkit.Outlines(),
 		Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) },
 	})
 }

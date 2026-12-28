@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"remarkablepro-common/infrastructure/countries"
 	"remarkablepro-common/infrastructure/qtfb"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
@@ -33,17 +34,27 @@ func BenchmarkScreens(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
+	outlines, err := countries.Load()
+	if err != nil {
+		b.Fatal(err)
+	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
 	d := application.Open(g, application.Ports{
-		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Now: time.Now, Log: &commonkit.Log{},
+		State: &testkit.Kept[application.State]{}, Journal: &testkit.Kept[[]domain.Sighting]{}, Notebooks: &testkit.Notebooks{}, Now: time.Now, Log: &commonkit.Log{}, Outlines: outlines.Apart(),
 	})
-	first := g.In(domain.Birds)[0]
+	first, fern := g.In(domain.Birds)[0], g.In(domain.Ferns)[0]
+	for i := range layout.Portrait.Rows {
+		d.Bookmark(i)
+	}
 	screensOf := map[string]func(p *paint.Painter) paint.Drawn{
-		"front":    func(p *paint.Painter) paint.Drawn { return p.Front(d.Front(d.ThisMonth())) },
-		"year":     func(p *paint.Painter) paint.Drawn { return p.Year(application.YearTitle, d.Year(), d.ThisMonth()) },
-		"species":  func(p *paint.Painter) paint.Drawn { return p.Species(d.Page(first), "") },
-		"habitats": func(p *paint.Painter) paint.Drawn { return p.Habitats(application.HabitatsTitle, d.Places()) },
+		"front":     func(p *paint.Painter) paint.Drawn { return p.Front(d.Front(d.ThisMonth())) },
+		"year":      func(p *paint.Painter) paint.Drawn { return p.Year(application.YearTitle, d.Year(), d.ThisMonth()) },
+		"species":   func(p *paint.Painter) paint.Drawn { return p.Species(d.Page(first), "") },
+		"fern":      func(p *paint.Painter) paint.Drawn { return p.Species(d.Page(fern), "") },
+		"where":     func(p *paint.Painter) paint.Drawn { return p.Where(d.Where(first), 0, "") },
+		"bookmarks": func(p *paint.Painter) paint.Drawn { return p.Bookmarks(d.Bookmarks(), 0, "") },
+		"habitats":  func(p *paint.Painter) paint.Drawn { return p.Habitats(application.HabitatsTitle, d.Places()) },
 		"list": func(p *paint.Painter) paint.Drawn {
 			return p.List(application.GroupName(domain.Birds), domain.Birds, d.Group(domain.Birds), 0, screens.NoControl)
 		},
@@ -77,5 +88,10 @@ func BenchmarkLoad(b *testing.B) {
 		if _, err := canvas.NewFonts(); err != nil {
 			b.Fatal(err)
 		}
+		outlines, err := countries.Load()
+		if err != nil {
+			b.Fatal(err)
+		}
+		outlines.Apart()
 	}
 }

@@ -85,10 +85,11 @@ type Geometry struct {
 	Front    Front
 	Species  Species
 	Identify Identify
+	Where    Where
 
-	// Months are the cells of the year; Tiles those of a group or a habitat
-	// to choose.
-	Months, Tiles []image.Rectangle
+	// Months are the cells of the year; Groups and Habitats those to choose
+	// from.
+	Months, Groups, Habitats []image.Rectangle
 	// Rows are a list's; Found the search's over its Keys.
 	Rows, Found []image.Rectangle
 	Typed       image.Rectangle
@@ -268,12 +269,12 @@ func (g *Geometry) fields() {
 }
 
 // Year is where a species' year is drawn: its bars in Bars, months' initials
-// under them. Bloom and Leaf are the rows of a plant, whose labels take
-// PlantLabel at the left; none for a species that is not one.
+// under them. Rows are those of a plant, whose labels take PlantLabel at the
+// left; none for a species that is not one.
 type Year struct {
-	Bars        image.Rectangle
-	Bloom, Leaf image.Rectangle
-	Label       int // the x of the labels
+	Bars  image.Rectangle
+	Rows  []image.Rectangle
+	Label int // the x of the labels
 }
 
 const (
@@ -286,15 +287,16 @@ const (
 	plantRowDrop = 54
 )
 
-// Plant is y with room for a plant's two rows beneath and labels beside it.
-func (y Year) Plant() Year {
+// Plant is y with room for a plant's rows beneath and labels beside it.
+func (y Year) Plant(rows int) Year {
 	r := y.Bars
-	r.Max.Y -= plantRowDrop + plantRowStep + plantRow - InitialDrop
+	r.Max.Y -= plantRowDrop + (rows-1)*plantRowStep + plantRow - InitialDrop
 	y.Label = r.Min.X
 	r.Min.X += PlantLabel
 	y.Bars = r
-	y.Bloom = rect(r.Min.X, r.Max.Y+plantRowDrop, r.Dx(), plantRow)
-	y.Leaf = y.Bloom.Add(image.Pt(0, plantRowStep))
+	for i := range rows {
+		y.Rows = append(y.Rows, rect(r.Min.X, r.Max.Y+plantRowDrop+i*plantRowStep, r.Dx(), plantRow))
+	}
 	return y
 }
 

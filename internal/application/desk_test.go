@@ -23,17 +23,18 @@ type kit struct {
 	books   *testkit.Notebooks
 	table   *testkit.Table
 	log     *commonkit.Log
+	pick    func(int) (int, error)
 }
 
 func (k *kit) open() {
 	k.Desk = Open(testkit.Guide(), Ports{
-		State: k.state, Journal: k.journal, Notebooks: k.books, Copier: k.table, Log: k.log,
+		State: k.state, Pick: k.pick, Outlines: testkit.Outlines(), Journal: k.journal, Notebooks: k.books, Copier: k.table, Log: k.log,
 		Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) },
 	})
 }
 
 func newKit() *kit {
-	k := &kit{state: &testkit.Kept[State]{}, journal: &testkit.Kept[[]domain.Sighting]{}, books: &testkit.Notebooks{}, table: &testkit.Table{}, log: &commonkit.Log{}}
+	k := &kit{state: &testkit.Kept[State]{}, journal: &testkit.Kept[[]domain.Sighting]{}, books: &testkit.Notebooks{}, table: &testkit.Table{}, log: &commonkit.Log{}, pick: func(int) (int, error) { return 0, nil }}
 	k.open()
 	return k
 }
@@ -91,8 +92,8 @@ func TestWhyASpeciesIsShown(t *testing.T) {
 	if got, want := spells(testkit.May, testkit.August, testkit.September), (Said{"Most recorded in May and August to September", "Most recorded May and Aug to Sep", "May and Aug to Sep"}); got != want {
 		t.Errorf("two spells are %+v", got)
 	}
-	if got := spells(testkit.April, testkit.July, testkit.September).Short; got != "Most recorded at times, Apr to Sep" {
-		t.Errorf("three spells are %q", got)
+	if got := spells(testkit.April, testkit.July, testkit.September); got.Short != "Most recorded at times, Apr to Sep" || got.Least != "Most recorded at times" {
+		t.Errorf("three spells are %+v", got)
 	}
 	if got := when(apart); got.Full != "in February to April and December" || got.Short != "in Feb to Apr and Dec" {
 		t.Errorf("months apart say %+v", got)

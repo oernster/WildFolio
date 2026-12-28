@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"log"
 
+	"remarkablepro-common/infrastructure/countries"
 	"remarkablepro-common/infrastructure/pngfile"
 	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/screens"
@@ -31,5 +32,9 @@ func draw() ([]shots.Shot, error) {
 	if err != nil {
 		return nil, err
 	}
-	return shot.Draw(g, guide.Picture, about, log.Default())
+	outlines, err := countries.Load()
+	if err != nil {
+		return nil, err
+	}
+	return shot.Draw(g, outlines.Apart(), guide.Picture, about, log.Default())
 }

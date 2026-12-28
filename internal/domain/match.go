@@ -30,7 +30,10 @@ var first = map[Group]Question{
 	Invertebrates: {Key: "kind", Choices: []string{"butterfly or moth", "beetle", "bee or wasp", "spider"}},
 	Flowers:       {Key: "flower", Choices: []string{"bell or tube", "open petals"}},
 	Trees:         {Key: "leaves", Choices: []string{"spiny", "lobed", "toothed", "plain edged"}},
+	Ferns:         {Key: "frond", Choices: []string{"undivided", "once divided", "feathery", "stems only"}},
+	Mosses:        {Key: "growth", Choices: []string{"cushion or tuft", "mat", "flat lobes"}},
 	Fungi:         {Key: "shape", Choices: []string{"cap on a stem", "cup or ear", "bracket", "ball"}},
+	Lichens:       {Key: "form", Choices: []string{"leafy", "shrubby", "crust", "cups"}},
 	Seashore:      {Key: "body", Choices: []string{"shell", "legs and claws", "arms", "tentacles"}},
 }
 

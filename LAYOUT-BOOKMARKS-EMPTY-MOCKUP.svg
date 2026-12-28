@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1620" viewBox="0 0 2160 1620">
+<!-- Drawn to REQUIREMENTS-DRAFT.md. -->
+<rect width="2160" height="1620" fill="#fff"/>
+<text x="40" y="98" font-size="68" text-anchor="start" fill="#000000" style="font-family:'DejaVu Serif';font-weight:bold">Bookmarks</text>
+<path d="M40 143L2120 143" stroke="#000000" stroke-width="3" fill="none"/>
+<text x="40" y="260" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">No species are kept yet.</text>
+<text x="40" y="322" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Tap Bookmark on the page of a species to keep it here.</text>
+<rect x="43" y="1369" width="254" height="104" rx="16" fill="#fff" stroke="#000" stroke-width="6"/>
+<text x="170" y="1442" font-size="64" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Back</text>
+<path d="M0 1494L2160 1494" stroke="#000000" stroke-width="3" fill="none"/>
+<g transform="translate(68 1545)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 0L0 -26L26 0V26H9V8H-9V26H-26Z" fill="none"/></g>
+<text x="112" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Home</text>
+<g transform="translate(483.273 1545)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4" cy="-6" r="21"/><path d="M11 9L28 26"/></g>
+<text x="527.273" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Find</text>
+<g transform="translate(854.484 1545)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="26"/><path d="M-9 -7C-9 -20 10 -20 10 -7C10 2 0 2 0 9M0 16V18"/></g>
+<text x="898.484" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Identify</text>
+<g transform="translate(1311.74 1545)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 24L-8 -14L4 8L12 -4L28 24Z"/><circle cx="16" cy="-18" r="7"/></g>
+<text x="1355.74" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Habitats</text>
+<g transform="translate(1790.02 1545)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 -26H20V26H-20ZM-10 -12H10M-10 0H10M-10 12H4"/></g>
+<text x="1834.02" y="1563" font-size="52" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Journal</text>
+<rect x="2056" y="1514" width="64" height="8" fill="#000000"/>
+<rect x="2056" y="1534" width="64" height="8" fill="#000000"/>
+<rect x="2056" y="1554" width="64" height="8" fill="#000000"/>
+<text x="40" y="1604" font-size="30" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Kept on this tablet alone.</text>
+</svg>

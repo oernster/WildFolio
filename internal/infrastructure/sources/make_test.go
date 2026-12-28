@@ -30,12 +30,16 @@ import (
 // gbif is a pretend GBIF, keeping what it was asked for.
 type gbif struct {
 	match, month string
-	mu           sync.Mutex
-	asked        []url.Values
+	// countries are the counts by country; related and areas Kew's entry and
+	// where it says the plant is.
+	countries, related, areas string
+	mu                        sync.Mutex
+	asked                     []url.Values
 }
 
 func newGBIF() *gbif {
-	return &gbif{match: `{"usageKey":7,"status":"ACCEPTED","matchType":"EXACT","rank":"SPECIES"}`, month: `{"name":"12","count":30}`}
+	return &gbif{match: `{"usageKey":7,"status":"ACCEPTED","matchType":"EXACT","rank":"SPECIES"}`, month: `{"name":"12","count":30}`,
+		countries: `{"name":"GB","count":30},{"name":"ZZ","count":4}`, related: `[]`, areas: `[]`}
 }
 
 func (g *gbif) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -49,6 +53,12 @@ func (g *gbif) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprint(w, g.match)
 	case strings.Contains(r.URL.Path, "/dataset/"):
 		fmt.Fprint(w, `{"title":"Counted `+r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]+`"}`)
+	case strings.HasSuffix(r.URL.Path, "/related"):
+		fmt.Fprint(w, `{"results":`+g.related+`}`)
+	case strings.HasSuffix(r.URL.Path, "/distributions"):
+		fmt.Fprint(w, `{"endOfRecords":true,"results":`+g.areas+`}`)
+	case q.Get("facet") == "country":
+		fmt.Fprint(w, `{"facets":[{"counts":[`+g.countries+`]}]}`)
 	case q.Get("facet") == "datasetKey":
 		fmt.Fprint(w, `{"facets":[{"counts":[{"name":"one","count":9},{"name":"two","count":1}]}]}`)
 	default:
@@ -116,7 +126,7 @@ func maker(t *testing.T, g *gbif) (Maker, *wiki) {
 	w.Name = "European robin"
 	w.Parts = []article.Part{{Text: "It is small. It lives in gardens and woods."}, {Text: "It is red: and brown."}}
 	w.Main = article.Picture{Name: "A.jpg", Link: "https://example.com/a.jpg", Author: "Someone", Licence: "CC BY 4.0"}
-	return Maker{GBIF: g.serve(t), Articles: w, Pictures: freepicture.Maker{Images: w, Room: PictureRoom, Within: wide, Quality: PictureQuality}, Plants: map[string]PlantMonths{"Erithacus rubecula": {Leaf: domain.Span(1, 2)}}}, w
+	return Maker{Countries: named, GBIF: g.serve(t), Articles: w, Pictures: freepicture.Maker{Images: w, Room: PictureRoom, Within: wide, Quality: PictureQuality}, Plants: map[string]PlantMonths{"Erithacus rubecula": {Leaf: domain.Span(1, 2)}}}, w
 }
 
 // GBIF refuses to be asked about too many species at once; what it says of each
@@ -172,6 +182,7 @@ func TestWhatStopsASpecies(t *testing.T) {
 		"a likely name":      {func(g *gbif, _ *wiki, _ *Entry) { g.match = strings.Replace(g.match, "EXACT", "FUZZY", 1) }, ErrName},
 		"another article":    {func(_ *gbif, w *wiki, _ *Entry) { w.Name = "Robin" }, wikipedia.ErrSentence},
 		"a changed sentence": {func(_ *gbif, w *wiki, _ *Entry) { w.Parts[1].Text = "It is red and brown." }, wikipedia.ErrSentence},
+		"no such country":    {func(g *gbif, _ *wiki, _ *Entry) { g.countries = `{"name":"QQ","count":1}` }, ErrCountry},
 		"no maker":           {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Author = "" }, freepicture.ErrPicture},
 		"a closed licence":   {func(_ *gbif, w *wiki, _ *Entry) { w.Main.Licence = "CC BY-NC 4.0" }, freepicture.ErrPicture},
 		"no picture":         {func(_ *gbif, w *wiki, _ *Entry) { w.err = errors.New("gone") }, freepicture.ErrPicture},
@@ -187,7 +198,7 @@ func TestWhatStopsASpecies(t *testing.T) {
 			t.Errorf("%s: %v, want %v", name, err, c.want)
 		}
 	}
-	for _, s := range []string{"It is steady and beating.", "Its tea-coloured cap", "used in jam"} {
+	for _, s := range []string{"It is steady and beating.", "Its tea-coloured cap", "used in jam", "a medicinal moss", "an old remedy"} {
 		if TellsOfEating(s) != !strings.Contains(s, "steady") {
 			t.Errorf("%q is misread", s)
 		}
@@ -200,17 +211,17 @@ func TestTheGuideIsMade(t *testing.T) {
 	t.Parallel()
 	m, _ := maker(t, newGBIF())
 	robin := entry(t)
-	g, pictures, files, err := m.Guide(t.Context(), []Entry{robin}, nil)
+	g, pictures, files, err := m.Guide(t.Context(), Lists{Entries: []Entry{robin}, Countries: named})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, ok := g.ByKey(robin.Key); !ok || len(pictures) != 1 || len(pictures[robin.Key]) == 0 || files[robin.Key] != "A.jpg" || len(g.Datasets) != 2 {
+	if _, ok := g.ByKey(robin.Key); !ok || len(pictures) != 1 || len(pictures[robin.Key]) == 0 || files[robin.Key] != "A.jpg" || len(g.Datasets) != 2 || g.Countries["FR"] != "France" {
 		t.Errorf("made %+v with %d pictures", g, len(pictures))
 	}
 	wrong, other := robin, robin
 	wrong.Key, wrong.Name = 8, "Wrong"
 	other.Key, other.Name = 9, "Other"
-	_, _, _, err = m.Guide(t.Context(), []Entry{wrong, robin, other}, nil)
+	_, _, _, err = m.Guide(t.Context(), Lists{Entries: []Entry{wrong, robin, other}})
 	if !errors.Is(err, ErrName) || !strings.Contains(err.Error(), "Wrong: ") || !strings.Contains(err.Error(), "Other: ") {
 		t.Errorf("two wrong entries say %v", err)
 	}

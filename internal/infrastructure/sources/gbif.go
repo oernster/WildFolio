@@ -106,6 +106,11 @@ func (g GBIF) facet(ctx context.Context, name string, most int, nation string, k
 	if nation != "" {
 		query.Set("gadmGid", nation)
 	}
+	return g.counts(ctx, query)
+}
+
+// counts is what a search counts by its facet.
+func (g GBIF) counts(ctx context.Context, query url.Values) ([]counted, error) {
 	var got struct{ Facets []struct{ Counts []counted } }
 	if err := g.ask(ctx, "/occurrence/search", query, &got); err != nil || len(got.Facets) == 0 {
 		return nil, err

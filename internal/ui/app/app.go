@@ -9,6 +9,7 @@ import (
 	"image"
 	"time"
 
+	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/ink"
@@ -36,6 +37,10 @@ type Painter interface {
 	Front(f application.Front) paint.Drawn
 	Year(title string, months [domain.Year]application.MonthNames, from domain.Month) paint.Drawn
 	Species(p application.Page, says string) paint.Drawn
+	Where(w application.Where, page int, picked string) paint.Drawn
+	// OnMap is a map of that page and the pixel on it a tap on the frame is at.
+	OnMap(w application.Where, which int, at image.Point) (atlas.MapChart, image.Point)
+	Bookmarks(items []application.Item, page int, note string) paint.Drawn
 	List(title string, group domain.Group, items []application.Item, page, marked int) paint.Drawn
 	Find(title, typed string, items []application.Item, none string, page, marked int) paint.Drawn
 	Groups(title string) paint.Drawn
@@ -89,6 +94,8 @@ const (
 	onFront kind = iota
 	onYear
 	onSpecies
+	onWhere
+	onBookmarks
 	onGroup
 	onHabitat
 	onFind
@@ -112,6 +119,8 @@ type view struct {
 	at    int
 	month domain.Month
 	typed string
+	// picked is the country tapped on the maps; empty for none.
+	picked string
 
 	chosen  []domain.Choice
 	marked  []int
@@ -220,6 +229,10 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			says = a.fetcher.Says(pg.Article)
 		}
 		return p.Species(pg, says)
+	case onWhere:
+		return p.Where(desk.Where(v.at), v.page, v.picked)
+	case onBookmarks:
+		return p.Bookmarks(desk.Bookmarks(), v.page, v.note)
 	case onGroup:
 		g := domain.Groups[v.at]
 		return p.List(application.GroupName(g), g, desk.Group(g), v.page, screens.NoControl)

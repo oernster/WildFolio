@@ -1,0 +1,403 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# See fungi.txt for how a species is written.
+
+Bank haircap
+  scientific: Polytrichum formosum
+  key: 4280088
+  peers: mosses
+  habitats: woodland, grassland, heath, moor
+  article: Polytrichastrum formosum @ 1388286370
+  open: Polytrichastrum formosum, commonly known as the bank haircap moss, is a species of moss belonging to the family Polytrichaceae.
+  lives: Polytrichastrum formosum generally inhabits shaded, poor soils and humus in damp coniferous forests and cool temperate rainforests.
+  lives: This species is most common in Europe and grows in grasslands, lowland heaths, acidic moorlands, rocky slopes, and old buildings.
+  look [growth=cushion or tuft]: Polytrichastrum formosum is a medium to large robust acrocarpous moss, growing in uncrowded, unbranching tufts.
+  look [colours=black,green]: Its colour ranges from green to dark olive green to greenish black.
+
+Big shaggy-moss
+  scientific: Hylocomiadelphus triquetrus
+  key: 8345757
+  peers: mosses
+  also: Rough goose neck moss
+  habitats: woodland
+  article: Rhytidiadelphus triquetrus @ 1374481679
+  open: Rhytidiadelphus triquetrus, the big shaggy-moss or rough goose neck moss, is a species of moss in the family Hylocomiaceae.
+  lives: Terrestrial on humus-rich substrates in montane forests.
+  look: Because of its fuzzy appearance and tail-like shape it is also called the 'electrified cat's tail moss'.
+
+Blunt-leaved bog-moss
+  scientific: Sphagnum palustre
+  key: 2669006
+  peers: mosses
+  habitats: woodland, grassland
+  article: Sphagnum palustre @ 1241630727
+  open: Sphagnum palustre (Syn. Sphagnum cymbifolium), the prairie sphagnum or blunt-leaved bogmoss, is a species of peat moss from the genus Sphagnum, in the family Sphagnaceae.
+  lives: It is comparatively frequent and grows on moist and wet habitats like wet forests, often coniferous forests, on marshy meadows, but rarely in moors.
+  look [colours=brown,green]: The plants are often light green to light brown with stem diameters of 0.6 to 1.2 millimeters.
+  look: The branches are tufted forming clusters of three to six on the little stems.
+
+Bristly haircap
+  scientific: Polytrichum piliferum
+  key: 2683058
+  peers: mosses
+  habitats: grassland
+  article: Polytrichum piliferum @ 1383658882
+  picture: Polytrichum piliferum (Hedw.)-Ploník chluponosý(1).jpg
+  open: Polytrichum piliferum, the bristly haircap, is an evergreen perennial species of moss in the family Polytrichaceae.
+  lives: Other habitats of P. piliferum includes rocks on road banks or pastures.
+  look [growth=cushion or tuft;colours=brown,red]: This moss grows in clumps on erect shoots and becomes a red-brown colour as it grows older.
+  look [colours=white,grey]: The most distinguishing feature of P. piliferum is the long, white awn at the tips of the leaves, which also give this moss its grey colour.
+  look [colours=blue,green,grey]: It is an acrocarpous moss that appears bluish-green to grey.
+
+Broom forkmoss
+  scientific: Dicranum scoparium
+  key: 2675446
+  peers: mosses
+  also: Broom moss
+  habitats: woodland
+  article: Dicranum scoparium @ 1346764203
+  open: Dicranum scoparium, the broom forkmoss, is a dicranaceous moss, native to most of the northern hemisphere as well as Oceania.
+  lives: It usually forms and grows in round mass clumps or mats on soil in dry to moist forested areas.
+  look: It can be distinguished by its leaves, which strongly curve to one side.
+  look [growth=cushion or tuft]: Broom forkmoss is usually robust and coarse, forming shiny tufts with woolly stems 2–8 cm (0.79–3.15 in) high.
+  look: The leaves are 3.5–8 mm (0.14–0.31 in) long, lance-shaped with a long, slender point, and strongly toothed along the upper third.
+
+Common cord-moss
+  scientific: Funaria hygrometrica
+  key: 5281229
+  peers: mosses
+  also: Bonfire moss
+  article: Funaria hygrometrica @ 1303639391
+  picture: Funaria hygrometrica.jpg
+  open: Funaria hygrometrica, the bonfire moss or common cord-moss, is a type of water moss which grows on shady, moist soil.
+  open: It can also be found on moist walls and the crevices of rocks and places where recent fires have taken place.
+  look [colours=green]: The plant body is green, soft and upright, about half an inch tall.
+  look: The main axis of the plant, which is upright, bears a set of spirally arranged, sessile leaves having a clearly distinguishable midrib.
+
+Common haircap
+  scientific: Polytrichum commune
+  key: 2683084
+  peers: mosses
+  also: Great goldilocks
+  habitats: woodland, heath
+  article: Polytrichum commune @ 1367839321
+  open: Polytrichum commune (also known as common haircap, great golden maidenhair, great goldilocks, common haircap moss, or common hair moss) is a species of moss found in many regions with high humidity and rainfall.
+  lives: It typically grows in bogs, wet heathland and along forest streams.
+  look [colours=brown,green]: It is dark green in colour, but becomes brownish with age.
+  look [growth=cushion or tuft]: The stems can occur in either loose or quite dense tufts, often forming extensive colonies.
+  look: The stems are most typically found at lengths of 5 to 10 cm (2.0 to 3.9 in), but can be as short as 2 cm (0.79 in) or as long as 70 cm (28 in).
+
+Common liverwort
+  scientific: Marchantia polymorpha
+  key: 2688570
+  peers: mosses
+  habitats: fresh water, gardens, coast
+  article: Marchantia polymorpha @ 1368026746
+  picture: Common liverwort.jpg
+  open: Marchantia polymorpha is a species of large thalloid liverwort in the class Marchantiopsida.
+  lives: Marchantia polymorpha grows on shaded moist soil and rocks in damp habitats such as the banks of streams and pools, bogs, fens and dune slacks.
+  lives: The species often grows in man-made habitats such as gardens, paths and greenhouses and can be a horticultural weed.
+  look [growth=flat lobes]: It is a thallose liverwort which forms a rosette of flattened thalli with forked branches.
+  look: The thalli grow up to 10cm long with a width of up to 2cm.
+  look [colours=brown,green,purple]: It is usually green in colour but older plants can become brown or purplish.
+
+Crescent-cup liverwort
+  scientific: Lunularia cruciata
+  key: 5286308
+  peers: mosses
+  article: Lunularia @ 1389960880
+  picture: Lunularia cruciata049b.JPG
+  open: Lunularia is a genus of liverworts whose only species is Lunularia cruciata, the crescent-cup liverwort.
+  look [growth=flat lobes;colours=green]: Lunularia cruciata grows large, dichotomously branched green thalli with crescent shaped gemma cups containing disc-like gemmae.
+  look: Its thallus surface is shiny, faintly lined, and is dotted with tiny air pores.
+  look [colours=yellow]: When dried the thallus turns yellowish in color and its margin rolls inward.
+
+Cypress-leaved plait-moss
+  scientific: Hypnum cupressiforme
+  key: 2681972
+  peers: mosses
+  article: Hypnum cupressiforme @ 1345336487
+  open: Hypnum cupressiforme, the cypress-leaved plaitmoss or hypnum moss, is a common and widespread species of moss belonging to the genus Hypnum.
+  look: This small to medium-sized moss is about 2–10 cm long.
+  look [growth=mat]: It is pleurocarpous, with prostrate, creeping stems that form smooth, dense mats.
+  look: The branched stems are covered in overlapping leaves, giving the impression of a cypress tree.
+
+Feathery bog-moss
+  scientific: Sphagnum cuspidatum
+  key: 2669112
+  peers: mosses
+  article: Sphagnum cuspidatum @ 1226456759
+  open: Sphagnum cuspidatum, the feathery bogmoss, toothed sphagnum, or toothed peat moss, is a peat moss found commonly in Great Britain, Norway, Sweden, the eastern coast of the United States, and in Colombia.
+  look [colours=brown,green]: Sphagnum cuspidatum is brown to greenish brown in color with narrow green stems.
+  look: Aquatic forms are flaccid and plumose giving a feathery appearance, whereas the emergent forms are much more compact.
+  look [colours=yellow,green]: The capitula are often green to yellow, tinged with red-brown in color.
+
+Forked veilwort
+  scientific: Metzgeria furcata
+  key: 8250334
+  peers: mosses
+  article: Metzgeria furcata @ 1306450929
+  open: Metzgeria furcata, the forked veilwort, is a frequent liverwort growing on the bark of a wide range of tree and shrub species and occasionally on rocks.
+  look [growth=flat lobes;colours=yellow,green]: It is a slim, translucent thallose liverwort that forms yellow-green mats of branches about 1mm wide.
+  look: The defining characteristic is definitely the fact that the thalli and the midrib fork at the end, which is visible on most patches.
+
+Glittering wood-moss
+  scientific: Hylocomium splendens
+  key: 2679696
+  peers: mosses
+  also: Splendid feather moss, stairstep moss
+  habitats: woodland
+  article: Hylocomium splendens @ 1380634861
+  open: Hylocomium splendens, commonly known as glittering woodmoss, splendid feather moss, stairstep moss, and mountain fern moss, is a perennial clonal moss with a widespread distribution in Northern Hemisphere boreal forests.
+  lives: Occurring widely in the boreal forests, this plant is often found on forest floors even in relatively harsh northern latitudes.
+  look [colours=red,yellow,green]: It is generally olive green, yellowish or reddish green in colour, with reddish stems and branches.
+  look [growth=mat]: It is shade-loving, grows in soil and humus and on decaying wood and often forms mats with living parts growing on top of older, dead or dying sections.
+
+Great scented liverwort
+  scientific: Conocephalum conicum
+  key: 2688562
+  peers: mosses
+  also: Snakeskin liverwort
+  habitats: woodland
+  article: Conocephalum conicum @ 1291866376
+  picture: Conocephalum conicum 251207.jpg
+  open: Conocephalum conicum, also known as the great scented liverwort or snakeskin liverwort, is a liverwort species in the genus Conocephalum.
+  lives: C. conicum is found in open woodlands, sandy banks, wet rocks or cliffs and moist soils and is strongly associated with calcareous substrates.
+  look [growth=flat lobes]: C. conicum is the largest of the thalloid liverworts, growing up to 20 cm long.
+  look [colours=green,purple]: The thalli are very strong-smelling, with purplish margins; a dark green, leathery surface; flat and smooth.
+
+Greater water-moss
+  scientific: Fontinalis antipyretica
+  key: 2673408
+  peers: mosses
+  also: Common water moss, willow moss
+  habitats: fresh water
+  article: Fontinalis antipyretica @ 1390887483
+  open: Fontinalis antipyretica, greater water-moss, or common water moss, also known as willow moss in the aquarium trade, is a species of submerged aquatic moss belonging to the subclass Bryidae.
+  lives: It is found in both still and flowing freshwater in Europe, Asia, Greenland and Africa.
+  look: F. antipyretica has branched, trailing stems that are triangular in cross-section and may be as long as 60 cm (24 in).
+  look: The leaves are quite stiff and are arranged in three overlapping rows.
+  look: Each leaf is lance-shaped or egg-shaped, with a keel and a sharp point, some 4 to 9 mm (0.16 to 0.35 in) long.
+
+Grey-cushioned grimmia
+  scientific: Grimmia pulvinata
+  key: 5281453
+  peers: mosses
+  article: Grimmia pulvinata @ 1376027662
+  open: Grimmia pulvinata (otherwise known as grey-cushioned grimmia or pulvinate dry rock moss) is a bryophyte moss common in temperate climates worldwide.
+  look [growth=cushion or tuft]: Grimmia pulvinata grows in a small, cushion-like shape, around 1–2 cm (0.39–0.79 in) tall.
+  look [colours=grey,orange,yellow,green]: Its color ranges from a grey-green to an orange-yellow.
+  look: Its capsules are oval-shaped, and bend back into the leaves when the plant is dry, and stand out when it is moist.
+
+Heath star moss
+  scientific: Campylopus introflexus
+  key: 5281901
+  peers: mosses
+  article: Campylopus introflexus @ 1393314054
+  open: Campylopus introflexus, also known as the heath star moss, is a species of moss.
+  look: Individual plants measure 0.5–5 centimetres (0.2–2.0 in), with lanceolate leaves 4–6 mm (0.16–0.24 in).
+  look [growth=mat;colours=yellow,green]: The plants are found in dense mats and extensive carpets and are yellowish to olive green.
+  look [colours=brown]: The capsules are brown and 1.5 millimeters long.
+
+Juniper haircap
+  scientific: Polytrichum juniperinum
+  key: 2683092
+  peers: mosses
+  habitats: woodland
+  article: Polytrichum juniperinum @ 1356615231
+  picture: Polytrichum juniperinum01.jpg
+  open: Polytrichum juniperinum, commonly known as juniper haircap or juniper polytrichum moss, is an evergreen and perennial species of moss that is widely distributed, growing on every continent including Antarctica.
+  lives: Other areas they occupy are mineral soil, humus and rocks, stumps, banks, trailsides and dry open woods.
+  look [colours=grey,brown,red,green]: The stems are reddish with grey-green leaves that have a distinctive red-brown tip.
+  look [growth=mat]: Although their growth form can vary, they generally form thin, interwoven mats rather than growing as closely associated individual plants.
+
+Little shaggy-moss
+  scientific: Rhytidiadelphus loreus
+  key: 2679711
+  peers: mosses
+  also: Lanky moss
+  habitats: woodland, grassland, moor
+  article: Rhytidiadelphus loreus @ 1364734619
+  picture: Rhytidiadelphus loreus.jpg
+  open: Rhytidiadelphus loreus, also commonly known as lanky moss and little shaggy moss, is a nonvascular "feather moss" species that is a key component of a healthy, thriving forest ecosystem.
+  lives: It is primarily a coastal species that grows in moist, coniferous and deciduous forests, acidic grasslands and in the UK, heathy slopes on mountains.
+  look: The leaves are glossy, heart-shaped or cordate and grow in an irregular arrangement on pinnate branches.
+  look [colours=yellow,green]: The coloration of the leaves on lanky moss range from shades of yellow to dark olive green.
+  look [colours=brown,red]: The stems of the plant are rigid and have a brown and red appearance.
+
+Luminous moss
+  scientific: Schistostega pennata
+  key: 2679339
+  peers: mosses
+  also: Goblin gold
+  article: Schistostega @ 1386360650
+  open: Schistostega pennata, also called goblin gold, Dragon's gold, luminous moss or luminescent moss, is a haplolepidous moss (Dicranidae) known for its glowing appearance in dark places.
+  look [colours=yellow,green]: The chloroplasts absorb the useful wavelengths of the light and reflect back the remainder towards the light source, giving the moss a greenish-gold glow.
+  look: The fronds of shoots that develop from the persistent protonema are small (1.5 cm long) with opposing pairs of leaves.
+
+Neat feather-moss
+  scientific: Pseudoscleropodium purum
+  key: 2682836
+  peers: mosses
+  habitats: grassland, heath
+  article: Pseudoscleropodium @ 1173822484
+  open: Pseudoscleropodium purum, or neat feather-moss, is a species of moss and the sole representative of the genus Pseudoscleropodium.
+  lives: It has a range of habitats including acidic and calcified grasslands, heaths, on banks, and among rocks and on rock ledges.
+  look [growth=mat]: The species is described as having a pleurocarpous growth habit that forms soft carpets or turfs.
+  look: It has regularly pinnate shoots up to 15 cm long.
+  look [colours=yellow,green]: The leaves are yellow-green to dark green and are broadly ovate.
+
+Overleaf pellia
+  scientific: Pellia epiphylla
+  key: 2689550
+  peers: mosses
+  also: Common pellia
+  habitats: woodland, fresh water
+  article: Pellia epiphylla @ 1306454242
+  open: Pellia epiphylla (sometimes known as overleaf pellia or common pellia) is a species of thallose liverwort.
+  lives: It is common on the banks of rivers, streams and ditches and also grows in wet woodland, marshes and on wet rocks.
+  look [growth=flat lobes]: The thalli are irregularly branched and are fairly large, growing to over 1 cm wide and several centimetres long.
+  look [colours=red,green,purple]: They are green, sometimes with a red or purple tinge.
+  look [colours=black,green]: The plant produces spherical, greenish-black capsules which are borne on stalks known as setae.
+
+Pellucid four-tooth moss
+  scientific: Tetraphis pellucida
+  key: 5283400
+  peers: mosses
+  article: Tetraphis pellucida @ 1229802027
+  open: Tetraphis pellucida, the pellucid four-tooth moss, is one of two species of moss in the acrocarpous genus Tetraphis.
+  open: Tetraphis pellucida occurs almost exclusively on rotten stumps and logs, and is native to the northern hemisphere.
+  look: Its name refers to its four large peristome teeth found on the sporophyte capsule.
+  look: The leafy shoot is between eight and 15 mm tall.
+
+Red bog-moss
+  scientific: Sphagnum capillifolium
+  key: 8227194
+  peers: mosses
+  also: Acute-leaved bog-moss
+  habitats: fresh water
+  article: Sphagnum capillifolium @ 1369096829
+  open: Sphagnum capillifolium, the red bogmoss, northern peat moss, acute-leaved bog-moss, or small red peat moss, is a species of peat moss native to Canada, the northern United States, Greenland, and Europe.
+  lives: This allows the moss to survive in wet, boggy habitats around rivers and lakes.
+  look: Small red peat moss can be distinguished by its sweeping, outward-curving branches that resemble tresses.
+  look [growth=mat;colours=brown,red,green,pink]: Small red peat is a brownish-green to pinkish-red moss forming tight, carpet-like mounds.
+  look: The leaves have no midrib and are tongue-shaped with a bluntly-pointed tip.
+
+Redshank
+  scientific: Ceratodon purpureus
+  key: 5281381
+  peers: mosses
+  also: Fire moss, purple forkmoss
+  habitats: gardens
+  article: Ceratodon purpureus @ 1354712348
+  open: Ceratodon purpureus is a dioicous moss with a color ranging from yellow-green to red.
+  lives: It is found worldwide, mainly in urban areas and next to roads on dry sand soils.
+  look [growth=cushion or tuft]: Fire moss is a short moss that forms dense tufts or sometimes cushions.
+  look: Leaves are short and hairlike, spreading when moist; somewhat folded or twisted when dry.
+
+Shining hookeria
+  scientific: Hookeria lucens
+  key: 5280020
+  peers: mosses
+  article: Hookeria lucens @ 1353176160
+  picture: Hookeria lucens 110812b.JPG
+  open: Hookeria lucens, the shining hookeria, is a species of moss in the family Hookeriaceae.
+  look [growth=mat]: Hookeria lucens is a medium to large-sized moss that grows in creeping mats or patches.
+  look: The plant has a distinctive transparent or glass-like appearance when wet, due to its large, lax cells that can be seen even with a hand lens.
+  look [colours=white,yellow,green]: The plant appears whitish to light green or pale yellow in colour, and becomes somewhat contorted when dry.
+
+Silver moss
+  scientific: Bryum argenteum
+  key: 2676667
+  peers: mosses
+  also: Silvery thread moss
+  habitats: gardens
+  article: Bryum argenteum @ 1382929084
+  picture: Bryum argenteum.jpg
+  open: Bryum argenteum (common names: silver moss, silver-green moss, silvery thread moss) is a species of moss in the family Bryaceae.
+  lives: It is one of the most widely recognised mosses in the world and one of the most common in urban environments, identifiable without a microscope by its characteristic silvery-white sheen when dry.
+  look [colours=white,green]: B. argenteum is silvery-green or whitish-green colored when dry.
+  look [colours=black,red]: The capsule of the sporophyte is short cylindrical, appears broader at the base and is dark red to black colour.
+
+Spiky bog-moss
+  scientific: Sphagnum squarrosum
+  key: 2669113
+  peers: mosses
+  also: Spreading-leaved bog moss
+  habitats: woodland, fresh water
+  article: Sphagnum squarrosum @ 1356422739
+  open: Sphagnum squarrosum, commonly known as the spiky bog-moss or spreading-leaved bog moss, is a peat moss species found in nutrient-rich, damp soils and wetlands across the Northern Hemisphere, with isolated populations in South America.
+  lives: Unlike many other peat mosses that require highly acidic conditions, S. squarrosum thrives in areas with moderate calcium levels, particularly along stream banks, in fens, and in wet woodlands dominated by Salix (willows) and Betula (birches).
+  look: Its spiky appearance, resulting from strongly spreading branch leaves, distinguishes it from other peat moss species.
+  look [growth=mat;colours=brown,yellow,green]: This large, robust species forms loose carpets in pale to yellow-green colours, though it may develop pale brown colouration in exposed alpine or arctic habitats.
+
+Springy turf-moss
+  scientific: Rhytidiadelphus squarrosus
+  key: 2679707
+  peers: mosses
+  habitats: grassland, gardens, heath
+  article: Rhytidiadelphus squarrosus @ 1364734759
+  open: Rhytidiadelphus squarrosus is a species of moss known as springy turf-moss in the United Kingdom, and square goose neck moss in the United States.
+  lives: It has broad ecological tolerances, and is usually found in man-made habitats such as lawns and golf courses.
+  lives: It tolerates a wide variety of soil conditions, from calcareous grassland to acid heaths.
+  look [growth=mat]: Rhytidiadelphus squarrosus grows as an extensive mat of branching stems, up to 15 centimetres (6 in) tall, sheathed in leaves that are 2–2.5 mm (0.08–0.10 in) long and bend sharply back at a right angle, and thus spread outwards from the stem.
+  look: The leaf bases are broad and include a pair of short nerves.
+
+Star moss
+  scientific: Syntrichia ruralis
+  key: 2671271
+  peers: mosses
+  also: Twisted moss
+  habitats: grassland, woodland
+  article: Syntrichia ruralis @ 1384729462
+  open: Syntrichia ruralis, commonly known as twisted moss and star moss, is a species of moss in the family Pottiaceae with a cosmopolitan distribution.
+  lives: It grows in tundra, coniferous forest, grassland, sagebrush steppe, and other habitat types.
+  look [growth=cushion or tuft]: This moss forms tufts of erect stems up to 4 centimeters tall.
+  look [colours=green]: When it is wet it is bright green and the leaves are loose.
+  look [colours=brown,red]: When it dries the leaves wrap around the stem and it becomes reddish brown in color.
+
+Swan's-neck thyme-moss
+  scientific: Mnium hornum
+  key: 5282688
+  peers: mosses
+  habitats: woodland
+  article: Mnium hornum @ 1369004625
+  open: Mnium hornum, also known by the common names horn calcareous moss or swan's-neck thyme-moss, is a species of moss in the genus Mnium.
+  lives: It is commonly found in damp woodland conditions, especially in acidic soil, such as oak-birch, beech and pine woodlands.
+  look: The upright stems of swan's-neck thyme-moss are 2 to 4 cm tall.
+  look: Leaves are 4mm to 8mm long, with a toothed border of long, narrow cells.
+  look: Capsules are 5mm long, with a lid that narrows abruptly into a short point.
+
+Tree moss
+  scientific: Climacium dendroides
+  key: 2678415
+  peers: mosses
+  also: Tree climacium moss
+  habitats: woodland, fresh water
+  article: Climacium dendroides @ 1187722747
+  open: Climacium dendroides, also known as tree climacium moss, belongs in the order Hypnales and family Climaciaceae, in class Bryopsida and subclass Bryidae.
+  lives: This species mostly dominate in moist and damp regions such as swamps, peatland and lake edges, as well as humus-rich woods, areas where water fluctuates periodically.
+  look: They often have stems that are around 2-10 cm tall and growing in the form of patches, looking like small palm-trees.
+  look [colours=yellow,green]: They have yellow-green branches at the tip of stems.
+  look: The leaves are around 2.5-3 mm long, with rounder stem leaves and pointier branch leaves.
+
+Wall screw-moss
+  scientific: Tortula muralis
+  key: 5280562
+  peers: mosses
+  article: Tortula muralis @ 1338021230
+  open: Tortula muralis, commonly known as wall screw-moss, is a species of moss in the family Pottiaceae.
+  look [growth=cushion or tuft;colours=grey,green]: Tortula muralis forms greyish-green cushions no more than 1 cm (0.39 in) tall, with tongue-shaped leaves possessing acute to rounded leaf apices that approach a point.
+  look: The moss can be distinguished from similar mosses by its erect and cylindrical capsule and its "hair-pointed" leaves.
+
+Woolly fringe-moss
+  scientific: Racomitrium lanuginosum
+  key: 2673622
+  peers: mosses
+  also: Hoary rock-moss
+  article: Racomitrium lanuginosum @ 1293906716
+  picture: Moospolster am Felsen.jpg
+  open: Racomitrium lanuginosum grows as "large cushiony mats".
+  open: It grows as large mats on exposed rock and in boulder scree, particularly on acidic rocks.
+  look: Its leaves have a characteristically decurrent and toothed hair-point, which gives rise to its regional common names woolly fringemoss, hoary rock-moss and woolly moss.
+  look: The leaves are 3–5 millimetres (0.12–0.20 in) long, 0.6–0.9 mm (0.02–0.04 in) wide, lanceolate, pointed and with a strong midrib.

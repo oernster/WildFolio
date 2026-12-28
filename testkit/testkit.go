@@ -23,6 +23,9 @@ const (
 	Limpet
 	Shank
 	Bunting
+	Bracken
+	Starmoss
+	Oakmoss
 )
 
 // The months the made-up counts are given for.
@@ -59,7 +62,7 @@ func counts(kingdom, wales [domain.Year]int) domain.Counts {
 	return domain.Counts{domain.UnitedKingdom: kingdom, domain.Wales: wales}
 }
 
-// Guide is a guide of twelve species. The birds have too few records in Wales in
+// Guide is a guide of fifteen species, the last three plants without flowers. The birds have too few records in Wales in
 // December; the amphibians have too few anywhere in January and December.
 func Guide() *domain.Guide {
 	const most, some, few = 10_000, 2_000, 512
@@ -97,6 +100,13 @@ func Guide() *domain.Guide {
 			Traits: traits{"shape": {"cap on a stem"}, "colours": {"orange"}}, Records: counts(in(40, December, January, February), [domain.Year]int{})},
 		Bunting: {Name: "Snow bunting", Scientific: "Plectrophenax nivalis", Group: domain.Birds, Habitats: []domain.Habitat{domain.Coast},
 			Traits: traits{"size": {"robin"}, "colours": {"white"}}, Records: counts(in(5, December), [domain.Year]int{})},
+		Bracken: {Name: "Bracken", Scientific: "Pteridium aquilinum", Group: domain.Ferns, Habitats: []domain.Habitat{domain.Heath},
+			Traits: traits{"frond": {"feathery"}, "colours": {"green"}}, Records: counts(flat(20), [domain.Year]int{}),
+			Spores: domain.Span(July, August), Leaf: domain.Span(May, October)},
+		Starmoss: {Name: "Star moss", Scientific: "Syntrichia ruralis", Group: domain.Mosses, Habitats: []domain.Habitat{domain.Heath},
+			Traits: traits{"growth": {"cushion or tuft"}, "colours": {"green"}}, Records: counts(flat(20), [domain.Year]int{})},
+		Oakmoss: {Name: "Oakmoss", Scientific: "Evernia prunastri", Group: domain.Lichens, Habitats: []domain.Habitat{domain.Heath},
+			Traits: traits{"form": {"shrubby"}, "colours": {"grey"}}, Records: counts(flat(20), [domain.Year]int{})},
 	}
 	for i := range species {
 		s := &species[i]
@@ -114,6 +124,7 @@ func Guide() *domain.Guide {
 	}
 	g := domain.NewGuide(species, peers)
 	g.Datasets = []string{"Some records"}
+	recorded(g)
 	return g
 }
 

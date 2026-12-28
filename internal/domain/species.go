@@ -10,7 +10,7 @@ import (
 	"remarkablepro-common/domain/letters"
 )
 
-// Group is one of the eight groups of species.
+// Group is one of the groups of species.
 type Group string
 
 const (
@@ -20,16 +20,22 @@ const (
 	Invertebrates Group = "invertebrates"
 	Flowers       Group = "flowers"
 	Trees         Group = "trees"
+	Ferns         Group = "ferns"
+	Mosses        Group = "mosses"
 	Fungi         Group = "fungi"
+	Lichens       Group = "lichens"
 	Seashore      Group = "seashore"
 )
 
-// Groups are all of them in the order they are shown.
-var Groups = []Group{Birds, Mammals, Herps, Invertebrates, Flowers, Trees, Fungi, Seashore}
+// Groups are all of them in the order they are shown (FR-085). Ferns have horsetails and
+// clubmosses with them, mosses liverworts.
+var Groups = []Group{Birds, Mammals, Herps, Invertebrates, Flowers, Trees, Ferns, Mosses, Fungi, Lichens, Seashore}
 
 // Picked reports whether people pick g to eat, so the guide warns against it
-// (FR-022).
-func (g Group) Picked() bool { return g == Flowers || g == Trees || g == Fungi }
+// (FR-022, FR-088).
+func (g Group) Picked() bool {
+	return slices.Contains([]Group{Flowers, Trees, Ferns, Mosses, Fungi, Lichens}, g)
+}
 
 // Habitat is where a species lives.
 type Habitat string
@@ -57,8 +63,9 @@ type Picture struct {
 // Species is one species as the guide holds it. Key is GBIF's number for it;
 // Peers names the class it is measured against; Traits are the answers to its
 // group's questions, by the question's key, none for a question its article
-// does not answer; Looks are the sentences they come from. Flowering and Leaf
-// are the Plant Atlas's months, empty for a species it does not cover.
+// does not answer; Looks are the sentences they come from. Flowering, Spores (of
+// a fern) and Leaf are the Plant Atlas's months, empty for a species it does not
+// cover. Where are the countries with a record of it, the most records first.
 type Species struct {
 	Key              int
 	Name, Scientific string
@@ -74,6 +81,16 @@ type Species struct {
 	Peers            string
 	Records          Counts
 	Flowering, Leaf  Months
+	Spores           Months       `json:",omitzero"`
+	Where            []RecordedIn `json:"-"`
+}
+
+// RecordedIn is a country by its two letters with its records of a species.
+// Introduced says that Kew's checklist calls the plant so there.
+type RecordedIn struct {
+	Country    string
+	Records    int
+	Introduced bool
 }
 
 // Region is a part of the United Kingdom records are counted in.
@@ -96,11 +113,13 @@ type Counts [Regions][Year]int
 
 // Guide is every species and the records of the classes they are measured
 // against. Datasets are the titles of those that gave most of the species'
-// records, for About to credit.
+// records, for About to credit. Countries are the countries' names by their two
+// letters.
 type Guide struct {
-	Species  []Species
-	Peers    map[string]Counts
-	Datasets []string
+	Species   []Species
+	Peers     map[string]Counts
+	Datasets  []string
+	Countries map[string]string
 
 	folded []string // every name of each species, in the order of names
 	owner  []int    // the species a name in folded is of

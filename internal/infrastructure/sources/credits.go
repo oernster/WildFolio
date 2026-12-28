@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"remarkablepro-common/domain/countries"
 	"remarkablepro-common/infrastructure/freepicture"
 
 	"wildfolio/internal/domain"
@@ -18,18 +19,36 @@ file with the guide, so the two always agree.
 
 The counts of when species are seen come from [GBIF.org](https://www.gbif.org):
 records in the United Kingdom from %s, published under CC0 or CC BY 4.0. No
-record is held here, only how many there are in each month. These datasets gave
-the most:
+record is held here, only how many there are in each month.
+
+Where a species is recorded is how many such records each country has, fossils
+and what is grown or kept left out. Nothing finer than a country is asked for or
+held. These datasets gave the most of the counts by month:
 
 `
 
 const creditsRest = `
+## Where a plant was introduced
+
+A plant is marked as introduced in a country when every area of it that lists the
+plant in the World Checklist of Vascular Plants says so. The checklist is under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); which of its areas lie in
+which country is this project's own table, ` + "`species/countries.txt`" + `.
+
+> Govaerts R (2026). The World Checklist of Vascular Plants (WCVP). Royal Botanic
+> Gardens, Kew. Checklist dataset <https://doi.org/10.48580/d4nz> accessed via
+> GBIF.org on 2026-12-28.
+
+## The maps
+
+%s
+
 ## Flowering and leaf
 
 The months a plant flowers and is in leaf come from Plant Atlas 2020 by the
 Botanical Society of Britain and Ireland, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
-<https://zenodo.org/records/11092846>.
+<https://zenodo.org/records/11092846>. For a fern they are the months of its spores.
 
 ## Words and pictures
 
@@ -56,7 +75,7 @@ func Credits(g *domain.Guide, files Files) string {
 	for _, d := range g.Datasets {
 		fmt.Fprintf(&out, "- %s\n", freepicture.Cell(d))
 	}
-	out.WriteString(creditsRest)
+	fmt.Fprintf(&out, creditsRest, countries.Told)
 	fmt.Fprintf(&out, freepicture.Head, "Species")
 	for _, s := range g.Species {
 		what := fmt.Sprintf("%s (*%s*)", s.Name, s.Scientific)

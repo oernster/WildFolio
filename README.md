@@ -1,12 +1,13 @@
 # WildFolio
 
-![The front page for December in landscape: one species leading, seven more with why each is shown and the eight groups above them](cmd/screenshot/testdata/wildfolio-front-landscape.png)
+![The front page for December in landscape: one species leading, six more with why each is shown, the eleven groups and Any species above them](cmd/screenshot/testdata/wildfolio-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/wildfolio-front-portrait.png).
 A tap opens [a species](cmd/screenshot/testdata/wildfolio-species-landscape.png);
 [Identify](cmd/screenshot/testdata/wildfolio-identify-landscape.png) helps put a name
-to one. Each sighting has [pages to write on](cmd/screenshot/testdata/wildfolio-notebook-portrait.png).*
+to one and [Where](cmd/screenshot/testdata/wildfolio-where-landscape.png) maps the countries it is
+recorded in. Each sighting has [pages to write on](cmd/screenshot/testdata/wildfolio-notebook-portrait.png).*
 
 A field guide to the wildlife of the United Kingdom for the reMarkable Paper Pro.
 It shows which species people record in each month, helps you put a name to what
@@ -28,7 +29,8 @@ likes to know what is about at this time of year.
 ## Who it is not for
 
 - An unmodified tablet.
-- Anyone outside the United Kingdom: it knows no other country.
+- Anyone outside the United Kingdom: its species and its months are those of the United
+  Kingdom. Of other countries it knows only how many records each has.
 - Anyone who needs a name to be certain. It offers possible matches from a small
   part of the species living here.
 - Anyone looking for food. Never eat a wild plant or fungus on the strength of
@@ -36,11 +38,17 @@ likes to know what is about at this time of year.
 
 ## What it does
 
-- **This month:** eight species worth looking for, each with why it is shown.
+- **This month:** seven species worth looking for in landscape and eight in portrait, each
+  with why it is shown.
   Step to any month or choose England, Scotland, Wales or Northern Ireland.
-- **A species:** its picture, what to look for, where it lives and its year
+- **A species:** its picture, what to look for, its habitats and its year
   month by month. **Read more** opens its Wikipedia article; that needs Wi-Fi the
   first time and is then kept on the tablet.
+- **Where** maps the countries a species is recorded in, the world and Europe closer, with
+  the number of records in each. Tap a country to name it. A plant that Kew's
+  checklist calls introduced somewhere is marked there.
+- **Bookmarks** keep the species you want to come back to.
+- **Any species** opens one by chance, none twice until every one has come.
 - **Find** lists species by the first letters of any word in their names.
 - **Habitats** lists what lives in woodland, by the coast and in six more places.
 - **Identify** asks what you saw, then lists what agrees and why. Two or three can
@@ -57,11 +65,13 @@ likes to know what is about at this time of year.
 
 ## What it does not claim
 
-- The bars of a year show when people record a species, not how many there are.
-- It holds 325 species across eight groups: birds, mammals, reptiles and
-  amphibians, invertebrates, flowers, trees and shrubs, fungi and the seashore.
-- It never says where a species has been found: no place finer than a nation is
-  in the app or in this repository.
+- The bars of a year show when people record a species, not how many there are. The maps
+  show where, which is where people look: some records are strays or mistakes.
+- It holds 415 species across eleven groups: birds, mammals, reptiles and
+  amphibians, invertebrates, flowers, trees and shrubs, ferns, mosses, fungi, lichens
+  and the seashore.
+- It never says where in a country a species has been found: no place finer than a
+  nation is in the app or in this repository.
 - It does not turn handwriting into typed text. Your pages are not in the CSV file; a
   number or a place written by hand says "written by hand" there.
 - It has no camera, no account and no AI. Your journal never leaves the tablet.
@@ -74,8 +84,10 @@ likes to know what is about at this time of year.
 |---|---|
 | Language | Go 1.26, one binary with no C code |
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
-| When species are seen | monthly counts of records from [GBIF](https://www.gbif.org) |
-| Flowering and leaf | [Plant Atlas 2020](https://zenodo.org/records/11092846) |
+| When and where species are recorded | counts of records by month and by country from [GBIF](https://www.gbif.org) |
+| Introduced plants | the World Checklist of Vascular Plants, Royal Botanic Gardens, Kew |
+| Maps | [Natural Earth](https://www.naturalearthdata.com), through reMarkablePro-common |
+| Flowering, spores and leaf | [Plant Atlas 2020](https://zenodo.org/records/11092846) |
 | Words and pictures | Wikipedia and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 
@@ -164,7 +176,7 @@ The guide built in keeps its sources' licences:
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Each picture has its own licence, shown beside it in the app and listed in
   [SOURCES.md](SOURCES.md).
-- The Plant Atlas is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The Plant Atlas and Kew's checklist are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - The counts come from records published through GBIF under CC0 or CC BY 4.0.
 
 [NOTICE.md](NOTICE.md) says what the GPL covers and what it does not.

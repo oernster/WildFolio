@@ -1,0 +1,341 @@
+# prose-sweep: teaching-file (every sentence here is Wikipedia's, word for word, CC BY-SA 4.0)
+#
+# See fungi.txt for how a species is written.
+
+Adder's-tongue
+  scientific: Ophioglossum vulgatum
+  key: 2650133
+  peers: ferns
+  habitats: grassland, coast
+  article: Ophioglossum vulgatum @ 1369175440
+  picture: Ophioglossum vulgatum 020508.jpg
+  open: Ophioglossum vulgatum, commonly known as adder's-tongue, southern adder's-tongue or adder's-tongue fern, is a species of fern in the family Ophioglossaceae.
+  lives: This small, hard-to-spot plant can occur singly in unimproved pastures, rock crevices and grassy path-sides, but also can occur in colonies of hundreds of plants in sand dunes.
+  look: The plant grows from a rhizome base to 10–20 cm (3.9–7.9 in) tall (rarely to 30 cm).
+  look [frond=undivided]: It consists of a two-part frond, separated into a 4–12 cm (1.6–4.7 in) rounded diamond-shaped leaf sheath and narrow branchless spore-bearing spike.
+  look: Leaf fronds are ovate in shape and possess smooth toothless lobes.
+
+Beech fern
+  scientific: Phegopteris connectilis
+  key: 2651330
+  peers: ferns
+  also: Long beech fern
+  habitats: woodland, fresh water
+  article: Phegopteris connectilis @ 1297847841
+  open: Phegopteris connectilis, commonly known as long beech fern, northern beech fern, and narrow beech fern, is a species of clonal fern native to forests of the Northern Hemisphere.
+  lives: Unlike its close relative, Phegopteris hexagonoptera, which is terrestrial, this species is often epipetric as well as terrestrial, able to grow at the bases of rocks and in crevices of shady, moist rock walls.
+  look [frond=once divided]: The leaf blade is somewhat horizontal and triangular, pinnately compound at the base and pinnatisect from then onwards.
+  look: The lowest pair of leaves point up diagonally.
+
+Black spleenwort
+  scientific: Asplenium adiantum-nigrum
+  key: 2650594
+  peers: ferns
+  article: Asplenium adiantum-nigrum @ 1323449495
+  open: Asplenium adiantum-nigrum is a common species of fern known by the common name black spleenwort.
+  look [frond=feathery]: This spleenwort has thick, triangular leaf blades up to 10 centimetres (3.9 in) long which are divided into several subdivided segments.
+  look [colours=red,green]: It is borne on a reddish green petiole and the rachis is shiny and slightly hairy.
+
+Bracken
+  scientific: Pteridium aquilinum
+  key: 5275012
+  peers: ferns
+  also: Brake, eagle fern
+  habitats: woodland, grassland
+  article: Pteridium aquilinum @ 1387102843
+  open: Pteridium aquilinum, commonly called bracken, brake, pasture brake, common bracken, and also known as eagle fern, is a species of fern occurring in temperate and subtropical regions in both hemispheres.
+  lives: Bracken grows in pastures, deciduous and coniferous woodlands, and hillsides.
+  look: It is a herbaceous perennial plant with large, triangular fronds that grow from an underground rhizome.
+  look [colours=grey]: The new growth presents as vertical stalks, coiled and covered in silver-grey hairs, that can be a metre or more in height before unfurling into fronds.
+
+Broad buckler-fern
+  scientific: Dryopteris dilatata
+  key: 5275103
+  peers: ferns
+  article: Dryopteris dilatata @ 1355069429
+  picture: Brede stekelvaren plant (Dryopteris dilatata).jpg
+  open: Dryopteris dilatata, the broad buckler-fern, is a robust species of deciduous or semievergreen fern in the family Dryopteridaceae, native to Europe, particularly western and central Europe.
+  look [frond=feathery;colours=brown,green]: It grows to 90 cm (35 in) tall by 120 cm (47 in) wide, with dark green tripinnate fronds, the ribs covered in brown scales.
+
+Common polypody
+  scientific: Polypodium vulgare
+  key: 5274951
+  peers: ferns
+  article: Polypodium vulgare @ 1380850286
+  open: Polypodium vulgare, the common polypody, is an evergreen fern of the family Polypodiaceae.
+  look [frond=once divided]: The fronds, with triangular leaflets, measure 10 to 50 centimetres (3.9 to 19.7 in).
+  look [colours=orange,yellow]: The sori are found on the lower side of the fronds and range in colour from bright yellow to orange.
+  look: This fern is found in shaded and semi-shaded locations.
+
+Field horsetail
+  scientific: Equisetum arvense
+  key: 7924597
+  peers: ferns
+  also: Common horsetail
+  article: Equisetum arvense @ 1379571962
+  open: Equisetum arvense, commonly known as field horsetail or common horsetail, is a species of vascular plant in the horsetail family Equisetaceae.
+  open: Like all horsetails, it is a type of fern.
+  look [frond=stems only;colours=green]: It has two distinct growth forms, a fertile spore-bearing stem and a sterile green stem.
+  look: Sterile green stems appear around the same time but last throughout the summer until the first frosts of autumn.
+
+Fir clubmoss
+  scientific: Huperzia selago
+  key: 8190643
+  peers: ferns
+  also: Northern firmoss
+  habitats: heath, fresh water
+  article: Huperzia selago @ 1371146858
+  open: Huperzia selago, the northern firmoss or fir clubmoss, is a vascular plant in the family Lycopodiaceae.
+  lives: It is found in sandy pits, ditches, along lakeshores, heathland and in conifer swamps.
+  look: It is small-ish, sturdy, stiff and upright and densely scale-leaved.
+  look: The leaves are densely spiral, flat and needle-like, 4–8 mm long.
+
+Great horsetail
+  scientific: Equisetum telmateia
+  key: 2687943
+  peers: ferns
+  habitats: woodland
+  article: Equisetum telmateia @ 1386527833
+  picture: Equisetum telmateia (Riesen-Schachtelhalm).JPG
+  open: Equisetum telmateia, the great horsetail, is a species of Equisetum (horsetail) native to Europe, western Asia and northwest Africa.
+  lives: It is found in damp shady places, spring fens and seepage lines, usually in open woodlands, commonly forming large clonal colonies.
+  look [frond=stems only;colours=yellow,green]: It is a herbaceous perennial plant, with separate green photosynthetic sterile stems, and pale yellowish non-photosynthetic spore-bearing fertile stems.
+
+Hard fern
+  scientific: Struthiopteris spicant
+  key: 5275365
+  peers: ferns
+  also: Deer fern
+  article: Struthiopteris spicant @ 1392103412
+  open: Struthiopteris spicant, syn. Blechnum spicant, is a species of fern in the family Blechnaceae.
+  open: It is known by the common names hard-fern or deer fern.
+  look: Like some other species in the family Blechnaceae, it has two types of leaves.
+  look [frond=once divided]: The sterile leaves have flat, wavy-margined leaflets 5 to 8 millimetres (1⁄4 to 3⁄8 in) wide, while the fertile leaves have much narrower leaflets, each with two thick rows of sori on the underside.
+
+Hard shield fern
+  scientific: Polystichum aculeatum
+  key: 7319269
+  peers: ferns
+  habitats: woodland
+  article: Polystichum aculeatum @ 1278300671
+  open: Polystichum aculeatum, the hard shield-fern, is an evergreen fern native to Europe.
+  lives: It grows on steep slopes in woodlands. it is sometimes considered an indicator of the presence of ancient woodlands.
+  look [colours=green]: The glossy dark green fronds are 30–90 cm long, usually drooping downslope, with typically 3–8 fronds on a mature plant.
+  look [frond=feathery]: The fronds are stiff and hard-textured, bipinnate (single-pinnate on small, young plants), with the pinnae opposite on the stalk.
+
+Hart's-tongue fern
+  scientific: Asplenium scolopendrium
+  key: 2650669
+  peers: ferns
+  habitats: woodland
+  article: Asplenium scolopendrium @ 1379567145
+  picture: Asplenium scolopendrium 001.JPG
+  open: Asplenium scolopendrium, commonly known as the hart's-tongue fern, is an evergreen fern in the family Aspleniaceae native to the Northern Hemisphere.
+  lives: The plants grow on neutral, calcium-rich, and/or lime-rich substrates under deciduous hardwood canopies (usually sugar maples in eastern North America), including moist soil and damp crevices in old walls; they are found most commonly in shaded areas.
+  look [frond=undivided]: The most striking and unusual feature of the fern is its simple, strap-shaped undivided fronds.
+  look [colours=yellow,green]: Plants in full sun are usually stunted and yellowish in colour, while those in full shade are dark green and healthy.
+
+Lady fern
+  scientific: Athyrium filix-femina
+  key: 5275044
+  peers: ferns
+  habitats: woodland
+  article: Athyrium filix-femina @ 1353518811
+  open: Athyrium filix-femina, the lady fern or common lady-fern, is a large, feathery species of fern native to temperate Asia, Europe, North America, and North Africa.
+  lives: It is often abundant (one of the more common ferns) in damp, shady woodland environments and is often grown for decoration.
+  look [colours=yellow,green]: The deciduous fronds are light yellow-green, 20–90 centimetres (7.9–35.4 in) long and 5–25 cm (2.0–9.8 in) broad.
+  look [frond=feathery]: Fronds are very dissected, being 3-pinnate.
+  look [colours=brown]: The stipe may bear long, pale brown, papery scales at the base.
+
+Maidenhair spleenwort
+  scientific: Asplenium trichomanes
+  key: 8108066
+  peers: ferns
+  article: Asplenium trichomanes @ 1383725924
+  picture: Asplenium trichomanes 01.jpg
+  open: Asplenium trichomanes, the maidenhair spleenwort (not to be confused with the similarly-named but very different maidenhair fern), is a small fern in the spleenwort genus Asplenium.
+  open: It is a widespread and common species, occurring almost worldwide in a variety of rocky habitats.
+  look: The scales are dark and the evergreen fronds are long and narrow, gradually tapering towards the tip.
+  look [frond=once divided;colours=yellow,green]: They are simply divided into small, yellow-green to dark-green, roundish leaflets or pinnae.
+  look: The stipe and rachis of the frond are dark all along their length.
+
+Male fern
+  scientific: Dryopteris filix-mas
+  key: 5275132
+  peers: ferns
+  habitats: woodland
+  article: Dryopteris filix-mas @ 1315784801
+  picture: Dryopteris1598.JPG
+  open: Dryopteris filix-mas, the male fern, is a common fern of the temperate Northern Hemisphere, native to much of Europe, Asia, and North America.
+  lives: It favours damp shaded areas in the understory of woodlands, but also shady places on hedge-banks, and rocks, and screes.
+  look: The semi-evergreen leaves have an upright habit and reach a maximum length of 150 cm (59 in), with a single crown on each rootstock.
+  look [frond=feathery]: The bipinnate leaves consist of 20–35 pinnae on each side of the rachis.
+  look [colours=brown,orange]: The stalks are covered with orange-brown scales.
+
+Marsh fern
+  scientific: Thelypteris palustris
+  key: 5275316
+  peers: ferns
+  habitats: fresh water
+  article: Thelypteris palustris @ 1315352841
+  open: Thelypteris palustris, the marsh fern, or eastern marsh fern, is a species of fern native to eastern North America and across Eurasia.
+  lives: It prefers to grow in swamps, bogs, wet fields or thickets, fresh tidal and nontidal marshes, or wooded streambanks.
+  look: Fronds of T. palustris are erect to ascending with an elliptic to lanceolate form.
+  look [frond=once divided]: Its leaves are pinnately lobed, with the middle pinna being the widest.
+  look [colours=purple]: The stem is tan to purplish and hairless.
+
+Moonwort
+  scientific: Botrychium lunaria
+  key: 2650165
+  peers: ferns
+  habitats: woodland, grassland, heath, moor
+  article: Botrychium lunaria @ 1378911613
+  picture: Botrychium lunaria (leaves).jpg
+  open: Botrychium lunaria is a species of fern in the family Ophioglossaceae known by the common name moonwort or common moonwort.
+  lives: Botrychium lunaria is a species which grows on relatively dry to moist short grassland, meadows, small woods, heaths and moors frequently on higher ground and rarely in forests, either deciduous or pine, or open woodland.
+  look: The leaf is pinnate and is divided into a sterile frond and a fertile frond.
+  look [frond=once divided]: The sterile frond of the leaf has 4 to 9 pairs of fan-shaped leaflets or pinnae.
+  look: The fertile part of the leaf is very different in shape, with grapelike clusters of round sporangia producing spores by which it reproduces.
+
+Oak fern
+  scientific: Gymnocarpium dryopteris
+  key: 2650832
+  peers: ferns
+  habitats: woodland
+  article: Gymnocarpium dryopteris @ 1392556915
+  open: Gymnocarpium dryopteris, the western oakfern, common oak fern, oak fern, or northern oak fern, is a deciduous fern of the family Cystopteridaceae.
+  lives: Oak fern commonly occurs in moist, shady forests, with wet soil and humid conditions.
+  look [frond=feathery]: Gymnocarpium dryopteris has small, delicate fronds up to 40 cm (16 inches) long, with ternately-compound pinnae (leaves).
+
+Parsley fern
+  scientific: Cryptogramma crispa
+  key: 5275447
+  peers: ferns
+  article: Cryptogramma crispa @ 1360477210
+  open: Cryptogramma crispa, the parsley fern, is an Arctic–alpine species of fern native to Europe and parts of Asia.
+  look [frond=feathery]: Sterile leaves are 2–3-pinnate with the pinnules 5–10 mm (0.2–0.4 in) long by 3–7 mm (0.1–0.3 in) wide, while fertile leaves are 3–4-pinnate, and with narrower pinnules.
+  look [colours=yellow]: The sporangia are yellow and mature around midsummer.
+
+Rough horsetail
+  scientific: Equisetum hyemale
+  key: 2687927
+  peers: ferns
+  also: Scouring rush
+  habitats: woodland, fresh water
+  article: Equisetum hyemale @ 1367133681
+  picture: Equisetum hyemale 03.jpg
+  open: Equisetum hyemale, commonly known as rough horsetail or scouring rush, is an evergreen perennial herbaceous pteridophyte in the horsetail family Equisetaceae native to Eurasia and Greenland.
+  lives: Other habitats include moist forest and woodland openings, lake and pond shores, ditches, marshes and swamps.
+  look [frond=stems only;colours=green]: Equisetum hyemale has vertical jointed reed-like stalks of medium to dark green.
+  look: The hollow stems are up to 30–100 centimetres (12–39 in) in height, and are rarely branched.
+  look [colours=black]: The tiny leaves are joined around the stem, forming a narrow black-green band or sheath at each joint.
+
+Royal fern
+  scientific: Osmunda regalis
+  key: 8049341
+  peers: ferns
+  also: Flowering fern
+  habitats: woodland, fresh water
+  article: Osmunda regalis @ 1393159271
+  picture: Fougères au Parc floral.JPG
+  open: Osmunda regalis, or royal fern, is a species of deciduous fern, native to Europe, North Africa and West Asia, growing in woodland bogs and on the banks of streams.
+  lives: Osmunda regalis, or royal fern, is a species of deciduous fern, native to Europe, North Africa and West Asia, growing in woodland bogs and on the banks of streams.
+  look [colours=brown,green]: The fronds are at first covered with golden-brown hairs which quickly disappear, leaving a smooth, pale green surface to the leaves.
+  look [frond=feathery]: Each frond is bipinnate, with 5–9 pairs of pinnae up to 30 cm (12 in) long, each pinna with 7–13 pairs of pinnules 2.5–6.5 cm (0.98–2.56 in) long and 1–2 cm (0.39–0.79 in) broad.
+
+Rustyback
+  scientific: Asplenium ceterach
+  key: 2650617
+  peers: ferns
+  article: Asplenium ceterach @ 1361967314
+  picture: Asplenium ceterach 030208d.jpg
+  open: Asplenium ceterach, also known as the rustyback fern, is a fern species in the spleenwort family Aspleniaceae.
+  look [colours=brown,red]: The undersides of these fronds are covered in a dense layer of pale reddish-brown scales, from which the common name originates.
+  look: The leaves roll up in the summer, showing just the scaly undersides.
+
+Scaly male fern
+  scientific: Dryopteris affinis
+  key: 8915858
+  peers: ferns
+  also: Golden-scaled male fern
+  article: Dryopteris affinis @ 1392100873
+  open: Dryopteris affinis, the scaly male fern or golden-scaled male fern, is a fern native to western and southern Europe and southwestern Asia.
+  look [frond=feathery]: The frond is bipinnate, the pinnae up to 8–18 cm (3–7 in) long, the pinnules broad rectangular with the margin most toothed close to the pinna tip.
+  look [colours=black]: There is a blackish spot at the base of the pinna where it joins the rachis.
+
+Sea spleenwort
+  scientific: Asplenium marinum
+  key: 8377244
+  peers: ferns
+  habitats: coast
+  article: Asplenium marinum @ 1361234326
+  picture: Asplenium marinum 001.JPG
+  open: Asplenium marinum is a fern in the spleenwort genus Asplenium, known as the sea spleenwort because of its preference for maritime habitats.
+  lives: Asplenium marinum is a fern in the spleenwort genus Asplenium, known as the sea spleenwort because of its preference for maritime habitats.
+  look [frond=once divided;colours=green]: It is an evergreen fern with dark green pinnate fronds 8–50 cm long, with a thick, slightly leathery texture; the pinnae are 1.5–4 cm long.
+
+Soft shield fern
+  scientific: Polystichum setiferum
+  key: 4044517
+  peers: ferns
+  habitats: woodland
+  article: Polystichum setiferum @ 1296456929
+  picture: FougèreA5.jpg
+  open: Polystichum setiferum, or the soft shield fern, is an evergreen or semi-evergreen fern native to southern and western Europe.
+  lives: It grows in woodlands, often but not always on steep slopes.
+  look [colours=brown]: The stalks and most midribs are coated with cinnamon-brown scales.
+  look [frond=feathery]: The fronds are soft-textured, bipinnate (single-pinnate on small, young plants), with the pinnae opposite on the stalk.
+
+Stag's-horn clubmoss
+  scientific: Lycopodium clavatum
+  key: 2688393
+  peers: ferns
+  also: Common clubmoss, running clubmoss
+  article: Lycopodium clavatum @ 1390689004
+  open: Lycopodium clavatum (common clubmoss, stag's-horn clubmoss, running clubmoss, or ground pine) is the most widespread species in the genus Lycopodium in the clubmoss family.
+  look: Lycopodium clavatum is a spore-bearing vascular plant, growing mainly prostrate along the ground with stems up to 1 m (39 in) long; the stems are much branched, and densely clothed with small, spirally arranged microphyll leaves.
+  look [colours=white]: The leaves are 3–5 mm long and 0.7–1 mm broad, tapered to a fine hair-like white point.
+
+Wall-rue
+  scientific: Asplenium ruta-muraria
+  key: 2650625
+  peers: ferns
+  article: Asplenium ruta-muraria @ 1323466797
+  picture: Asplenium ruta-muraria 090308.jpg
+  open: Asplenium ruta-muraria is a species of fern commonly known as wall-rue (but which, as a fern, is not by any means closely related to common rue).
+  open: It is a very small epipetric species, growing exclusively on limestone and other calcareous rocks.
+  look [frond=feathery;colours=green,blue]: Its fronds are bluish-green and are heavily sub-divided, becoming up to 12 cm (4.7 in) in length.
+
+Water fern
+  scientific: Azolla filiculoides
+  key: 2650107
+  peers: ferns
+  habitats: fresh water
+  article: Azolla filiculoides @ 1297835421
+  open: Azolla filiculoides (water fern) is a species of aquatic fern.
+  lives: It is a floating aquatic fern with very fast growth, capable of spreading over the surfaces of lakes to give complete coverage of the water in only a few months.
+  look [colours=red,orange,green,pink]: Each individual plant is 1–2 cm across, green tinged pink, orange, or red at the edges, branching freely, and breaking into smaller sections as it grows.
+
+Water horsetail
+  scientific: Equisetum fluviatile
+  key: 2687937
+  peers: ferns
+  also: Swamp horsetail
+  habitats: fresh water
+  article: Equisetum fluviatile @ 1351910232
+  open: Equisetum fluviatile, the water horsetail or swamp horsetail, is a vascular plant in the horsetail family Equisetaceae.
+  lives: It commonly grows in dense colonies along freshwater shorelines or in shallow water in ponds, swamps, ditches, and other sluggish or still waters with mud bottoms.
+  look [frond=stems only;colours=green]: The green stems grow 50–150 cm (20–59 in) tall and 2–8 mm thick.
+  look [colours=black]: The leaf sheaths are narrow, with 15–20 black-tipped teeth.
+  look: The side branches are slender, dark green, and have 1–8 nodes with a whorl of five scale leaves at each node.
+
+Wood horsetail
+  scientific: Equisetum sylvaticum
+  key: 2687929
+  peers: ferns
+  article: Equisetum sylvaticum @ 1352547458
+  picture: Equisetum sylvaticum20100818 045.jpg
+  open: Equisetum sylvaticum, the wood horsetail, is a horsetail (family Equisetaceae) native to the Northern Hemisphere, occurring in North America and Eurasia.
+  look [frond=stems only]: This perennial pteridophyte has erect, hollow stems that grow from 30 to 50 cm (12 to 20 in) in length and from 1–4 mm thick.
+  look: The branches themselves are compound and delicate, occurring in whorls and drooping downward.
+  look [colours=brown,red]: The plant is well identifiable from the 3–6 reddish brown leaf sheaths or "teeth".

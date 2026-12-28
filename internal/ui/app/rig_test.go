@@ -72,7 +72,15 @@ func (p drawn) Year(title string, months [domain.Year]application.MonthNames, fr
 }
 
 func (p drawn) Species(pg application.Page, says string) paint.Drawn {
-	return p.said(p.Painter.Species(pg, says), "species %s: %s; %s", pg.Name, says, pg.LastSeen)
+	return p.said(p.Painter.Species(pg, says), "species %s: %s; %s, kept %v", pg.Name, says, pg.LastSeen, pg.Kept)
+}
+
+func (p drawn) Where(w application.Where, page int, picked string) paint.Drawn {
+	return p.said(p.Painter.Where(w, page, picked), "where %s %d: %s", w.Name, page, w.One(picked))
+}
+
+func (p drawn) Bookmarks(items []application.Item, page int, note string) paint.Drawn {
+	return p.said(p.Painter.Bookmarks(items, page, note), "bookmarks %d: %s; %s", page, namesOf(items), note)
 }
 
 func (p drawn) List(title string, group domain.Group, items []application.Item, page, marked int) paint.Drawn {
@@ -206,6 +214,7 @@ func (r *rig) start() {
 	ctx, cancel := context.WithCancel(context.Background())
 	a := New(Deps{
 		Desk: application.Open(testkit.Guide(), application.Ports{State: r.state, Journal: r.journal, Notebooks: r.books, Copier: r.table, Log: r.log,
+			Pick: func(int) (int, error) { return testkit.Swallow, nil }, Outlines: testkit.Outlines(),
 			Now: func() time.Time { return time.Date(2026, time.December, 22, 9, 0, 0, 0, time.UTC) }}),
 		Stock: reading.Stock{Source: r.web, Library: r.lib, Pictures: r.web, Log: r.log},
 		Has:   paint.Has(fonts), Log: r.log,

@@ -4,7 +4,9 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
 	"image"
+	"math/big"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -13,6 +15,7 @@ import (
 	"time"
 
 	"remarkablepro-common/infrastructure/awake"
+	"remarkablepro-common/infrastructure/countries"
 	"remarkablepro-common/infrastructure/launch"
 	"remarkablepro-common/infrastructure/marker"
 	"remarkablepro-common/infrastructure/notebooks"
@@ -67,6 +70,11 @@ func run() int {
 		log.Printf("the guide: %v", err)
 		return 1
 	}
+	outlines, err := countries.Load()
+	if err != nil {
+		log.Printf("the maps: %v", err)
+		return 1
+	}
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		log.Printf("%v", err)
@@ -97,6 +105,8 @@ func run() int {
 			Notebooks: notebooks.ByNumber(filepath.Join(session.Config, notebookDir), log),
 			Copier:    table.File(filepath.Join(home, copyFile)),
 			Now:       time.Now,
+			Pick:      pick,
+			Outlines:  outlines.Apart(),
 			Log:       log,
 		}),
 		Stock:    shelf.Open(session.Cache, wildfolio.Agent(), log),
@@ -109,4 +119,13 @@ func run() int {
 		Info:     info,
 	}).Run(ctx)
 	return 0
+}
+
+// pick is a random number from 0 up to below n, each as likely as the next.
+func pick(n int) (int, error) {
+	at, err := rand.Int(rand.Reader, big.NewInt(int64(n)))
+	if err != nil {
+		return 0, err
+	}
+	return int(at.Int64()), nil
 }

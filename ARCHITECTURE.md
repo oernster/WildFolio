@@ -7,7 +7,13 @@ a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
 ([landscape](LAYOUT-IDENTIFY-MOCKUP.svg), [portrait](PORTRAIT-IDENTIFY-MOCKUP.svg)),
 a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 [portrait](PORTRAIT-NOTEBOOK-MOCKUP.svg)) and its pens
-([landscape](LAYOUT-PENS-MOCKUP.svg), [portrait](PORTRAIT-PENS-MOCKUP.svg)).
+([landscape](LAYOUT-PENS-MOCKUP.svg), [portrait](PORTRAIT-PENS-MOCKUP.svg)), where a
+species is recorded ([landscape](LAYOUT-WHERE-MOCKUP.svg),
+[portrait](PORTRAIT-WHERE-MOCKUP.svg)), the bookmarks
+([landscape](LAYOUT-BOOKMARKS-MOCKUP.svg), [portrait](PORTRAIT-BOOKMARKS-MOCKUP.svg)) and
+the groups to choose from ([landscape](LAYOUT-GROUPS-MOCKUP.svg),
+[portrait](PORTRAIT-GROUPS-MOCKUP.svg)). The ferns, mosses and lichens have mock-ups of
+their own, named after them.
 
 ## 1. Invariants
 
@@ -21,9 +27,9 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 | I-6 | Every sentence in the guide is word for word in the revision of the article it names | `internal/infrastructure/sources/make_test.go` (`TestWhatStopsASpecies`) |
 | I-7 | Every picture may be passed on, names its maker and is shown whole | the same test; `internal/ui/paint/paint_test.go` (`TestPicturesKeepTheirShape`) |
 | I-8 | The guide built in is the one the lists make; SOURCES.md credits exactly that | `internal/infrastructure/guide/guide_test.go` (`TestTheGuideIsThatOfTheLists`, `TestTheCreditsAreThoseOfTheGuide`) |
-| I-9 | The guide holds no place finer than a nation | `guide_test.go` (`TestTheGuideKnowsNoPlaces`) |
+| I-9 | The guide holds no place finer than a nation, the counts by country included | `guide_test.go` (`TestTheGuideKnowsNoPlaces`) |
 | I-10 | Nothing is told of as food for the groups people pick | `guide_test.go` (`TestEverySpeciesIsWhole`) |
-| I-11 | Every page the guide can show says all of its words; no two places to tap overlap | `tests/fit/fit_test.go` |
+| I-11 | Every page the guide can show says all of its words; no two places to tap overlap | `tests/fit` |
 | I-12 | An article that comes once the reader has moved on never takes the screen | `internal/ui/app/journal_test.go` (`TestAnArticleComesLate`) |
 | I-13 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `journal_test.go` (`TestAFaultIsAScreen`) |
 | I-14 | Every screen draws exactly as its golden image | `cmd/screenshot/main_test.go` |
@@ -32,23 +38,28 @@ a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
 | I-17 | Ink that cannot be saved stays on the page and is said to be unsaved | `internal/ui/app/notebook_test.go` (`TestInkThatCannotBeSaved`) |
 | I-18 | A box drawn again part by part is the one drawn whole; nothing is drawn past its edge | `internal/ui/paint/boxes_test.go` (`TestABoxPartByPartIsTheWhole`) |
 | I-19 | Writing under way in a box is never lost to a tap or a turn | `internal/ui/app/boxes_test.go` (`TestThePenBesideTheBoxes`) |
+| I-20 | A bookmark that cannot be saved is never shown as kept | `internal/application/bookmarks_test.go` (`TestABookmarkThatCannotBeSaved`) |
+| I-21 | A fern is never said to flower | `guide_test.go` (`TestWhereTheSpeciesAre`); `bookmarks_test.go` (`TestWhatAYearIsBeside`) |
 
 ## 2. Layers
 
 ```
 internal/domain             the rules: Guide and its Species; the year of a species and
                             its highlights; the front page; the questions of a group and
-                            what agrees with the answers; a Sighting
+                            what agrees with the answers; a species by chance; a Sighting
 internal/application        what the app does: Desk (the month, the region, the lists,
-                            comparing, the journal, the notebook of each sighting) and every
-                            word a page shows
+                            comparing, where a species is recorded, the bookmarks, the
+                            journal, the notebook of each sighting) and every word a page
+                            shows
 internal/infrastructure/
-  guide                     the guide built in: guide.json and one picture a species
-  sources                   the lists, GBIF, the Plant Atlas and Wikipedia made into
-                            that guide; SOURCES.md
+  guide                     the guide built in: guide.json, where.txt (the counts by
+                            country) and one picture a species
+  sources                   the lists, GBIF, Kew's checklist, the Plant Atlas and
+                            Wikipedia made into that guide; SOURCES.md
   journal                   the sightings with what is written in their boxes, one file
 internal/ui/
-  theme                     one hue or black for each group, from the shared hues
+  theme                     each group's look and the shades of the maps, from the shared
+                            hues
   layout                    where everything sits in each layout; the type sizes
   paint                     each screen, with the places on it that answer a tap
   app                       the run loop
@@ -58,6 +69,7 @@ cmd/packguide               makes the guide and SOURCES.md from the lists and so
 cmd/genicon                 the launcher icon, from assets/app-icon.png
 cmd/screenshot              writes the screens as pictures; holds the golden images
 species/                    the list of species, a text file a group; peers.txt;
+                            countries.txt, the countries with Kew's areas in each;
                             pictures.json, each picture's file name, never in the app
 files.go                    the files built in from the repository's root
 appload/                    the AppLoad manifest
@@ -85,10 +97,15 @@ sentence or picture that is wrong:
 4. GBIF counts the records of each month in the United Kingdom and its four
    nations. Only the counts are asked for, never a record.
 5. The Plant Atlas gives the months of flowering and leaf. Its file is checked
-   against the SHA-256 written in the code.
+   against the SHA-256 written in the code. For a fern the first are its spores.
+6. GBIF counts the records of each country, fossils and what is grown or kept left out.
+   A country not in `species/countries.txt` stops the guide.
+7. Kew's checklist, asked through GBIF, says where a plant was introduced. Its areas are
+   not countries. A plant is marked in a country only when every area there that lists it
+   says introduced, so one brought to a part of its own country is not marked.
 
-The guide is built into the binary and comes to about 36 MB, nearly all of it pictures. The system reads it in as pages ask for it, so it is counted apart from what
-the app holds; `cmd/wildfolio` tells the runtime to hold no more than 120 MB.
+The guide is built into the binary and comes to about 50 MB, nearly all of it pictures.
+The system reads it in as pages ask for it, so it is counted apart from what the app holds; `cmd/wildfolio` tells the runtime to hold no more than 120 MB.
 
 ### 3.2 When a species is worth looking for
 
@@ -105,7 +122,28 @@ An answer keeps every species that agrees with it and every species whose articl
 does not say. Those that agree on most come first. A species that is not known to
 agree is said to be so; it is never ruled out by a gap in its article.
 
-### 3.4 The loop
+### 3.4 Where a species is recorded
+
+The maps are the shared module's countries. GBIF counts some lands apart from the
+country that governs them, such as French Guiana, Svalbard and Christmas Island. The
+outlines join those, so `Outlines.Apart` parts them again; without it a species recorded in
+France alone would colour a piece of South America.
+
+What the map cannot say it leaves plain:
+
+- Somaliland has no letters of its own. GBIF counts it with Somalia, so it is shaded as
+  Somalia is. Northern Cyprus is shaded as Cyprus in the same way.
+- The Siachen Glacier is claimed by two countries and has no letters. It stays white and
+  a tap on it says nothing.
+- The Ashmore and Cartier Islands carry Australia's letters, so they are shaded as
+  Australia is and named so.
+- A country too small for the outlines, such as Gibraltar, is in the list alone.
+
+A tap names the country under it. At sea it finds one with records close by, for the
+small islands. The page never says that a species lives somewhere or does not: a record can
+be a stray and a gap can mean that nobody looked.
+
+### 3.5 The loop
 
 One goroutine, `app.Run`, owns the desk and the screen. It keeps a stack of views,
 one for each screen opened; Back takes the top one off. Each view draws itself in
@@ -114,7 +152,7 @@ a tap, so what is drawn and what answers cannot differ.
 
 An article is fetched beside the loop, the tablet held awake until it ends.
 
-### 3.5 Writing with the pen
+### 3.6 Writing with the pen
 
 The notebook is the shared module's: `writing.Pad` runs it until it is left. It is drawn
 whole when it opens or the tablet turns. After that only parts of its frame are drawn: the
@@ -149,11 +187,11 @@ has units of its own, the same both ways up, so turning the tablet only changes 
 scale. The ultra fast mode starts with the first stroke there and ends before the page is
 next drawn whole, which shows its colours.
 
-### 3.6 What is kept
+### 3.7 What is kept
 
 | File | Holds |
 |---|---|
-| `~/.config/wildfolio/state.json` | the region last chosen, the pens as they were last left |
+| `~/.config/wildfolio/state.json` | the region last chosen, the pens as they were last left, the keys of the species bookmarked |
 | `~/.config/wildfolio/journal.json` | the journal, with what is written in its boxes |
 | `~/.config/wildfolio/notebooks/` | one file a sighting, named by its number |
 | `~/wildfolio-journal.csv` | the journal's copy, when asked for |
@@ -172,6 +210,7 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | `infrastructure/launch`, `statefile`, `atomic`, `awake`, `genicon` | the start, the files kept, staying awake while fetching, the launcher icon |
 | `infrastructure/wikipedia`, `picture`, `pace`, `webjson`, `answers` | what `cmd/packguide` asks the sources with; their answers kept between runs |
 | `infrastructure/freepicture`, `ui/album` | which pictures may be built in, with their credits; showing them |
+| `domain/countries`, `domain/geography`, `infrastructure/countries`, `application/atlas`, `ui/plot` | the countries of the maps, drawn, shaded, tapped and marked |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `infrastructure/marker` | the pen's pressure and tilt |
 | `domain/ink`, `application/notebook`, `infrastructure/notebooks`, `strokes`, `ui/writing` | the notebook: strokes, tools, undo, saving, the page written on and its loop |
@@ -198,6 +237,8 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | Handwriting to text | not offered | a recogniser | none was found that is free, works offline and is written in Go |
 | Taps | answered from the places the frame was drawn with | a second table of places | the two could drift apart |
 | Rare species | no place finer than a nation, anywhere | maps with the finest places blurred | what is not held cannot leak |
+| Maps | countries shaded by their number of records | areas of where a species lives | records are counted and free to use; an area is a claim no free source makes for all of them |
+| A species by chance | the domain is given its numbers from outside | a random source of its own | I-2: a test can choose what comes |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

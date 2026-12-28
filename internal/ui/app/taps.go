@@ -27,7 +27,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 		a.boxes.Aside(func() { gone = a.menu(ctx) })
 	} else {
 		faulted := true
-		a.guard(func() { gone, faulted = a.answer(ctx, s), false })
+		a.guard(func() { gone, faulted = a.answer(ctx, s, at), false })
 		if faulted {
 			return false // the screen that says so stays
 		}
@@ -45,7 +45,7 @@ func (a *App) spot(at image.Point) (paint.Spot, bool) {
 }
 
 // answer does what a tap asks.
-func (a *App) answer(ctx context.Context, s paint.Spot) (gone bool) {
+func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) (gone bool) {
 	v := a.top()
 	v.note = ""
 	switch s.Act {
@@ -73,6 +73,19 @@ func (a *App) answer(ctx context.Context, s paint.Spot) (gone bool) {
 		a.push(view{kind: onHabitat, at: s.At})
 	case paint.Species:
 		a.species(s.At)
+	case paint.Any:
+		a.species(a.d.Desk.AnySpecies())
+	case paint.Bookmarks:
+		a.push(view{kind: onBookmarks})
+	case paint.Keep:
+		v.note = a.d.Desk.Bookmark(s.At)
+	case paint.Forget:
+		v.note = a.d.Desk.Forget(s.At)
+	case paint.Where:
+		a.push(view{kind: onWhere, at: s.At})
+	case paint.Country:
+		w := a.d.Desk.Where(v.at)
+		v.picked = a.d.Desk.CountryAt(a.painter().OnMap(w, s.At, at))
 	case paint.Read:
 		a.read(ctx, s.At)
 	case paint.Alike:
