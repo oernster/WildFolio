@@ -12,6 +12,7 @@ import (
 
 	"remarkablepro-common/application/notebook"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 	"remarkablepro-common/ui/writing"
@@ -21,12 +22,6 @@ import (
 	"wildfolio/internal/ui/layout"
 	"wildfolio/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
 
 // memory keeps a thing while the shots are drawn.
 type memory[T any] struct{ kept T }
@@ -49,7 +44,7 @@ const (
 )
 
 // Draw draws the screens over a guide with the pictures read answers.
-func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screens.About, log application.Logger) ([]Shot, error) {
+func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screens.About, log application.Logger) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
@@ -62,7 +57,7 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 		}
 		at[name] = i
 	}
-	var out []Shot
+	var out []shots.Shot
 	for _, geo := range []layout.Geometry{layout.Landscape, layout.Portrait} {
 		p := paint.New(geo, fonts, about, paint.NewAlbum(read, log))
 		d := application.Open(g, application.Ports{
@@ -70,7 +65,7 @@ func Draw(g *domain.Guide, read func(key int) (image.Image, error), about screen
 			Now: func() time.Time { return today }, Log: log,
 		})
 		add := func(name string, drawn paint.Drawn) {
-			out = append(out, Shot{"wildfolio-" + name + "-" + string(geo.Layout) + ".png", drawn.Frame})
+			out = append(out, shots.Shot{Name: "wildfolio-" + name + "-" + string(geo.Layout) + ".png", Image: drawn.Frame})
 		}
 		add("front", p.Front(d.Front(d.ThisMonth())))
 		add("year", p.Year(application.YearTitle, d.Year(), d.ThisMonth()))

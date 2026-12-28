@@ -4,6 +4,8 @@ import (
 	"slices"
 	"strings"
 
+	"remarkablepro-common/application/atlas"
+
 	"wildfolio/internal/domain"
 )
 
@@ -138,10 +140,10 @@ func reasonOf(m domain.Match) string {
 		missing = append(missing, featureName(q))
 	}
 	if len(agrees) > 0 {
-		said = append(said, agreesOn+joined(agrees)+".")
+		said = append(said, agreesOn+atlas.InARow(agrees)+".")
 	}
 	if len(missing) > 0 {
-		said = append(said, Capital(joined(missing))+notRecorded+".")
+		said = append(said, Capital(atlas.InARow(missing))+notRecorded+".")
 	}
 	return strings.TrimSuffix(strings.Join(said, " "), ".")
 }
@@ -163,7 +165,7 @@ func (d *Desk) Compare(of []int) []Compared {
 		for _, q := range domain.Questions(it.Group) {
 			value := NotRecorded
 			if answers := it.Answers(q.Key); len(answers) > 0 {
-				value = joined(answers)
+				value = atlas.InARow(answers)
 			}
 			c.Features = append(c.Features, Feature{Name: Capital(featureName(q.Key)), Value: Capital(value)})
 		}

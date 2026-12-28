@@ -1,7 +1,6 @@
 package main
 
 import (
-	"strings"
 	"testing"
 
 	commonkit "remarkablepro-common/testkit"
@@ -11,14 +10,9 @@ import (
 // its mock-up before it was kept (FR-002, FR-012, FR-016, FR-022, FR-023,
 // FR-027, FR-028).
 func TestTheScreensMatchTheirGoldens(t *testing.T) {
-	shots, err := draw(&commonkit.Log{})
+	shots, err := draw()
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range shots {
-		t.Run(s.Name, func(t *testing.T) {
-			t.Parallel()
-			commonkit.Golden(t, strings.TrimSuffix(s.Name, ".png"), s.Image)
-		})
-	}
+	commonkit.Goldens(t, shots)
 }

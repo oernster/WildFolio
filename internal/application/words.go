@@ -5,6 +5,9 @@ import (
 	"strings"
 	"time"
 
+	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/text"
+
 	"wildfolio/internal/domain"
 )
 
@@ -98,21 +101,13 @@ func Capital(s string) string {
 	if s == "" {
 		return s
 	}
-	return strings.ToUpper(s[:1]) + s[1:]
+	return text.Capital(s)
 }
 
 // MonthName is a month's name.
 func MonthName(m domain.Month) string { return time.Month(m + 1).String() }
 
 func monthShort(m domain.Month) string { return MonthName(m)[:shortName] }
-
-// joined is words with commas and an "and" before the last.
-func joined(words []string) string {
-	if n := len(words); n > 1 {
-		return strings.Join(words[:n-1], ", ") + " and " + words[n-1]
-	}
-	return strings.Join(words, ", ")
-}
 
 // Said is a line in full with a Short one for where that is too long and a
 // Least for where even that is; empty where nothing less would do.
@@ -134,7 +129,7 @@ func when(months domain.Months) Said {
 		if len(runs) == 1 && runs[0].First != runs[0].Last {
 			return parts[0]
 		}
-		return "in " + joined(parts)
+		return "in " + atlas.InARow(parts)
 	}
 	return Said{Full: say(MonthName), Short: say(monthShort)}
 }

@@ -8,6 +8,7 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/journal"
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/notebook"
@@ -181,7 +182,7 @@ func places(habitats []domain.Habitat) string {
 	if len(names) == 0 {
 		return "Habitat " + NotRecorded
 	}
-	return Capital(joined(names))
+	return Capital(atlas.InARow(names))
 }
 
 func (d *Desk) items(of []int) []Item {
