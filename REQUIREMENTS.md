@@ -87,7 +87,7 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-A fifth AppLoad application beside InkBoard, Inkquirer, CurioVault and InkEpoch,
+A fifth AppLoad application beside CurioVault, InkBoard, InkEpoch and Inkquirer,
 sharing their code through the `reMarkablePro-common` module.
 
 ### 2.2 User classes
