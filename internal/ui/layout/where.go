@@ -2,7 +2,7 @@ package layout
 
 import "image"
 
-// Where is the page of where a species is recorded, of the WHERE mock-ups: two
+// Where is the page of where a species is recorded, as it was approved: two
 // maps, their key, what the numbers mean and the list of the countries.
 type Where struct {
 	World, Europe image.Rectangle

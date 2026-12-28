@@ -8,7 +8,7 @@ import (
 	"wildfolio/internal/domain"
 )
 
-// Front is the front page of LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg.
+// Front is the front page of the landscape drawing and the portrait drawing.
 type Front struct {
 	// Mark is the app's icon; NameY and TagY the baselines of its name and of
 	// the line beneath, in the middle.
@@ -115,7 +115,7 @@ func (f *Front) lines(g *Geometry, firstBaseline, frontLines int) {
 	}
 }
 
-// Species is a species' page of the SPECIES mock-ups.
+// Species is a species' page as it was approved.
 type Species struct {
 	Picture image.Rectangle
 	// CreditY is the baseline of the first of CreditLines, NoteStep apart.
@@ -159,7 +159,7 @@ const (
 	CreditLines = 2
 )
 
-// Identify is the page of questions of the IDENTIFY mock-ups.
+// Identify is the page of questions as it was approved.
 type Identify struct {
 	Questions image.Rectangle
 	// Matches is where the possible matches go: below the questions, wherever
@@ -187,7 +187,7 @@ const (
 	AskGap       = 10
 )
 
-// Landscape is the layout of the LAYOUT mock-ups, 2160 by 1620.
+// Landscape is the layout of the landscape drawings, 2160 by 1620.
 var Landscape = landscape()
 
 func landscape() Geometry {
@@ -274,7 +274,7 @@ func lead(tap, picture, words image.Rectangle) Lead {
 	}
 }
 
-// Portrait is the layout of the PORTRAIT mock-ups, 1620 by 2160.
+// Portrait is the layout of the portrait drawings, 1620 by 2160.
 var Portrait = portrait()
 
 func portrait() Geometry {

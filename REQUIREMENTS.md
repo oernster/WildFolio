@@ -79,19 +79,7 @@ Out of scope (decided, not deferred):
 - CurioVault: REQUIREMENTS.md, whose front page and article reader this follows
 - InkEpoch: REQUIREMENTS.md, whose search by letters this follows
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
-- LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg, the front page in each layout;
-  LAYOUT-SPECIES-MOCKUP.svg and PORTRAIT-SPECIES-MOCKUP.svg, a species;
-  LAYOUT-IDENTIFY-MOCKUP.svg and PORTRAIT-IDENTIFY-MOCKUP.svg, naming a sighting;
-  LAYOUT-NOTEBOOK-MOCKUP.svg and PORTRAIT-NOTEBOOK-MOCKUP.svg, a written page with
-  something circled; LAYOUT-PENS-MOCKUP.svg and PORTRAIT-PENS-MOCKUP.svg, the pens;
-  LAYOUT-SIGHTING-MOCKUP.svg and PORTRAIT-SIGHTING-MOCKUP.svg, a sighting's boxes;
-  LAYOUT-JOURNAL-MOCKUP.svg and PORTRAIT-JOURNAL-MOCKUP.svg, the journal with what was
-  written in them;
-  LAYOUT-WHERE-MOCKUP.svg and PORTRAIT-WHERE-MOCKUP.svg, where a species is recorded, with a
-  plant's and a fern's beside them; LAYOUT-BOOKMARKS-MOCKUP.svg and
-  PORTRAIT-BOOKMARKS-MOCKUP.svg, the bookmarks; LAYOUT-GROUPS-MOCKUP.svg and
-  PORTRAIT-GROUPS-MOCKUP.svg, the groups; the page, list and questions of the ferns, mosses
-  and lichens under their own names
+- The approved screens, one per layout: the golden images in `cmd/screenshot/testdata`
 - reMarkable's descriptions of its notebooks: writing tools, selection tool, eraser with
   undo and redo, layers and templates, under <https://support.remarkable.com/s/>
 

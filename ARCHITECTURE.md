@@ -1,19 +1,7 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are the front page ([landscape](LAYOUT-MOCKUP.svg), [portrait](PORTRAIT-MOCKUP.svg)),
-a species ([landscape](LAYOUT-SPECIES-MOCKUP.svg),
-[portrait](PORTRAIT-SPECIES-MOCKUP.svg)), Identify
-([landscape](LAYOUT-IDENTIFY-MOCKUP.svg), [portrait](PORTRAIT-IDENTIFY-MOCKUP.svg)),
-a notebook ([landscape](LAYOUT-NOTEBOOK-MOCKUP.svg),
-[portrait](PORTRAIT-NOTEBOOK-MOCKUP.svg)) and its pens
-([landscape](LAYOUT-PENS-MOCKUP.svg), [portrait](PORTRAIT-PENS-MOCKUP.svg)), where a
-species is recorded ([landscape](LAYOUT-WHERE-MOCKUP.svg),
-[portrait](PORTRAIT-WHERE-MOCKUP.svg)), the bookmarks
-([landscape](LAYOUT-BOOKMARKS-MOCKUP.svg), [portrait](PORTRAIT-BOOKMARKS-MOCKUP.svg)) and
-the groups to choose from ([landscape](LAYOUT-GROUPS-MOCKUP.svg),
-[portrait](PORTRAIT-GROUPS-MOCKUP.svg)). The ferns, mosses and lichens have mock-ups of
-their own, named after them.
+are the golden images in `cmd/screenshot/testdata`, one for each layout.
 
 ## 1. Invariants
 
