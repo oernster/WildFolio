@@ -202,7 +202,7 @@ func TestTurningTheTablet(t *testing.T) {
 	}
 }
 
-// FR-041, FR-043: the menu says what the app is and closes it.
+// FR-041, FR-042: the menu says what the app is and closes it.
 func TestTheMenu(t *testing.T) {
 	t.Parallel()
 	r := opened(t)
