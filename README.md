@@ -153,7 +153,7 @@ WildFolio takes about 64 MB. InkFoundry keeps the old copy until an update is in
 
 Each Wikipedia article you open is kept with its pictures and is not in that figure. The few measured across these apps took 0.5 to 4 MB each. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open; nor can what you write be saved. If you mean to read a lot, about 500 MB free is a sensible amount: room for more than a hundred at the larger size.
 
-There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your handwritten notes, bookmarks and settings: those cannot be brought back. The app then has to be installed again.
+To clear only the saved articles, open InkFoundry 1.13.0 or later, press More beside the app, then Clear what it saved; the button shows once there is enough to be worth it. Your handwritten notes, bookmarks and settings stay. Reading an article again then needs Wi-Fi, since it is fetched afresh.
 
 ## Supporting the project
 
