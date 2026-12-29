@@ -143,6 +143,7 @@ type App struct {
 	pictures *reader.Loader
 	article  reader.Article
 	fetcher  *reader.Fetcher
+	shown    screens.Showing // the page the menu opens over
 }
 
 // New builds the run loop, opening on this month (FR-001).
@@ -213,7 +214,13 @@ func (a *App) draw(ctx context.Context) {
 
 func (a *App) show(d paint.Drawn) {
 	a.spots = d.Spots
-	a.session().Show(d.Frame)
+	a.shown.Show(a.session(), d.Frame)
+}
+
+// over is the menu over the view showing. The boxes on it are left as they are, since the
+// pen taps on the menu.
+func (a *App) over(ctx context.Context) screens.Over {
+	return a.shown.Over(func() { a.guard(func() { a.show(a.frame(ctx)) }) })
 }
 
 // frame is the view showing, drawn.

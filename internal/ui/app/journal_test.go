@@ -2,6 +2,7 @@ package app
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	"remarkablepro-common/application/reading"
@@ -230,7 +231,7 @@ func TestAFaultIsAScreen(t *testing.T) {
 	r.sees("message " + InternalFault + ": journal bug")
 	r.journal.boom = false
 	r.does(paint.Menu, 0)
-	if next := r.screen.Wait(t); next.Kind != "menu" {
+	if next := r.screen.Wait(t); !strings.HasPrefix(next.Kind, "menu over message") {
 		t.Errorf("the problem was drawn over by %s", next.Kind)
 	}
 	r.screen.TapIn(layout.Portrait.Menu[layout.MenuBack])

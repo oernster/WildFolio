@@ -676,8 +676,8 @@ Identify, Habitats and Journal.
 Acceptance: each opens its screen from each of the others.
 
 **FR-041 Corner menu** (Must)
-WildFolio shall offer in the shared corner menu: About, Licence, Close WildFolio and
-Back. About credits every source.
+WildFolio shall offer in the shared corner menu, which opens over the page showing: Back, About, Licence and Close
+WildFolio. About credits every source.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-042 Layout follows the tablet** (Must)

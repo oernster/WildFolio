@@ -24,7 +24,7 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 		return false
 	}
 	if s.Act == paint.Menu {
-		a.boxes.Aside(func() { gone = a.menu(ctx) })
+		a.boxes.Aside(func() { gone = a.menu(ctx, a.over(ctx)) })
 	} else {
 		faulted := true
 		a.guard(func() { gone, faulted = a.answer(ctx, s, at), false })
@@ -285,9 +285,9 @@ func (a *App) finish(note string, done bool) {
 	a.top().note = note
 }
 
-// menu shows the corner menu and does what was chosen (FR-041).
-func (a *App) menu(ctx context.Context) (gone bool) {
-	c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+// menu shows the corner menu over a page and does what was chosen (FR-041).
+func (a *App) menu(ctx context.Context, over screens.Over) (gone bool) {
+	c, _ := over(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 	if c == layout.MenuClose {
 		a.d.Log.Printf("closed from the menu")
 	}

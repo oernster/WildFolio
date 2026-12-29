@@ -159,7 +159,7 @@ func (p drawn) Article(r reading.Reading, l screens.StoryLayout, page int) paint
 	return p.said(p.Painter.Article(r, l, page), "article %s %d/%d", r.Topic.Title, page, l.Pages())
 }
 
-func (p drawn) Menu() *image.RGBA                   { return p.frame("menu") }
+func (p drawn) Menu(under *image.RGBA) *image.RGBA  { return p.frame("menu over %s", under.Pix) }
 func (p drawn) About(screens.About) *image.RGBA     { return p.frame("about") }
 func (p drawn) Licence(story.View, int) *image.RGBA { return p.frame("licence") }
 func (p drawn) Choices(title string, labels []string, marked int) *image.RGBA {

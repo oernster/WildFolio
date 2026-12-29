@@ -84,7 +84,8 @@ type Drawn struct {
 // gap is between things side by side.
 const gap = 20
 
-// menuButtons are the menu's buttons in their places; Close is named by Menu.
+// menuButtons are the menu's buttons in their places but for the last, Close,
+// which Menu names after the app.
 var menuButtons = []string{
 	layout.MenuAbout: screens.AboutLabel, layout.MenuLicence: screens.LicenceLabel, layout.MenuBack: screens.BackLabel,
 }
@@ -132,10 +133,8 @@ func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
 func (p *Painter) Pad() writing.Drawer { return p.pad }
 
 // Menu draws the corner menu (FR-041).
-func (p *Painter) Menu() *image.RGBA {
-	labels := slices.Clone(menuButtons)
-	labels[layout.MenuClose] = screens.CloseLabel(p.about.Title)
-	return p.screens.Menu(labels)
+func (p *Painter) Menu(under *image.RGBA) *image.RGBA {
+	return p.screens.Menu(under, append(slices.Clone(menuButtons), screens.CloseLabel(p.about.Title)))
 }
 
 // About draws the About screen.
