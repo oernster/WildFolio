@@ -26,7 +26,7 @@ func placeOf[T comparable](t *testing.T, all []T, one T) int {
 	return 0
 }
 
-// FR-001, FR-005, FR-009: other months, the year and the way back to now.
+// FR-001, FR-008, FR-009: other months, the year and the way back to now.
 func TestTheMonths(t *testing.T) {
 	t.Parallel()
 	r := opened(t)

@@ -133,7 +133,7 @@ func TestThePenBesideTheBoxes(t *testing.T) {
 	r.sees("ink 0 and 3")
 }
 
-// FR-055: after ink is rubbed out the screen is left to settle before it is
+// FR-067: after ink is rubbed out the screen is left to settle before it is
 // told again; what was rubbed meanwhile is shown then.
 func TestRubbingInABoxSettles(t *testing.T) {
 	t.Parallel()

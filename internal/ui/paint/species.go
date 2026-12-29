@@ -196,7 +196,7 @@ func (s *sheet) told(r image.Rectangle, it application.Item) {
 }
 
 // year draws a species' year under its heading: a plant's with a label beside
-// each row, of which there are only those with a month (FR-013, FR-089, FR-090).
+// each row, of which there are only those with a month (FR-015, FR-089, FR-090).
 func (s *sheet) year(at layout.Year, it application.Item) {
 	rows := []struct {
 		label  string
