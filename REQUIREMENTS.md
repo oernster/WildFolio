@@ -87,8 +87,7 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-A fifth AppLoad application beside CurioVault, InkBoard, InkEpoch and Inkquirer,
-sharing their code through the `reMarkablePro-common` module.
+An AppLoad application beside the other eInk apps, sharing their code through the `reMarkablePro-common` module.
 
 ### 2.2 User classes
 
@@ -704,7 +703,7 @@ new layout.
 | NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
 | NFR-COLOUR-004 | Nothing is told by colour alone: groups have a sign and a name, bars a height | Greyscale review of the golden images |
 | NFR-LEGIBLE-001 | No text is smaller than 52 px except credits, picture credits, months' initials, notes beneath a year and the names beneath a notebook's tools and colours, never below 30 px | A test over the size table |
-| NFR-PLACE-001 | No file in the application or the repository holds a place finer than a nation for any species | A test over the guide's fields; review of the packing command |
+| NFR-PLACE-001 | No record of a species is held with a place finer than a nation; a quoted sentence or the name of a picture file may name one | A test over the guide's fields; review of the packing command |
 | NFR-NET-001 | Nothing is fetched except an article the reader asks for, at CurioVault's pace and limits | A test counting requests |
 | NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
 | NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
@@ -714,7 +713,7 @@ new layout.
 Not claimed: that a species is or is not near the reader or lives in a country it is
 recorded in, how many there are or that a
 possible match is right. Records show where and when people looked. The guide holds a
-small part of the species living in the United Kingdom and About says so.
+small part of the species living in the United Kingdom and the foot of Identify says so.
 
 ### 3.3 External interfaces
 
@@ -763,7 +762,8 @@ On the maintainer's computer, by the packing command:
   since none with a licence was found.
 - **Notebooks:** a file for each sighting beside the journal, holding its pages, layers
   and strokes, each stroke with its pen, its colour and its points, each point with its width.
-- **State kept on the tablet:** the region, the bookmarks, the journal, its notebooks and articles read. They stay
+- **State kept on the tablet:** the region, the pens last used, the bookmarks, the journal, its notebooks and articles
+  read. They stay
   until the reader removes them; there is no storage limit.
 
 ## 4. Other requirements
@@ -785,12 +785,12 @@ English only. Common names are those used in the United Kingdom.
 
 ### 4.3 Risk
 
-A personal reader; FMEA is disproportionate. Two risks shape the rules above:
+A personal reader; FMEA is disproportionate. Three risks shape the rules above:
 
 - **A wrong name believed.** Someone eats or handles something on the strength of the
   guide. FR-022, FR-026 and the lack of any word about eating answer it.
-- **A rare species disturbed.** NFR-PLACE-001 answers it: the guide knows no place finer than
-  a nation.
+- **A rare species disturbed.** NFR-PLACE-001 answers it: the guide holds no place of a record
+  finer than a nation.
 - **A record taken for a home.** A stray, a garden plant or a mistake is counted like any
   other record. FR-073 answers it: the page says so and claims nothing more.
 
@@ -804,7 +804,7 @@ A personal reader; FMEA is disproportionate. Two risks shape the rules above:
 | Raw counts by month | Shares of the peers' records | People record far more in some months: see 2.3 |
 | Packs with checksums, signatures and rollback | The guide built into the app | One guide that comes with its app needs none of it |
 | Maps of distribution | Countries shaded by their number of records | A count is free to use and says only what was recorded (FR-073) |
-| iNaturalist, NBN Atlas and eBird | Not used | Not needed for these counts; many of their records may not be reused |
+| iNaturalist, NBN Atlas and eBird | Not asked | Not needed for these counts; many of their records may not be reused. What eBird publishes through GBIF under an open licence is counted there |
 | Nature's Calendar for natural events | Plant Atlas 2020 for flowering and leaf | Its licence allows reuse |
 
 ## Appendix B: What proves the rules of the maps, the bookmarks and the three groups

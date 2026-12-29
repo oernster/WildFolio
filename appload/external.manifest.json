@@ -1,7 +1,7 @@
 {
   "id": "wildfolio",
   "name": "WildFolio",
-  "description": "A guide to the living world of the United Kingdom through the year: what is out this month, naming what you saw and a private journal. No network needed.",
+  "description": "A guide to the living world of the United Kingdom through the year: what is out this month, naming what you saw and a private journal, with no network needed for the guide.",
   "application": "wildfolio",
   "qtfb": true,
   "supportsRotation": true

@@ -63,8 +63,8 @@ copy and the files of the notebooks.
 `internal/infrastructure/guide` reads the guide built in. It is the one the lists in
 `species` make, every species is whole with a picture and its credits, December's
 highlights are those REQUIREMENTS.md names, no fern has flowers, the countries a snowdrop
-was introduced in are those Kew's checklist gives and no place finer than a country is
-held. SOURCES.md credits
+was introduced in are those Kew's checklist gives and no count is of a place finer than a
+nation. SOURCES.md credits
 exactly what is there.
 
 `internal/infrastructure/sources` makes a guide from stand-ins for GBIF, Kew's checklist,

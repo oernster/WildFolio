@@ -70,8 +70,9 @@ likes to know what is about at this time of year.
 - It holds 415 species across eleven groups: birds, mammals, reptiles and
   amphibians, invertebrates, flowers, trees and shrubs, ferns, mosses, fungi, lichens
   and the seashore.
-- It never says where in a country a species has been found: no place finer than a
-  nation is in the app or in this repository.
+- It never says where in a country a record was made: its counts go no finer than a
+  nation. A few of Wikipedia's sentences name a county or a moor and some of the picture
+  files that SOURCES.md links to have a place in their names.
 - It does not turn handwriting into typed text. Your pages are not in the CSV file; a
   number or a place written by hand says "written by hand" there.
 - It has no camera, no account and no AI. Your journal never leaves the tablet.
@@ -108,7 +109,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/WildFolio.git
@@ -141,6 +142,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source and adding a species
 - [SOURCES.md](SOURCES.md): what the guide is made of and who by

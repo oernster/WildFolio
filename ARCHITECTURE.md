@@ -1,7 +1,8 @@
 # Architecture
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
-are the golden images in `cmd/screenshot/testdata`, one for each layout.
+are the golden images in `cmd/screenshot/testdata`, one for each layout. What each choice costs is in
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 ## 1. Invariants
 
@@ -15,7 +16,7 @@ are the golden images in `cmd/screenshot/testdata`, one for each layout.
 | I-6 | Every sentence in the guide is word for word in the revision of the article it names | `internal/infrastructure/sources/make_test.go` (`TestWhatStopsASpecies`) |
 | I-7 | Every picture may be passed on, names its maker and is shown whole | the same test; `internal/ui/paint/paint_test.go` (`TestPicturesKeepTheirShape`) |
 | I-8 | The guide built in is the one the lists make; SOURCES.md credits exactly that | `internal/infrastructure/guide/guide_test.go` (`TestTheGuideIsThatOfTheLists`, `TestTheCreditsAreThoseOfTheGuide`) |
-| I-9 | The guide holds no place finer than a nation, the counts by country included | `guide_test.go` (`TestTheGuideKnowsNoPlaces`) |
+| I-9 | No field of the guide says where a species is found and its counts go no finer than a nation; the quoted sentences are not checked for places | `guide_test.go` (`TestTheGuideKnowsNoPlaces`) |
 | I-10 | Nothing is told of as food for the groups people pick | `guide_test.go` (`TestEverySpeciesIsWhole`) |
 | I-11 | Every page the guide can show says all of its words; no two places to tap overlap | `tests/fit` |
 | I-12 | An article that comes once the reader has moved on never takes the screen | `internal/ui/app/journal_test.go` (`TestAnArticleComesLate`) |
@@ -224,7 +225,7 @@ A journal or a notebook that cannot be read is moved aside and kept.
 | The pen's refresh | AppLoad's ultra fast mode | its other four | chosen by hand on the tablet, all five side by side |
 | Handwriting to text | not offered | a recogniser | none was found that is free, works offline and is written in Go |
 | Taps | answered from the places the frame was drawn with | a second table of places | the two could drift apart |
-| Rare species | no place finer than a nation, anywhere | maps with the finest places blurred | what is not held cannot leak |
+| Rare species | counts by nation and by country, no place of a record | maps with the finest places blurred | what is not held cannot leak |
 | Maps | countries shaded by their number of records | areas of where a species lives | records are counted and free to use; an area is a claim no free source makes for all of them |
 | A species by chance | the domain is given its numbers from outside | a random source of its own | I-2: a test can choose what comes |
 
