@@ -11,8 +11,8 @@ recorded in. Each sighting has [pages to write on](cmd/screenshot/testdata/wildf
 
 A field guide to the wildlife of the United Kingdom for the reMarkable Paper Pro.
 It shows which species people record in each month, helps you put a name to what
-you saw and keeps a private journal of it. The guide is built in, so it needs no
-network.
+you saw and keeps a private journal of it. The guide is built in, so that part
+needs no network. A full Wikipedia article needs Wi-Fi the first time you open it.
 
 > **Commercial licences available.** WildFolio is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -146,6 +146,14 @@ After a reMarkable software update, AppLoad has to be
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source and adding a species
 - [SOURCES.md](SOURCES.md): what the guide is made of and who by
+
+## Room on the tablet
+
+WildFolio takes about 64 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+
+Each Wikipedia article you open is kept with its pictures and is not in that figure. The few measured across these apps took 0.5 to 4 MB each. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open; nor can what you write be saved. If you mean to read a lot, about 500 MB free is a sensible amount: room for more than a hundred at the larger size.
+
+There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your handwritten notes, bookmarks and settings: those cannot be brought back. The app then has to be installed again.
 
 ## Supporting the project
 
