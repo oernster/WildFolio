@@ -75,7 +75,7 @@ likes to know what is about at this time of year.
   files that SOURCES.md links to have a place in their names.
 - It does not turn handwriting into typed text. Your pages are not in the CSV file; a
   number or a place written by hand says "written by hand" there.
-- It has no camera, no account and no AI. Your journal never leaves the tablet.
+- It has no camera, no account and no active AI in the software. Your journal never leaves the tablet.
   The only requests it makes are for an article you ask to read. Each names the
   app, its version and this page, as Wikipedia asks.
 
